@@ -147,6 +147,7 @@ const COUNTRY_FLAGS = {
 
         let selectedCountries = ['TR']; // Varsayılan Türkiye
         let currentYear = new Date().getFullYear(); // Dinamik: her zaman güncel yıl
+        let currentYearSpan = 5; // Kullanıcı seçimine göre ufuk: 5 veya 10 yıl
         let currentView = 'timeline'; // 'timeline' | 'matrix' | 'calendar'
         let holidaysCache = {}; // { '2026_TR': [...] }
         let allAvailableCountries = [];
@@ -189,7 +190,7 @@ const COUNTRY_FLAGS = {
             const info = COUNTRY_FLAGS[code] || { flag: '', name: code };
             const isTr = (code === 'TR');
             return `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border ${isTr ? 'border-amber-500/50 bg-amber-500/10 text-amber-300' : 'border-mistral-hairline text-mistral-ink'} text-xs font-bold shadow-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border ${isTr ? 'border-amber-500/50 bg-amber-500/10 text-amber-800' : 'border-mistral-hairline text-mistral-ink'} text-xs font-bold shadow-sm">
                 <span>${info.flag}</span>
                 <span>${info.name}</span>
                 <button onclick="toggleCountry('${code}')" class="ml-1 text-mistral-stone hover:text-rose-400 font-bold transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -206,15 +207,42 @@ const COUNTRY_FLAGS = {
         // Dinamik yıl listesi: güncel yıl + sonraki 2 yıl (kod güncellemesi gerektirmez)
         function getAvailableYears() {
           const y = new Date().getFullYear();
-          return [y, y + 1, y + 2];
+          const count = currentYearSpan === 10 ? 10 : 5;
+          return Array.from({ length: count }, (_, i) => y + i);
+        }
+
+        function setYearRangeSpan(span) {
+          currentYearSpan = (span === 10) ? 10 : 5;
+          // Eğer mevcut seçili yıl yeni ufuk dışındaysa güncel yıla dön
+          const years = getAvailableYears();
+          if (!years.includes(currentYear)) {
+            currentYear = years[0];
+          }
+
+          // Span butonlarının aktiflik stilini güncelle
+          const b5 = document.getElementById('btn-span-5');
+          const b10 = document.getElementById('btn-span-10');
+          if (b5 && b10) {
+            if (currentYearSpan === 5) {
+              b5.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow';
+              b10.className = 'px-2.5 py-1 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition';
+            } else {
+              b5.className = 'px-2.5 py-1 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition';
+              b10.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow';
+            }
+          }
+
+          renderYearButtons();
+          loadData();
         }
 
         function renderYearButtons() {
           const container = document.getElementById('year-buttons');
           if (!container) return;
-          container.innerHTML = getAvailableYears().map(y => {
+          const years = getAvailableYears();
+          container.innerHTML = years.map(y => {
             const active = (y === currentYear);
-            return `<button onclick="setYear(${y})" id="btn-year-${y}" class="px-3 py-1.5 rounded-xl text-xs font-bold ${active ? 'bg-amber-500 text-slate-950 transition shadow' : 'text-mistral-slate hover:text-white transition'}">${y}</button>`;
+            return `<button onclick="setYear(${y})" id="btn-year-${y}" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${active ? 'bg-amber-500 text-slate-950 transition shadow' : 'text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition'}">${y}</button>`;
           }).join('');
         }
 
@@ -224,9 +252,9 @@ const COUNTRY_FLAGS = {
             const btn = document.getElementById('btn-year-' + y);
             if (!btn) return;
             if (y === yr) {
-              btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow';
+              btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-amber-500 text-slate-950 transition shadow';
             } else {
-              btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition';
+              btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition';
             }
           });
           loadData();
@@ -239,7 +267,7 @@ const COUNTRY_FLAGS = {
             if (m === mode) {
               btn.className = 'px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow';
             } else {
-              btn.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-1.5';
+              btn.className = 'px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5';
             }
           });
           renderHolidaysView();
@@ -305,7 +333,7 @@ const COUNTRY_FLAGS = {
               <div class="p-4 rounded-2xl bg-white border border-mistral-hairline shadow flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-2">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${w.needBridgeDay ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${w.needBridgeDay ? 'bg-amber-500/20 text-amber-800' : 'bg-emerald-500/20 text-emerald-800'}">
                       ${w.dayCount} Gün Kesintisiz Tatil
                     </span>
                     <span class="text-[10px] text-mistral-slate font-mono">${w.needBridgeDay ? '1 Gün İzin' : '0 Gün İzin'}</span>
@@ -362,7 +390,7 @@ const COUNTRY_FLAGS = {
           const dates = Object.keys(dateGroups);
 
           container.innerHTML = `
-            <div class="rounded-3xl bg-white border border-mistral-hairline overflow-hidden shadow-xl divide-y divide-slate-700/60">
+            <div class="rounded-3xl bg-white border border-mistral-hairline overflow-hidden shadow-xl divide-y divide-mistral-hairline">
               ${dates.map(dateStr => {
                 const dateObj = new Date(dateStr);
                 const dayName = dateObj.toLocaleDateString('tr-TR', { weekday: 'long' });
@@ -376,8 +404,8 @@ const COUNTRY_FLAGS = {
                     <!-- Tarih Bloğu -->
                     <div class="flex items-center gap-4 shrink-0">
                       <div class="w-14 h-14 rounded-2xl bg-white border border-mistral-hairline flex flex-col items-center justify-center text-center shadow-inner">
-                        <span class="text-xs text-amber-400 font-bold uppercase leading-none">${monthName.slice(0,3)}</span>
-                        <span class="text-xl font-black text-white font-mono leading-tight">${dayNum}</span>
+                        <span class="text-xs text-amber-700 font-bold uppercase leading-none">${monthName.slice(0,3)}</span>
+                        <span class="text-xl font-black text-mistral-ink font-mono leading-tight">${dayNum}</span>
                       </div>
                       <div>
                         <span class="font-bold text-sm text-mistral-ink block">${dayName}</span>
@@ -426,7 +454,7 @@ const COUNTRY_FLAGS = {
                         <span class="text-2xl">${cInfo.flag}</span>
                         <h3 class="font-black text-sm text-mistral-ink">${cInfo.name}</h3>
                       </div>
-                      <span class="px-2 py-0.5 rounded bg-white text-amber-400 font-mono text-xs font-bold">
+                      <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-xs font-bold">
                         ${list.length} Tatil
                       </span>
                     </div>
@@ -471,7 +499,7 @@ const COUNTRY_FLAGS = {
                   <div class="p-5 rounded-2xl bg-white border border-mistral-hairline shadow flex flex-col justify-between">
                     <div>
                       <div class="flex items-center justify-between mb-3 pb-2 border-b border-mistral-hairline">
-                        <h3 class="font-black text-sm text-amber-400">${MONTH_NAMES[mIdx]} ${currentYear}</h3>
+                        <h3 class="font-black text-sm text-mistral-ink">${MONTH_NAMES[mIdx]} ${currentYear}</h3>
                         <span class="text-xs text-mistral-slate font-mono">${mList.length} Tatil</span>
                       </div>
 
@@ -489,7 +517,7 @@ const COUNTRY_FLAGS = {
                                   <span class="font-semibold text-mistral-ink truncate">${trHolidayName(h)}</span>
                                 </div>
                                 <span class="text-right shrink-0 ml-2">
-                                  <span class="block text-amber-400 font-bold font-mono text-[11px]">${d} ${MONTH_NAMES[mIdx].slice(0,3)}</span>
+                                  <span class="block text-amber-700 font-bold font-mono text-[11px]">${d} ${MONTH_NAMES[mIdx].slice(0,3)}</span>
                                   <span class="block text-mistral-slate font-bold text-[10px]">${shortWeekday(h.date)}</span>
                                 </span>
                               </div>

@@ -46,3 +46,12 @@
 /* Focus States */
 .focus\:outline-none:focus { outline: none; }
 .focus\:border-amber-400:focus { border-color: #fbbf24; }
+
+/* Yatay Yıl Seçici Kaydırma Çubuğu Temizliği */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

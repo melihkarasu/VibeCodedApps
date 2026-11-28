@@ -40,11 +40,19 @@ module.exports = function(pageTemplate) {
             </p>
           </div>
 
-          <!-- Yıl Seçici -->
-          <div class="flex items-center gap-2 bg-white border border-mistral-hairline p-1 rounded-2xl shrink-0">
-            <button onclick="setYear(2025)" id="btn-year-2025" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition">2025</button>
-            <button onclick="setYear(2026)" id="btn-year-2026" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow">2026</button>
-            <button onclick="setYear(2027)" id="btn-year-2027" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition">2027</button>
+          <!-- Yıl Seçici & Dinamik Ufuk (5 Yıl / 10 Yıl) -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <!-- Dinamik Yıl Butonları (JS ile seçili ufka göre doldurulur) -->
+            <div class="flex items-center gap-1.5 bg-white border border-mistral-hairline p-1 rounded-2xl shrink-0 max-w-full overflow-x-auto scrollbar-none" id="year-buttons">
+              <!-- JS ile dinamik doldurulur -->
+            </div>
+
+            <!-- Ufuk Seçimi: 5 Yıl / 10 Yıl -->
+            <div class="flex items-center bg-mistral-cream-light border border-mistral-hairline p-1 rounded-2xl shrink-0">
+              <span class="text-[10px] font-bold text-mistral-stone uppercase tracking-wider px-2 hidden sm:inline">Ufuk:</span>
+              <button onclick="setYearRangeSpan(5)" id="btn-span-5" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition shadow" title="Önümüzdeki 5 yıl">5 Yıl</button>
+              <button onclick="setYearRangeSpan(10)" id="btn-span-10" class="px-2.5 py-1 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition" title="Önümüzdeki 10 yıl">10 Yıl</button>
+            </div>
           </div>
         </div>
 
@@ -85,7 +93,7 @@ module.exports = function(pageTemplate) {
               <p class="text-mistral-slate text-xs">Az izin günü kullanarak maksimum tatil yapabileceğiniz fırsat dönemleri:</p>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-mono font-bold" id="bridge-country-badge">
+          <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-800 text-xs font-mono font-bold" id="bridge-country-badge">
             🇹🇷 Türkiye
           </span>
         </div>
@@ -101,10 +109,10 @@ module.exports = function(pageTemplate) {
           <button onclick="setViewMode('timeline')" id="btn-view-timeline" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Birleşik Kronolojik Liste
           </button>
-          <button onclick="setViewMode('matrix')" id="btn-view-matrix" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-1.5">
+          <button onclick="setViewMode('matrix')" id="btn-view-matrix" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Ülke Sütunları
           </button>
-          <button onclick="setViewMode('calendar')" id="btn-view-calendar" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-1.5">
+          <button onclick="setViewMode('calendar')" id="btn-view-calendar" class="px-4 py-1.5 rounded-lg text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Ay Gruplu Görünüm
           </button>
         </div>
