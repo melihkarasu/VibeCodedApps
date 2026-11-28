@@ -586,10 +586,26 @@ const COUNTRY_FLAGS = {
         }
 
         // Başlangıç
-        document.addEventListener('DOMContentLoaded', async () => {
+        async function initTatilTakvimi() {
           currentYear = new Date().getFullYear();
           renderYearButtons();
           renderSelectedCountryTags();
           await fetchAvailableCountries();
           await loadData();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initTatilTakvimi);
+        } else {
+          initTatilTakvimi();
+        }
+
+
+// HTML onclick / onchange erişimi için global window atamaları
+window.setYearRangeSpan = setYearRangeSpan;
+window.setYear = setYear;
+window.setViewMode = setViewMode;
+window.toggleCountry = toggleCountry;
+window.exportICS = exportICS;
+window.renderYearButtons = renderYearButtons;
+window.loadData = loadData;
