@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/tatil/app.css?v=20261128b">
-      <script src="/static/apps/tatil/app.js?v=20261128b" defer></script>
+      <link rel="stylesheet" href="/static/apps/tatil/app.css?v=20261129a">
+      <script src="/static/apps/tatil/app.js?v=20261129a" defer></script>
     `;
 
     const content = `

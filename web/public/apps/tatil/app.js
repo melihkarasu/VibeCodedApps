@@ -393,37 +393,36 @@ const COUNTRY_FLAGS = {
             <div class="rounded-3xl bg-white border border-mistral-hairline overflow-hidden shadow-xl divide-y divide-mistral-hairline">
               ${dates.map(dateStr => {
                 const dateObj = new Date(dateStr);
-                const dayName = dateObj.toLocaleDateString('tr-TR', { weekday: 'long' });
+                const dayName = dateObj.toLocaleDateString('tr-TR', { weekday: 'short' });
                 const dayNum = dateObj.getDate();
                 const monthName = MONTH_NAMES[dateObj.getMonth()];
                 const items = dateGroups[dateStr];
-                const isMulti = items.length > 1;
 
                 return `
-                  <div class="holiday-row p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
-                    <!-- Tarih Bloğu -->
-                    <div class="flex items-center gap-4 shrink-0">
-                      <div class="w-14 h-14 rounded-2xl bg-white border border-mistral-hairline flex flex-col items-center justify-center text-center shadow-inner">
-                        <span class="text-xs text-amber-700 font-bold uppercase leading-none">${monthName.slice(0,3)}</span>
-                        <span class="text-xl font-black text-mistral-ink font-mono leading-tight">${dayNum}</span>
+                  <div class="holiday-row p-2.5 sm:p-3 flex items-center justify-between gap-3 transition">
+                    <!-- Tarih Bloğu (Kompakt Tek Satır) -->
+                    <div class="flex items-center gap-2.5 shrink-0 min-w-[105px] sm:min-w-[125px]">
+                      <div class="w-9 h-9 rounded-xl bg-white border border-mistral-hairline flex flex-col items-center justify-center text-center shadow-xs shrink-0">
+                        <span class="text-[9px] text-amber-700 font-bold uppercase leading-none">${monthName.slice(0,3)}</span>
+                        <span class="text-sm font-black text-mistral-ink font-mono leading-tight">${dayNum}</span>
                       </div>
-                      <div>
-                        <span class="font-bold text-sm text-mistral-ink block">${dayName}</span>
-                        <span class="text-[11px] text-mistral-stone font-mono">${dateStr}</span>
+                      <div class="min-w-0">
+                        <span class="font-bold text-xs text-mistral-ink block leading-tight truncate">${dayName}</span>
+                        <span class="text-[10px] text-mistral-stone font-mono leading-tight block">${dateStr}</span>
                       </div>
                     </div>
 
-                    <!-- Tatiller Listesi -->
-                    <div class="flex-1 space-y-2">
+                    <!-- Tatiller Listesi (Kompakt Tek Satır Kartlar) -->
+                    <div class="flex-1 min-w-0 space-y-1.5">
                       ${items.map(item => {
                         const cInfo = COUNTRY_FLAGS[item.countryCode] || { flag: '', name: item.countryCode };
                         return `
-                          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-mistral-hairline">
-                            <div class="flex items-center gap-2">
-                              <span class="text-base">${cInfo.flag}</span>
-                              <span class="font-bold text-xs text-mistral-ink">${trHolidayName(item)}</span>
+                          <div class="timeline-card">
+                            <div class="timeline-card-content">
+                              <span class="text-sm shrink-0">${cInfo.flag}</span>
+                              <span class="timeline-holiday-name" title="${trHolidayName(item)}">${trHolidayName(item)}</span>
                             </div>
-                            <span class="text-[10px] px-2 py-0.5 rounded-md bg-white text-mistral-slate font-mono">
+                            <span class="timeline-country-badge">
                               ${cInfo.name}
                             </span>
                           </div>
@@ -437,7 +436,6 @@ const COUNTRY_FLAGS = {
           `;
         }
 
-        // Görünüm 2: Ülke Karşılaştırma Sütunları
         function renderMatrixView() {
           const container = document.getElementById('holidays-main-container');
 
