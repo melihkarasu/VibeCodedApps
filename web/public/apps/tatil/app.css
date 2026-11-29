@@ -91,17 +91,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 240px;
-}
-@media (min-width: 640px) {
-  .timeline-holiday-name {
-    max-width: 320px;
-  }
-}
-@media (min-width: 1024px) {
-  .timeline-holiday-name {
-    max-width: 420px;
-  }
+  max-width: 100%;
 }
 .timeline-country-badge {
   font-size: 0.625rem;

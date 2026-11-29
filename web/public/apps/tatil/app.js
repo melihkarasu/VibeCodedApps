@@ -419,12 +419,9 @@ const COUNTRY_FLAGS = {
                         return `
                           <div class="timeline-card">
                             <div class="timeline-card-content">
-                              <span class="text-sm shrink-0">${cInfo.flag}</span>
-                              <span class="timeline-holiday-name" title="${trHolidayName(item)}">${trHolidayName(item)}</span>
+                              <span class="text-sm shrink-0" title="${cInfo.name}">${cInfo.flag}</span>
+                              <span class="timeline-holiday-name" title="${trHolidayName(item)} (${cInfo.name})">${trHolidayName(item)}</span>
                             </div>
-                            <span class="timeline-country-badge">
-                              ${cInfo.name}
-                            </span>
                           </div>
                         `;
                       }).join('')}
