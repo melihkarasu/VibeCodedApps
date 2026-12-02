@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/sizinti/app.css?v=20261023a">
-      <script src="/static/apps/sizinti/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/sizinti/app.css?v=20261202a">
+      <script src="/static/apps/sizinti/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -25,7 +25,7 @@ module.exports = function(pageTemplate) {
       </div>
 
       <!-- GÜVENLİK BİLGİLENDİRME BANNERI (DESIGN.md card-cream) -->
-      <div class="p-4.5 rounded-2xl bg-mistral-cream border border-mistral-beige-deep flex items-start gap-3.5 mb-8 text-xs text-mistral-ink shadow-sm">
+      <div class="p-4 sm:p-5 rounded-2xl bg-mistral-cream border border-mistral-beige-deep flex items-start gap-3.5 mb-8 text-xs text-mistral-ink shadow-sm">
         <span class="text-xl shrink-0"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <div class="leading-relaxed">
           <strong class="text-mistral-ink font-bold">Gizlilik & Güvenlik Güvencesi:</strong> Şifreniz asla sunucumuza veya internete <u>gönderilmez</u>. Tarayıcınızda SHA-1 ile hash'lenir, yalnızca hash'in ilk 5 karakteri (k-Anonymity) HIBP veritabanına iletilerek geri dönen binlerce aday arasından yerel eşleşme yapılır.
@@ -151,7 +151,7 @@ module.exports = function(pageTemplate) {
 
             <!-- Üretilen Şifre Kutusu -->
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline flex items-center justify-between gap-3">
-              <span id="gen-password-display" class="font-mono text-sm font-bold text-emerald-400 select-all truncate">
+              <span id="gen-password-display" class="font-mono text-sm font-bold text-emerald-700 font-bold select-all truncate">
                 Parola bekleniyor...
               </span>
               <button onclick="copyGeneratedPassword()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream-light border border-mistral-hairline text-xs font-bold text-mistral-ink font-bold transition shrink-0 flex items-center gap-1">
@@ -164,9 +164,9 @@ module.exports = function(pageTemplate) {
               <div>
                 <div class="flex justify-between text-xs text-mistral-slate mb-1">
                   <span>Uzunluk:</span>
-                  <span id="label-gen-length" class="font-mono font-bold text-emerald-400">18 karakter</span>
+                  <span id="label-gen-length" class="font-mono font-bold text-emerald-700">18 karakter</span>
                 </div>
-                <input type="range" id="gen-length" min="8" max="40" value="18" oninput="document.getElementById('label-gen-length').innerText=this.value+' karakter'; generateSecurePassword();" class="w-full accent-emerald-400 cursor-pointer">
+                <input type="range" id="gen-length" min="8" max="40" value="18" oninput="document.getElementById('label-gen-length').innerText=this.value+' karakter'; generateSecurePassword();" class="w-full accent-emerald-600 cursor-pointer">
               </div>
 
               <div class="grid grid-cols-2 gap-2 text-xs text-mistral-slate">
@@ -188,7 +188,7 @@ module.exports = function(pageTemplate) {
                 </label>
               </div>
 
-              <button onclick="generateSecurePassword()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-xs transition shadow flex items-center justify-center gap-1.5">
+              <button onclick="generateSecurePassword()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow flex items-center justify-center gap-1.5">
                 <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> Yeni Parola Üret
               </button>
             </div>
@@ -214,32 +214,32 @@ module.exports = function(pageTemplate) {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
           <div class="p-4 rounded-2xl bg-white border border-mistral-hairline space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-white">Canva Sızıntısı</span>
-              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold">137 Milyon</span>
+              <span class="font-bold text-xs text-mistral-ink">Canva Sızıntısı</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold font-mono">137 Milyon</span>
             </div>
             <p class="text-[11px] text-mistral-slate">2019 yılında kullanıcı adları, e-postalar ve bcrypt ile hashlenmiş şifreler ifşa oldu.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-white border border-mistral-hairline space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-white">LinkedIn Sızıntısı</span>
-              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold">164 Milyon</span>
+              <span class="font-bold text-xs text-mistral-ink">LinkedIn Sızıntısı</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold font-mono">164 Milyon</span>
             </div>
             <p class="text-[11px] text-mistral-slate">2012 yılında tuzsuz (unsalted) SHA-1 şifreleri sızdırıldı ve dakikalar içinde kırıldı.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-white border border-mistral-hairline space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-white">Adobe Sızıntısı</span>
-              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold">153 Milyon</span>
+              <span class="font-bold text-xs text-mistral-ink">Adobe Sızıntısı</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold font-mono">153 Milyon</span>
             </div>
             <p class="text-[11px] text-mistral-slate">2013'te simetrik 3DES algoritmasıyla şifrelenen parolalar ve şifre ipuçları ele geçirildi.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-white border border-mistral-hairline space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-white">Dropbox Sızıntısı</span>
-              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold">68 Milyon</span>
+              <span class="font-bold text-xs text-mistral-ink">Dropbox Sızıntısı</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold font-mono">68 Milyon</span>
             </div>
             <p class="text-[11px] text-mistral-slate">2012 sızıntısında çalışan hesabı ele geçirilerek bcrypt korumalı kullanıcı verileri çalındı.</p>
           </div>
@@ -247,7 +247,7 @@ module.exports = function(pageTemplate) {
       </div>
 
       <!-- Toast Bildirimi -->
-      <div id="sizinti-toast" class="hidden fixed bottom-6 right-6 py-2.5 px-4 rounded-xl bg-red-600 text-white font-bold text-xs shadow-2xl transition z-50"></div>
+      <div id="sizinti-toast" class="hidden fixed bottom-6 right-6 py-2.5 px-4 rounded-xl bg-mistral-ink text-white font-bold text-xs shadow-2xl transition z-50 border border-mistral-hairline"></div>
 
       <!-- İstemci Mantığı (Web Crypto SHA-1 & k-Anonymity) -->
     `;
