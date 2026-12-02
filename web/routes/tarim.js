@@ -2,8 +2,8 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
         const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <link rel="stylesheet" href="/static/apps/tarim/app.css?v=20261023a">
-      <script src="/static/apps/tarim/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/tarim/app.css?v=20261202a">
+      <script src="/static/apps/tarim/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -115,7 +115,7 @@ module.exports = function(pageTemplate) {
         <div class="pt-3 border-t border-mistral-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2">
             <span class="text-mistral-slate">Aktif Seçili Bölge:</span>
-            <span id="label-active-region-name" class="font-bold text-white bg-white px-3 py-1 rounded-lg border border-mistral-hairline">Konya Ovası</span>
+            <span id="label-active-region-name" class="font-bold text-mistral-ink bg-white px-3 py-1 rounded-lg border border-mistral-hairline">Konya Ovası</span>
             <span id="label-active-coords" class="font-mono text-teal-400 font-bold">37.87° N, 32.49° E</span>
           </div>
           <button onclick="saveCurrentField()" class="text-xs px-3.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 font-medium transition flex items-center gap-1 border border-teal-500/40">
@@ -134,7 +134,7 @@ module.exports = function(pageTemplate) {
               <span class="text-xs uppercase font-bold text-mistral-slate">Don Riski Durumu</span>
               <span id="badge-frost" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Güvenli</span>
             </div>
-            <div class="text-2xl font-black text-white mt-1" id="val-surface-temp">14°C</div>
+            <div class="text-2xl font-black text-mistral-ink mt-1" id="val-surface-temp">14°C</div>
             <p class="text-[11px] text-mistral-slate mt-1" id="desc-frost">Önümüzdeki 48 saat içinde zirai don tehlikesi beklenmiyor.</p>
           </div>
         </div>
@@ -158,7 +158,7 @@ module.exports = function(pageTemplate) {
               <span class="text-xs uppercase font-bold text-mistral-slate">İlaçlama Uygunluğu</span>
               <span id="badge-spray" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Uygun</span>
             </div>
-            <div class="text-2xl font-black text-emerald-400 mt-1" id="val-wind">8 km/h</div>
+            <div class="text-2xl font-black text-emerald-700 mt-1" id="val-wind">8 km/h</div>
             <p class="text-[11px] text-mistral-slate mt-1" id="desc-spray">Rüzgar ve nem koşulları zirai ilaçlama (pülverizatör) için ideal.</p>
           </div>
         </div>
@@ -170,7 +170,7 @@ module.exports = function(pageTemplate) {
               <span class="text-xs uppercase font-bold text-mistral-slate">Ekim / Çimlenme</span>
               <span id="badge-planting" class="px-2 py-0.5 rounded text-[10px] font-bold bg-yellow-500/20 text-yellow-300">İdeal Sıcaklık</span>
             </div>
-            <div class="text-2xl font-black text-yellow-400 mt-1" id="val-seedbed-temp">18°C</div>
+            <div class="text-2xl font-black text-amber-700 mt-1" id="val-seedbed-temp">18°C</div>
             <p class="text-[11px] text-mistral-slate mt-1" id="desc-planting">Tohum yatağı sıcaklığı seçilen ürünün çimlenme eşiğinin üzerinde.</p>
           </div>
         </div>
@@ -207,7 +207,7 @@ module.exports = function(pageTemplate) {
               <div class="flex items-center gap-6 font-mono text-xs">
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Sıcaklık</span>
-                  <span id="soil-temp-0" class="font-bold text-white text-sm">--°C</span>
+                  <span id="soil-temp-0" class="font-bold text-mistral-ink text-sm">--°C</span>
                 </div>
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Nem (0-1cm)</span>
@@ -230,7 +230,7 @@ module.exports = function(pageTemplate) {
               <div class="flex items-center gap-6 font-mono text-xs">
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Sıcaklık</span>
-                  <span id="soil-temp-6" class="font-bold text-white text-sm">--°C</span>
+                  <span id="soil-temp-6" class="font-bold text-mistral-ink text-sm">--°C</span>
                 </div>
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Nem (1-3cm)</span>
@@ -253,7 +253,7 @@ module.exports = function(pageTemplate) {
               <div class="flex items-center gap-6 font-mono text-xs">
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Sıcaklık</span>
-                  <span id="soil-temp-18" class="font-bold text-white text-sm">--°C</span>
+                  <span id="soil-temp-18" class="font-bold text-mistral-ink text-sm">--°C</span>
                 </div>
                 <div>
                   <span class="text-[10px] text-mistral-stone block uppercase">Nem (3-9cm)</span>
@@ -283,7 +283,7 @@ module.exports = function(pageTemplate) {
                   <th scope="col" class="pb-2 text-right">Yağış</th>
                 </tr>
               </thead>
-              <tbody id="daily-agro-tbody" class="divide-y divide-slate-700/60 font-mono">
+              <tbody id="daily-agro-tbody" class="divide-y divide-mistral-hairline font-mono">
                 <!-- JS ile -->
               </tbody>
             </table>

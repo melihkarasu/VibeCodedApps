@@ -2,8 +2,8 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     // Dijital Kütüphane Özel Varlıkları (Cache Destekli Modüler CSS & JS)
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/kutuphane/app.css?v=20261023a">
-      <script src="/static/apps/kutuphane/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/kutuphane/app.css?v=20261202a">
+      <script src="/static/apps/kutuphane/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -148,7 +148,7 @@ module.exports = function(pageTemplate) {
             </button>
             <div class="min-w-0">
               <h3 id="reader-book-title" class="font-bold text-sm text-mistral-ink truncate max-w-xs sm:max-w-md">Kitap Adı</h3>
-              <p id="reader-book-author" class="text-xs text-emerald-400 truncate">Yazar</p>
+              <p id="reader-book-author" class="text-xs text-emerald-700 truncate">Yazar</p>
             </div>
           </div>
 
@@ -229,7 +229,7 @@ module.exports = function(pageTemplate) {
         <footer class="p-3 bg-white border-t border-mistral-hairline flex items-center justify-between text-xs text-mistral-slate shrink-0 z-20">
           <span id="reader-stats-wordcount">0 Kelime</span>
           <div class="flex items-center gap-3">
-            <span id="reader-progress-pct" class="font-mono font-bold text-emerald-400">%0 Okundu</span>
+            <span id="reader-progress-pct" class="font-mono font-bold text-emerald-700">%0 Okundu</span>
             <div class="w-32 h-1.5 rounded-full bg-white overflow-hidden">
               <div id="reader-progress-bar" class="h-full bg-emerald-500 rounded-full" style="width: 0%;"></div>
             </div>

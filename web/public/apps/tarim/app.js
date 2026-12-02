@@ -182,7 +182,7 @@ const STORAGE_KEY = '***';
             <div onclick="selectBasin(${b.lat}, ${b.lon}, '${b.name}', '${b.city}', '${b.type}')" class="p-2.5 rounded-xl hover:bg-white transition cursor-pointer flex items-center justify-between group">
               <div class="min-w-0 pr-2">
                 <div class="flex items-center gap-2">
-                  <span class="font-bold text-xs text-white group-hover:text-teal-400 transition">${b.name}</span>
+                  <span class="font-bold text-xs text-mistral-ink group-hover:text-mistral-orange transition">${b.name}</span>
                   <span class="text-[10px] px-1.5 py-0.2 rounded bg-white text-mistral-slate font-medium">${b.city}</span>
                 </div>
                 <div class="text-[11px] text-teal-400/90 truncate mt-0.5 font-medium">${b.type}</div>
@@ -448,7 +448,7 @@ const STORAGE_KEY = '***';
                   <span class="text-[10px] text-mistral-stone block">${dateStr.slice(5)}</span>
                 </td>
                 <td class="py-2.5 text-center">
-                  <span class="text-amber-400 font-bold">${tMax}°</span> / 
+                  <span class="text-amber-700 font-bold">${tMax}°</span> / 
                   <span class="text-blue-400">${tMin}°</span>
                 </td>
                 <td class="py-2.5 text-right text-mistral-slate font-bold">${et0} mm</td>

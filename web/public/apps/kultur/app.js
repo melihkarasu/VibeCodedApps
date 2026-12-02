@@ -99,7 +99,7 @@ function fallbackExecCopy(text, msg) {
         // 1. Sekme Değiştirme
         function switchArenaTab(tab) {
           document.querySelectorAll('.tab-arena-btn').forEach(btn => {
-            btn.className = 'tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2';
+            btn.className = 'tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2';
           });
           document.querySelectorAll('.arena-tab-content').forEach(c => c.classList.add('hidden'));
 
@@ -460,7 +460,7 @@ function fallbackExecCopy(text, msg) {
                 <div>
                   <h4 class="font-bold text-xs text-mistral-ink">${ach.name.split(' ').slice(1).join(' ')}</h4>
                   <p class="text-[11px] text-mistral-slate mt-0.5">${ach.desc}</p>
-                  <span class="text-[10px] font-mono text-yellow-400 mt-1 block">+${ach.xp} XP</span>
+                  <span class="text-[10px] font-mono text-amber-700 mt-1 block">+${ach.xp} XP</span>
                 </div>
               </div>
             `;
@@ -506,7 +506,7 @@ function fallbackExecCopy(text, msg) {
                   </div>
                 </div>
                 <div class="flex items-center gap-4">
-                  <div class="text-right font-mono font-bold text-base text-white">
+                  <div class="text-right font-mono font-bold text-base text-mistral-ink">
                     ${m.myScore} - ${m.oppScore}
                   </div>
                   <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${badgeClass}">
@@ -534,7 +534,7 @@ function fallbackExecCopy(text, msg) {
             
             tbody.innerHTML = list.map((user, idx) => `
               <tr class="hover:bg-mistral-cream transition">
-                <td class="py-3 pl-2 font-mono font-bold ${idx === 0 ? 'text-yellow-400' : (idx === 1 ? 'text-mistral-slate' : (idx === 2 ? 'text-amber-600' : 'text-mistral-stone'))}">
+                <td class="py-3 pl-2 font-mono font-bold ${idx === 0 ? 'text-amber-700' : (idx === 1 ? 'text-mistral-slate' : (idx === 2 ? 'text-amber-600' : 'text-mistral-stone'))}">
                   #${idx + 1}
                 </td>
                 <td class="py-3 flex items-center gap-2">
@@ -545,7 +545,7 @@ function fallbackExecCopy(text, msg) {
                   <span class="px-2 py-0.5 rounded bg-white text-yellow-300 font-bold text-[10px]">Lvl ${user.level}</span>
                 </td>
                 <td class="py-3 text-right font-mono text-mistral-slate">${user.games}</td>
-                <td class="py-3 text-right pr-2 font-mono font-bold text-yellow-400">${user.xp.toLocaleString('tr-TR')} XP</td>
+                <td class="py-3 text-right pr-2 font-mono font-bold text-amber-700">${user.xp.toLocaleString('tr-TR')} XP</td>
               </tr>
             `).join('');
           } catch(e) {}

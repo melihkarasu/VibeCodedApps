@@ -577,7 +577,7 @@ let currentMode = 'kitchen'; // 'kitchen' | 'bar'
                   <button onclick="openRecipeModal('${id}', '${type}', '${source}')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold transition">
                     Tarifi İncele &rarr;
                   </button>
-                  <button onclick="quickSaveRecipeByRenderedIdx(${idx})" class="text-xs text-mistral-slate hover:text-amber-400 transition p-1" title="Deftere Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                  <button onclick="quickSaveRecipeByRenderedIdx(${idx})" class="text-xs text-mistral-slate hover:text-amber-600 transition p-1" title="Deftere Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
@@ -631,7 +631,7 @@ let currentMode = 'kitchen'; // 'kitchen' | 'bar'
                 ingDiv.innerHTML = recipe.ingredients.map(ing => `
                   <div class="p-2.5 rounded-xl bg-white border border-mistral-hairline flex items-center justify-between">
                     <span class="font-medium text-mistral-ink truncate">${ing.description || ''}</span>
-                    <span class="text-amber-400 font-semibold ml-2 shrink-0">${ing.quantity ? ing.quantity + ' ' : ''}${ing.unit || ''}</span>
+                    <span class="text-amber-700 font-semibold ml-2 shrink-0">${ing.quantity ? ing.quantity + ' ' : ''}${ing.unit || ''}</span>
                   </div>
                 `).join('');
               }

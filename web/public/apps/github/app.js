@@ -320,7 +320,7 @@ let currentCardTheme = 'dark';
               if (t === theme) {
                 btn.className = 'px-3 py-1 rounded-lg font-bold bg-purple-600 text-white transition shadow';
               } else {
-                btn.className = 'px-3 py-1 rounded-lg font-bold text-mistral-slate hover:text-white transition';
+                btn.className = 'px-3 py-1 rounded-lg font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition';
               }
             }
           });

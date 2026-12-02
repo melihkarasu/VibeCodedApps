@@ -147,7 +147,7 @@ const ART_DB_APP_ID = 'sanat-galerisi';
                   <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 bg-mistral-canvas shadow-md">
                     <img src="${img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500">
                     <div class="absolute inset-0 bg-white from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                      <span class="text-white text-xs font-semibold flex items-center gap-1.5">
+                      <span class="text-mistral-ink text-xs font-semibold flex items-center gap-1.5">
                         <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span> Derin İncele
                       </span>
                     </div>

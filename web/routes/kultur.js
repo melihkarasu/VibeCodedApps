@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/kultur/app.css?v=20261023a">
-      <script src="/static/apps/kultur/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/kultur/app.css?v=20261202a">
+      <script src="/static/apps/kultur/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -45,16 +45,16 @@ module.exports = function(pageTemplate) {
         <button onclick="switchArenaTab('solo')" id="tab-btn-solo" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold bg-yellow-500 text-slate-950 transition flex items-center gap-2 shadow">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Tek Başına Oyna
         </button>
-        <button onclick="switchArenaTab('duel')" id="tab-btn-duel" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
+        <button onclick="switchArenaTab('duel')" id="tab-btn-duel" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span> 1v1 Düello Arenası
         </button>
-        <button onclick="switchArenaTab('history')" id="tab-btn-history" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
+        <button onclick="switchArenaTab('history')" id="tab-btn-history" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Karşılaşma Geçmişi
         </button>
-        <button onclick="switchArenaTab('stats')" id="tab-btn-stats" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
+        <button onclick="switchArenaTab('stats')" id="tab-btn-stats" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> İstatistik & Başarımlar
         </button>
-        <button onclick="switchArenaTab('leaderboard')" id="tab-btn-leaderboard" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
+        <button onclick="switchArenaTab('leaderboard')" id="tab-btn-leaderboard" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Liderlik Tablosu
         </button>
       </div>
@@ -112,7 +112,7 @@ module.exports = function(pageTemplate) {
             <div class="flex items-center gap-4">
               <div class="text-right">
                 <span class="text-[10px] text-mistral-slate block uppercase">Puan</span>
-                <span id="game-score-display" class="font-extrabold text-sm text-yellow-400 font-mono">0</span>
+                <span id="game-score-display" class="font-extrabold text-sm text-amber-700 font-mono">0</span>
               </div>
               <div class="text-right">
                 <span class="text-[10px] text-mistral-slate block uppercase">Seri</span>
@@ -151,15 +151,15 @@ module.exports = function(pageTemplate) {
           <div class="grid grid-cols-3 gap-3">
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline">
               <span class="text-[10px] text-mistral-slate uppercase">Toplam Puan</span>
-              <div id="res-score" class="text-2xl font-black text-yellow-400 font-mono mt-0.5">0</div>
+              <div id="res-score" class="text-2xl font-black text-amber-700 font-mono mt-0.5">0</div>
             </div>
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline">
               <span class="text-[10px] text-mistral-slate uppercase">Doğru / Yanlış</span>
-              <div id="res-correct-count" class="text-2xl font-black text-emerald-400 font-mono mt-0.5">0/10</div>
+              <div id="res-correct-count" class="text-2xl font-black text-emerald-700 font-mono mt-0.5">0/10</div>
             </div>
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline">
               <span class="text-[10px] text-mistral-slate uppercase">Kazanılan XP</span>
-              <div id="res-xp-earned" class="text-2xl font-black text-amber-400 font-mono mt-0.5">+0</div>
+              <div id="res-xp-earned" class="text-2xl font-black text-amber-700 font-mono mt-0.5">+0</div>
             </div>
           </div>
 
@@ -270,7 +270,7 @@ module.exports = function(pageTemplate) {
                 <span id="duel-p1-fallback"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
               </div>
               <h4 id="duel-p1-name" class="font-bold text-sm text-mistral-ink truncate">Oyuncu 1</h4>
-              <div id="duel-p1-score" class="text-xl font-black text-yellow-400 font-mono mt-1">0 Puan</div>
+              <div id="duel-p1-score" class="text-xl font-black text-amber-700 font-mono mt-1">0 Puan</div>
             </div>
 
             <!-- Oyuncu 2 -->
@@ -325,15 +325,15 @@ module.exports = function(pageTemplate) {
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center">
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Toplam Oyun</span>
-              <div id="stat-total-games" class="text-2xl font-black text-white font-mono mt-1">0</div>
+              <div id="stat-total-games" class="text-2xl font-black text-mistral-ink font-mono mt-1">0</div>
             </div>
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center">
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Doğruluk Oranı</span>
-              <div id="stat-accuracy" class="text-2xl font-black text-emerald-400 font-mono mt-1">%0</div>
+              <div id="stat-accuracy" class="text-2xl font-black text-emerald-700 font-mono mt-1">%0</div>
             </div>
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center">
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Düello Karnesi (G/M)</span>
-              <div id="stat-win-loss" class="text-2xl font-black text-yellow-400 font-mono mt-1">0 / 0</div>
+              <div id="stat-win-loss" class="text-2xl font-black text-amber-700 font-mono mt-1">0 / 0</div>
             </div>
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center">
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Rekor Skor</span>
@@ -376,7 +376,7 @@ module.exports = function(pageTemplate) {
                 <th scope="col" class="pb-3 text-right pr-2">Toplam XP</th>
               </tr>
             </thead>
-            <tbody id="leaderboard-tbody" class="divide-y divide-slate-700/60">
+            <tbody id="leaderboard-tbody" class="divide-y divide-mistral-hairline">
               <!-- JS ile liderlik tablosu -->
             </tbody>
           </table>

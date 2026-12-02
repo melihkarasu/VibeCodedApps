@@ -226,7 +226,7 @@ const WISHLIST_KEY = '***';
                   <h3 class="font-bold text-sm text-mistral-ink group-hover:text-violet-400 transition truncate">${d.title}</h3>
                   <div class="flex items-center gap-2 mt-1">
                     <span class="text-xs text-mistral-stone line-through font-mono">$${d.normalPrice}</span>
-                    <span class="text-base font-black text-emerald-400 font-mono">$${d.salePrice}</span>
+                    <span class="text-base font-black text-emerald-700 font-mono">$${d.salePrice}</span>
                   </div>
                   ${steamRating ? `<p class="text-[10px] text-mistral-slate truncate mt-1">${steamRating}</p>` : ''}
                 </div>
@@ -315,7 +315,7 @@ const WISHLIST_KEY = '***';
               <div class="flex-1 min-w-0">
                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-xs text-mistral-ink truncate block hover:text-violet-600 transition">${item.title}</a>
                 <div class="flex items-center gap-1.5 text-[11px] font-mono mt-0.5">
-                  <span class="text-emerald-400 font-bold">${item.price}</span>
+                  <span class="text-emerald-700 font-bold">${item.price}</span>
                   <span class="text-mistral-stone line-through">${item.oldPrice}</span>
                 </div>
               </div>

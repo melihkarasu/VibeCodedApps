@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/doga/app.css?v=20261023a">
-      <script src="/static/apps/doga/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/doga/app.css?v=20261202a">
+      <script src="/static/apps/doga/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -38,7 +38,7 @@ module.exports = function(pageTemplate) {
                 <span id="player-bird-place" class="text-xs text-mistral-slate font-mono truncate">Türkiye / Ege Havzası</span>
               </div>
               <h2 id="player-bird-name" class="text-xl sm:text-2xl font-black text-mistral-ink truncate">Bülbül (Common Nightingale)</h2>
-              <p id="player-bird-sci" class="text-xs text-emerald-400 font-mono italic truncate mt-0.5">Luscinia megarhynchos</p>
+              <p id="player-bird-sci" class="text-xs text-emerald-700 font-mono italic truncate mt-0.5">Luscinia megarhynchos</p>
             </div>
           </div>
 

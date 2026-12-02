@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/dns/app.css?v=20261023a">
-      <script src="/static/apps/dns/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/dns/app.css?v=20261202a">
+      <script src="/static/apps/dns/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -79,7 +79,7 @@ module.exports = function(pageTemplate) {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="p-5 rounded-2xl bg-white border border-mistral-hairline shadow">
             <span class="text-[10px] text-mistral-slate uppercase font-bold">Cloudflare DoH Çözümleme</span>
-            <div class="text-2xl font-black text-cyan-400 font-mono mt-1" id="val-cf-latency">-- ms</div>
+            <div class="text-2xl font-black text-teal-700 font-mono mt-1" id="val-cf-latency">-- ms</div>
             <p class="text-[11px] text-mistral-slate mt-1">1.1.1.1 Anycast Güvenli DNS</p>
           </div>
 

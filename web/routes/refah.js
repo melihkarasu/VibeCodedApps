@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <script src="/static/apps/refah/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/refah/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -131,7 +131,7 @@ module.exports = function(pageTemplate) {
                 <!-- Dinamik ülke başlıkları -->
               </tr>
             </thead>
-            <tbody id="table-body-rows" class="divide-y divide-slate-700/60">
+            <tbody id="table-body-rows" class="divide-y divide-mistral-hairline">
               <!-- JS ile doldurulur -->
             </tbody>
           </table>

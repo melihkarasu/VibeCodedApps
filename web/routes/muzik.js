@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/muzik/app.css?v=20261023a">
-      <script src="/static/apps/muzik/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/muzik/app.css?v=20261202a">
+      <script src="/static/apps/muzik/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -157,7 +157,7 @@ module.exports = function(pageTemplate) {
                   <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Sözleri Kopyala
                 </button>
                 <span class="text-slate-700">•</span>
-                <button onclick="toggleModalFavorite()" id="btn-modal-fav" class="text-mistral-slate hover:text-amber-400 transition flex items-center gap-1">
+                <button onclick="toggleModalFavorite()" id="btn-modal-fav" class="text-mistral-slate hover:text-amber-600 transition flex items-center gap-1">
                   <span id="modal-fav-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span> <span id="modal-fav-text">Listeme Ekle</span>
                 </button>
               </div>

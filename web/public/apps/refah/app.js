@@ -157,12 +157,12 @@ const COUNTRY_META = {
               <div class="p-5 rounded-2xl bg-white border border-mistral-hairline shadow flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-2">
-                    <span class="flex items-center gap-1.5 font-bold text-xs text-white">
+                    <span class="flex items-center gap-1.5 font-bold text-xs text-mistral-ink">
                       <span>${m.flag}</span> ${m.name}
                     </span>
                     <span class="text-[10px] text-mistral-slate font-mono">${latest ? latest.year : '-'}</span>
                   </div>
-                  <div class="text-2xl font-black text-white font-mono mt-1" style="color: ${m.color}">
+                  <div class="text-2xl font-black text-mistral-ink font-mono mt-1" style="color: ${m.color}">
                     ${latest ? latest.value.toLocaleString('tr-TR', { maximumFractionDigits: indMeta.decimals }) : '-'}
                   </div>
                   <p class="text-[11px] text-mistral-slate mt-1">
@@ -171,7 +171,7 @@ const COUNTRY_META = {
                 </div>
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3 text-xs">
                   <span class="text-[10px] text-mistral-slate">Son 5 Yıl Değişimi:</span>
-                  <span class="font-mono font-bold ${changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                  <span class="font-mono font-bold ${changePct >= 0 ? 'text-emerald-700' : 'text-rose-400'}">
                     ${changePct >= 0 ? '+' : ''}%${changePct.toFixed(1)}
                   </span>
                 </div>

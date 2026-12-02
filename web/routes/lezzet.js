@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/lezzet/app.css?v=20261023a">
-      <script src="/static/apps/lezzet/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/lezzet/app.css?v=20261202a">
+      <script src="/static/apps/lezzet/app.js?v=20261202a" defer></script>
     `;
 
     const content = `

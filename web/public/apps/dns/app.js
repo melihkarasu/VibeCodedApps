@@ -247,7 +247,7 @@ const STORAGE_KEY = '***';
                 <div class="text-[10px] text-mistral-stone font-mono mt-0.5">${res.ip} • ${res.location}</div>
               </div>
               <div class="text-right">
-                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono font-bold">
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 font-mono font-bold">
                   Yayılmış
                 </span>
                 <span class="block text-[10px] text-mistral-slate font-mono truncate max-w-[110px] mt-0.5">${firstIp}</span>

@@ -155,18 +155,18 @@ function renderBooks(list) {
       <div>
         <div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden mb-2.5 bg-mistral-canvas shadow">
           <img src="${b.cover}" alt="${b.title}" class="book-cover-img w-full h-full object-cover transition-transform duration-500">
-          <div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-emerald-400 font-mono font-bold">
+          <div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-emerald-700 font-mono font-bold">
             ${b.year > 0 ? b.year : 'M.Ö.' + Math.abs(b.year)}
           </div>
         </div>
 
-        <h4 class="font-bold text-xs text-mistral-ink group-hover:text-emerald-400 transition truncate">${b.titleTr || b.title}</h4>
+        <h4 class="font-bold text-xs text-mistral-ink group-hover:text-emerald-700 transition truncate">${b.titleTr || b.title}</h4>
         <p class="text-[11px] text-mistral-slate truncate mt-0.5">${b.author}</p>
       </div>
 
       <div class="pt-2 border-t border-mistral-hairline flex items-center justify-between mt-2.5 text-[10px]">
         <span class="text-mistral-stone font-mono">${b.words}</span>
-        <span class="text-emerald-400 font-bold group-hover:underline">Oku &rarr;</span>
+        <span class="text-emerald-700 font-bold group-hover:underline">Oku &rarr;</span>
       </div>
     </div>
   `).join('');
@@ -398,13 +398,13 @@ function renderShelf() {
     <div class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/40 transition flex items-center gap-3">
       <img src="${item.cover}" class="w-12 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" onclick="openBookReader(${item.id})">
       <div class="flex-1 min-w-0">
-        <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-400" onclick="openBookReader(${item.id})">${item.title}</h4>
+        <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-700" onclick="openBookReader(${item.id})">${item.title}</h4>
         <p class="text-[10px] text-mistral-slate truncate">${item.author}</p>
         <div class="flex items-center gap-2 mt-1">
           <div class="w-16 h-1 rounded-full bg-white overflow-hidden">
             <div class="h-full bg-emerald-500" style="width: ${item.progressPct || 0}%;"></div>
           </div>
-          <span class="text-[9px] text-emerald-400 font-mono font-bold">%${item.progressPct || 0}</span>
+          <span class="text-[9px] text-emerald-700 font-mono font-bold">%${item.progressPct || 0}</span>
         </div>
       </div>
       <button onclick="removeFromShelf(${item.id})" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition cursor-pointer" title="Kaldır"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -675,7 +675,7 @@ function renderSearchResults(books, query) {
       '<div>' +
         '<div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden mb-2.5 bg-mistral-canvas shadow-inner">' +
           '<img src="' + b.cover + '" alt="' + b.title + '" class="book-cover-img w-full h-full object-cover transition-transform duration-500" onerror="handleImgError(this)">' +
-          '<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-emerald-400 font-mono font-bold">' + yearText + '</div>' +
+          '<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-emerald-700 font-mono font-bold">' + yearText + '</div>' +
         '</div>' +
         '<h4 class="font-bold text-xs text-mistral-ink group-hover:text-emerald-500 transition line-clamp-2 leading-tight" title="' + displayTitle + '">' + (b.trTitle || b.title) + '</h4>' +
         '<p class="text-[11px] text-mistral-slate truncate mt-1">' + b.author + '</p>' +

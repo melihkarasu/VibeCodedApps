@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/karbon/app.css?v=20261023a">
-      <script src="/static/apps/karbon/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/karbon/app.css?v=20261202a">
+      <script src="/static/apps/karbon/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -70,7 +70,7 @@ module.exports = function(pageTemplate) {
               <div id="res-grade-badge" class="w-24 h-24 rounded-full border-4 flex items-center justify-center font-black text-4xl shadow-inner mb-3">
                 A
               </div>
-              <span id="res-cleaner-pct" class="text-xs font-bold text-emerald-400">
+              <span id="res-cleaner-pct" class="text-xs font-bold text-emerald-700">
                 Web'in %82'sinden daha temiz
               </span>
             </div>
@@ -109,7 +109,7 @@ module.exports = function(pageTemplate) {
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-mistral-hairline text-center">
                   <span class="text-[10px] text-mistral-slate uppercase">Sıkıştırma</span>
-                  <div id="res-compression" class="text-sm font-bold text-emerald-400 font-mono mt-0.5">Aktif (gzip)</div>
+                  <div id="res-compression" class="text-sm font-bold text-emerald-700 font-mono mt-0.5">Aktif (gzip)</div>
                 </div>
               </div>
             </div>
@@ -158,7 +158,7 @@ module.exports = function(pageTemplate) {
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center flex flex-col justify-between">
               <span class="text-3xl mb-2"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Gereken Ağaç Sayısı</span>
-              <div id="sim-trees" class="text-xl font-black text-emerald-400 font-mono mt-1">2 Ağaç</div>
+              <div id="sim-trees" class="text-xl font-black text-emerald-700 font-mono mt-1">2 Ağaç</div>
               <span class="text-[10px] text-mistral-stone mt-1">Yıllık CO2 emilimi için</span>
             </div>
 
@@ -172,7 +172,7 @@ module.exports = function(pageTemplate) {
             <div class="p-4 rounded-2xl bg-white border border-mistral-hairline text-center flex flex-col justify-between">
               <span class="text-3xl mb-2"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
               <span class="text-[10px] text-mistral-slate uppercase font-semibold">Telefon Şarjı</span>
-              <div id="sim-phones" class="text-xl font-black text-amber-400 font-mono mt-1">3.500 Kez</div>
+              <div id="sim-phones" class="text-xl font-black text-amber-700 font-mono mt-1">3.500 Kez</div>
               <span class="text-[10px] text-mistral-stone mt-1">Akıllı telefon tam şarjı</span>
             </div>
           </div>

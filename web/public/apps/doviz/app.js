@@ -312,7 +312,7 @@ const CURRENCIES = {
                 <span class="font-bold text-mistral-ink">${pair.from}/${pair.to}</span>
                 <span>${cFrom.flag}${cTo.flag}</span>
               </div>
-              <div class="text-base font-extrabold text-emerald-400">
+              <div class="text-base font-extrabold text-emerald-700">
                 ${rate ? rate.toFixed(4) : '-'}
               </div>
             `;
@@ -350,7 +350,7 @@ const CURRENCIES = {
                     </div>
                   </td>
                   <td class="py-2.5 text-right font-mono text-mistral-slate">${fBuy}</td>
-                  <td class="py-2.5 text-right font-mono font-bold text-emerald-400">${fSell}</td>
+                  <td class="py-2.5 text-right font-mono font-bold text-emerald-700">${fSell}</td>
                   <td class="py-2.5 text-right font-mono text-mistral-slate">${bSell}</td>
                 </tr>
               `;
@@ -374,7 +374,7 @@ const CURRENCIES = {
                       </div>
                     </td>
                     <td class="py-2.5 text-right font-mono text-mistral-slate">${rate.toFixed(4)}</td>
-                    <td class="py-2.5 text-right font-mono font-bold text-emerald-400">${total.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${c.symbol}</td>
+                    <td class="py-2.5 text-right font-mono font-bold text-emerald-700">${total.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${c.symbol}</td>
                     <td class="py-2.5 text-right font-mono text-mistral-stone">-</td>
                   </tr>
                 `;
@@ -443,7 +443,7 @@ const CURRENCIES = {
               
               const chgEl = document.getElementById('stat-change');
               chgEl.innerText = (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%';
-              chgEl.className = 'text-sm font-bold mt-0.5 ' + (changePct >= 0 ? 'text-emerald-400' : 'text-rose-400');
+              chgEl.className = 'text-sm font-bold mt-0.5 ' + (changePct >= 0 ? 'text-emerald-700' : 'text-rose-400');
             }
 
             renderChart(dates, values);
@@ -546,7 +546,7 @@ const CURRENCIES = {
             
             const profEl = document.getElementById('sim-profit');
             profEl.innerText = (profit >= 0 ? '+' : '') + profit.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ` ₺ (%${profitPct.toFixed(1)})`;
-            profEl.className = 'text-sm font-bold mt-0.5 ' + (profit >= 0 ? 'text-emerald-400' : 'text-rose-400');
+            profEl.className = 'text-sm font-bold mt-0.5 ' + (profit >= 0 ? 'text-emerald-700' : 'text-rose-400');
           } catch(e) {
             console.error('Simülasyon hatası:', e);
           }
@@ -593,10 +593,10 @@ const CURRENCIES = {
           const btn = document.getElementById('btn-fav-star');
           if (isFav) {
             star.innerText = '';
-            btn.className = 'text-xs text-amber-400 font-medium transition flex items-center gap-1';
+            btn.className = 'text-xs text-amber-600 font-medium transition flex items-center gap-1';
           } else {
             star.innerText = '';
-            btn.className = 'text-xs text-mistral-slate hover:text-amber-400 transition flex items-center gap-1';
+            btn.className = 'text-xs text-mistral-slate hover:text-amber-600 transition flex items-center gap-1';
           }
         }
 

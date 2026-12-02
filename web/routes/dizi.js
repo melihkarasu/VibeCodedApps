@@ -1,8 +1,8 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <link rel="stylesheet" href="/static/apps/dizi/app.css?v=20261023a">
-      <script src="/static/apps/dizi/app.js?v=20261023a" defer></script>
+      <link rel="stylesheet" href="/static/apps/dizi/app.css?v=20261202a">
+      <script src="/static/apps/dizi/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -56,15 +56,15 @@ module.exports = function(pageTemplate) {
           <!-- Hazır Örnek Linkler -->
           <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
             <span class="text-mistral-stone text-[11px]">Hızlı Örnekler:</span>
-            <button onclick="quickImdb('tt0903747')" class="text-[11px] text-amber-400 hover:underline">Breaking Bad</button>
+            <button onclick="quickImdb('tt0903747')" class="text-[11px] text-amber-700 hover:underline font-medium">Breaking Bad</button>
             <span class="text-slate-700">•</span>
-            <button onclick="quickImdb('tt1534360')" class="text-[11px] text-amber-400 hover:underline">Ezel</button>
+            <button onclick="quickImdb('tt1534360')" class="text-[11px] text-amber-700 hover:underline font-medium">Ezel</button>
             <span class="text-slate-700">•</span>
-            <button onclick="quickImdb('tt1375666')" class="text-[11px] text-amber-400 hover:underline">Inception (Film)</button>
+            <button onclick="quickImdb('tt1375666')" class="text-[11px] text-amber-700 hover:underline font-medium">Inception (Film)</button>
             <span class="text-slate-700">•</span>
-            <button onclick="quickImdb('tt0944947')" class="text-[11px] text-amber-400 hover:underline">Game of Thrones</button>
+            <button onclick="quickImdb('tt0944947')" class="text-[11px] text-amber-700 hover:underline font-medium">Game of Thrones</button>
             <span class="text-slate-700">•</span>
-            <button onclick="quickImdb('tt0421384')" class="text-[11px] text-amber-400 hover:underline">Kurtlar Vadisi</button>
+            <button onclick="quickImdb('tt0421384')" class="text-[11px] text-amber-700 hover:underline font-medium">Kurtlar Vadisi</button>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ module.exports = function(pageTemplate) {
 
         <div id="search-results-banner" class="hidden text-xs text-blue-400 font-semibold flex items-center gap-2">
           <span>Arama Sonuçları Gösteriliyor</span>
-          <button onclick="clearSearchResults()" class="text-mistral-slate hover:text-white underline">İzleme Listeme Dön</button>
+          <button onclick="clearSearchResults()" class="text-mistral-slate hover:text-mistral-ink underline">İzleme Listeme Dön</button>
         </div>
       </div>
 
@@ -139,7 +139,7 @@ module.exports = function(pageTemplate) {
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div class="p-5 rounded-2xl bg-white border border-mistral-hairline text-center">
             <span class="text-[10px] text-mistral-slate uppercase font-semibold">Toplam Yapım</span>
-            <div id="stat-total-shows" class="text-2xl font-black text-white font-mono mt-1">0</div>
+            <div id="stat-total-shows" class="text-2xl font-black text-mistral-ink font-mono mt-1">0</div>
           </div>
           <div class="p-5 rounded-2xl bg-white border border-mistral-hairline text-center">
             <span class="text-[10px] text-mistral-slate uppercase font-semibold">İzlenen Bölüm</span>
@@ -147,11 +147,11 @@ module.exports = function(pageTemplate) {
           </div>
           <div class="p-5 rounded-2xl bg-white border border-mistral-hairline text-center">
             <span class="text-[10px] text-mistral-slate uppercase font-semibold">Toplam Ekran Süresi</span>
-            <div id="stat-total-time" class="text-xl font-black text-emerald-400 font-mono mt-1">0 Saat</div>
+            <div id="stat-total-time" class="text-xl font-black text-emerald-700 font-mono mt-1">0 Saat</div>
           </div>
           <div class="p-5 rounded-2xl bg-white border border-mistral-hairline text-center">
             <span class="text-[10px] text-mistral-slate uppercase font-semibold">Ortalama Puan</span>
-            <div id="stat-avg-rating" class="text-2xl font-black text-amber-400 font-mono mt-1">0.0</div>
+            <div id="stat-avg-rating" class="text-2xl font-black text-amber-700 font-mono mt-1">0.0</div>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@ module.exports = function(pageTemplate) {
 
             <div class="flex-1 text-center sm:text-left min-w-0">
               <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-                <span id="modal-imdb-badge" class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 font-black text-xs font-mono"></span>
+                <span id="modal-imdb-badge" class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-black text-xs font-mono"></span>
                 <span id="modal-year-badge" class="px-2 py-0.5 rounded-lg bg-white text-mistral-slate text-xs font-mono"></span>
                 <span id="modal-type-badge" class="px-2 py-0.5 rounded-lg bg-blue-500/20 text-blue-400 text-xs font-semibold uppercase"></span>
               </div>

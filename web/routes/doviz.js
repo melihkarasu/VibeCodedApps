@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <script src="/static/apps/doviz/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/doviz/app.js?v=20261202a" defer></script>
     `;
 
     const content = `
@@ -60,7 +60,7 @@ module.exports = function(pageTemplate) {
                 <button onclick="setTcmbRateType('banknoteBuying')" id="btn-type-banknoteBuying" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Efektif Alış</button>
               </div>
 
-              <button onclick="toggleFavorite()" id="btn-fav-star" class="text-xs text-mistral-slate hover:text-amber-400 transition flex items-center gap-1">
+              <button onclick="toggleFavorite()" id="btn-fav-star" class="text-xs text-mistral-slate hover:text-amber-600 transition flex items-center gap-1">
                 <span id="star-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Favorilere Ekle
               </button>
             </div>
@@ -103,13 +103,13 @@ module.exports = function(pageTemplate) {
             <!-- Sonuç Kutusu -->
             <div class="p-5 rounded-xl bg-white border border-mistral-hairline">
               <div class="text-xs text-mistral-slate mb-1" id="res-calc-formula">100 USD =</div>
-              <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight" id="res-main-amount">
+              <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700 tracking-tight" id="res-main-amount">
                 Hesaplanıyor...
               </div>
               <div class="mt-3 pt-3 border-t border-mistral-hairline flex flex-wrap items-center justify-between text-xs text-mistral-slate gap-2">
                 <div id="res-unit-rate">1 USD = 0.00 TRY</div>
                 <div id="res-inverse-rate">1 TRY = 0.00 USD</div>
-                <button onclick="copyRateToClipboard()" class="text-mistral-slate hover:text-emerald-400 transition flex items-center gap-1">
+                <button onclick="copyRateToClipboard()" class="text-mistral-slate hover:text-emerald-700 transition flex items-center gap-1">
                   <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Kuru Kopyala
                 </button>
               </div>
@@ -204,7 +204,7 @@ module.exports = function(pageTemplate) {
               </div>
               <div>
                 <span class="text-[10px] text-mistral-slate uppercase">Bugünkü TRY Değeri</span>
-                <div class="text-sm font-bold text-emerald-400 mt-0.5" id="sim-now-val">-</div>
+                <div class="text-sm font-bold text-emerald-700 mt-0.5" id="sim-now-val">-</div>
               </div>
               <div>
                 <span class="text-[10px] text-mistral-slate uppercase">Net Kâr / Getiri</span>
@@ -240,7 +240,7 @@ module.exports = function(pageTemplate) {
                     <th scope="col" class="pb-2 font-medium text-right" id="th-col-3">Efektif Satış</th>
                   </tr>
                 </thead>
-                <tbody id="multi-rates-tbody" class="divide-y divide-slate-700/50">
+                <tbody id="multi-rates-tbody" class="divide-y divide-mistral-hairline">
                   <!-- JS ile doldurulur -->
                 </tbody>
               </table>
