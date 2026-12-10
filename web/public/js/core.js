@@ -92,7 +92,7 @@ function syncAuthCookies(prof, token) {
     if (prof) {
       document.cookie = 'vibe_user=' + encodeURIComponent(JSON.stringify(prof)) + '; path=/; max-age=31536000; SameSite=Lax';
     }
-    if (token) {
+    if (typeof token === "string" && token.length >= 10) {
       document.cookie = 'vibe_token=' + encodeURIComponent(token) + '; path=/; max-age=31536000; SameSite=Lax';
     }
   } catch (e) {}
@@ -394,7 +394,7 @@ function parseJwtPayload(token) {
 window.logout = async function() {
   const token = localStorage.getItem('vibe_token');
   try {
-    if (token) {
+    if (typeof token === "string" && token.length >= 10) {
       await fetch('/auth/v1/logout', {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + token }

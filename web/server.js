@@ -1,16 +1,43 @@
 const express = require('express');
 const path = require('path');
+const crypto = require('crypto');
 const app = express();
 app.disable('x-powered-by');
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
+// CSP Nonce Generator - generates a unique nonce per request
+app.use((req, res, next) => {
+  res.locals.cspNonce = crypto.randomBytes(16).toString('base64');
+  // Set CSP header with nonce
+  const nonce = res.locals.cspNonce;
+  res.setHeader('Content-Security-Policy', 
+    `default-src 'self' https: data: blob:; ` +
+    `script-src 'self' 'nonce-${nonce}' https:; ` +
+    `style-src 'self' 'unsafe-inline' https:; ` +
+    `img-src 'self' data: blob: https:; ` +
+    `font-src 'self' data: https:; ` +
+    `connect-src 'self' https: wss:; ` +
+    `worker-src 'self' blob:; ` +
+    `frame-src 'self' https:; ` +
+    `object-src 'none'; ` +
+    `base-uri 'self'; ` +
+    `frame-ancestors 'self';`
+  );
+  next();
+});
+
 // Statik Dosyalar (CSS, JS, Uygulama Varlıkları - Cache Destekli)
 app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
 
 // Ortak Sayfa Şablonu (Tailwind, Header, Zero-Flicker SSO Auth & Token Refresh)
 const pageTemplate = require('./template');
+
+// Wrapper to inject CSP nonce into pageTemplate
+function withNonce(template) {
+  return (req, res, title, content, extraHead = '') => template(title, content, extraHead, res.locals.cspNonce);
+}
 
 // Health Check Endpoint
 app.get('/health', (req, res) => {
@@ -29,12 +56,12 @@ app.use('/api', require('./routes/api'));
 // -------------------------------------------------------------
 // 2. Vitrin & SSO Auth Sayfaları (Ana Sayfa Doğrudan /)
 // -------------------------------------------------------------
-app.get('/', require('./routes/vitrin')(pageTemplate));
-require('./routes/legal')(app, pageTemplate);
+app.get('/', (req, res) => require('./routes/vitrin')(withNonce(pageTemplate))(req, res));
+require('./routes/legal')(app, (title, content, extraHead) => pageTemplate(title, content, extraHead, res.locals.cspNonce));
 app.get('/app', (req, res) => res.redirect(301, '/'));
 
-app.get(['/auth', '/app/auth'], require('./routes/auth')(pageTemplate));
-app.get(['/admin', '/app/admin'], require('./routes/admin')(pageTemplate));
+app.get(['/auth', '/app/auth'], (req, res) => require('./routes/auth')(withNonce(pageTemplate))(req, res));
+app.get(['/admin', '/app/admin'], (req, res) => require('./routes/admin')(withNonce(pageTemplate))(req, res));
 
 // -------------------------------------------------------------
 // 3. Mikro Uygulama Modülleri (Hem /:name hem /app/:name destekli)
@@ -120,11 +147,11 @@ try {
 }
 
 routeMap.forEach(item => {
-  const handler = require(item.route)(pageTemplate);
+  const handler = require(item.route)(withNonce(pageTemplate));
   if (handler && Array.isArray(handler.stack)) {
     app.use(item.paths, handler);
   } else {
-    app.get(item.paths, handler);
+    app.get(item.paths, (req, res) => handler(req, res));
   }
 });
 

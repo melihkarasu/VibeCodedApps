@@ -20,13 +20,13 @@ function getDynamicAppCount() {
   return 50;
 }
 
-const pageTemplate = (title, content, extraHead = '') => `
+const pageTemplate = (title, content, extraHead = '', nonce = '') => `
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <script>
+  <script nonce="{nonce}">
   (function() {
     try {
       var rawHash = window.location.hash || '';
@@ -80,7 +80,7 @@ const pageTemplate = (title, content, extraHead = '') => `
   <!-- Favicon: Premium Siyah Zemin Üzerinde Geometrik MK Monogramı -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
   <!-- Web Awesome <wa-icon> Custom Element Desteği -->
-  <script>
+  <script nonce="{nonce}">
     if (typeof customElements !== 'undefined' && !customElements.get('wa-icon')) {
       customElements.define('wa-icon', class extends HTMLElement {
         connectedCallback() {
@@ -201,7 +201,7 @@ const pageTemplate = (title, content, extraHead = '') => `
           <span>Giriş Yap (SSO)</span>
         </a>
       </div>
-      <script>
+      <script nonce="{nonce}">
         (function() {
           function esc(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
           function safeAvatar(url) { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } }
@@ -225,7 +225,7 @@ const pageTemplate = (title, content, extraHead = '') => `
                   '<button type="button" onclick="logout()" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>' +
                 '</div>';
                 var token = localStorage.getItem('vibe_token');
-                if (token) {
+                if (typeof token === 'string' && token.length >= 10) {
                   fetch('/api/admin/check', { headers: { 'Authorization': 'Bearer ' + token } })
                     .then(function(r) { return r.json(); })
                     .then(function(d) {

@@ -641,12 +641,20 @@ const IGNORED_DIRS = /(^|\/)(\.git|node_modules|\.next|dist|build|vendor|__pycac
 async function readBrowserFileList(fileList) {
   const loaded = [];
   const maxFiles = 250;
+  const ALLOWED_MIME = [
+    'text/', 'application/javascript', 'application/json', 'application/xml',
+    'application/x-yaml', 'application/yaml', 'application/typescript',
+    'application/x-httpd-php', 'application/x-httpd-php-source'
+  ];
   for (let i = 0; i < fileList.length && loaded.length < maxFiles; i++) {
     const file = fileList[i];
     const relPath = file.webkitRelativePath || file.name;
     if (IGNORED_DIRS.test(relPath)) continue;
     if (!ALLOWED_EXT.test(relPath) && !relPath.includes('.env')) continue;
     if (file.size > 512 * 1024) continue;
+    // MIME type validation
+    const mime = file.type;
+    if (mime && !ALLOWED_MIME.some(allowed => mime.startsWith(allowed))) continue;
     try {
       const text = await file.text();
       loaded.push({ path: relPath, content: text });
@@ -711,7 +719,7 @@ async function scanGithubRepository() {
 
   try {
     const headers = { 'Accept': 'application/vnd.github+json' };
-    if (token) headers['Authorization'] = 'Bearer ' + token;
+    if (typeof token === 'string' && token.length >= 10) headers['Authorization'] = 'Bearer ' + token;
 
     const repoRes = await fetch('https://api.github.com/repos/' + owner + '/' + repo, { headers });
     if (!repoRes.ok) throw new Error('GitHub repo bilgisi alınamadı (HTTP ' + repoRes.status + ')');
