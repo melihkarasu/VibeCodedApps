@@ -150,27 +150,46 @@ try {
 routeMap.forEach(item => {
   const handlerFactory = require(item.route);
   if (typeof handlerFactory === 'function') {
-    const handler = (req, res, next) => {
+    // Create middleware that gets template at request time
+    const middleware = (req, res, next) => {
       const template = res.locals.pageTemplate;
-      const h = handlerFactory(template);
-      if (h && Array.isArray(h.stack)) {
-        return h(req, res, next);
+      const handlerFactory = require(item.route);
+      if (typeof handlerFactory === 'function') {
+        const h = handlerFactory(res.locals.pageTemplate);
+        if (h && Array.isArray(h.stack)) {
+          return h(req, res, next);
+        } else {
+          return h(req, res);
+        }
       } else {
-        return h(req, res);
+        // Fallback for non-function exports
+        const handler = require(item.route);
+        if (handler && Array.isArray(handler.stack)) {
+          return handler(req, res, next);
+        } else {
+          return handler(req, res);
+        }
       }
     };
-    if (handler && Array.isArray(handler.stack)) {
-      app.use(item.paths, handler);
+    if (Array.isArray(middleware.stack)) {
+      app.use(item.paths, middleware);
     } else {
-      app.get(item.paths, handler);
+      app.get(item.paths, middleware);
     }
   } else {
     // Fallback for non-function exports
-    const handler = require(item.route);
-    if (handler && Array.isArray(handler.stack)) {
-      app.use(item.paths, handler);
+    const middleware = (req, res, next) => {
+      const handler = require(item.route);
+      if (handler && Array.isArray(handler.stack)) {
+        return handler(req, res, next);
+      } else {
+        return handler(req, res);
+      }
+    };
+    if (Array.isArray(middleware.stack)) {
+      app.use(item.paths, middleware);
     } else {
-      app.get(item.paths, handler);
+      app.get(item.paths, middleware);
     }
   }
 });
