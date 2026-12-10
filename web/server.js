@@ -153,22 +153,11 @@ routeMap.forEach(item => {
     // Create middleware that gets template at request time
     const middleware = (req, res, next) => {
       const template = res.locals.pageTemplate;
-      const handlerFactory = require(item.route);
-      if (typeof handlerFactory === 'function') {
-        const h = handlerFactory(res.locals.pageTemplate);
-        if (h && Array.isArray(h.stack)) {
-          return h(req, res, next);
-        } else {
-          return h(req, res);
-        }
+      const h = handlerFactory(template);
+      if (h && Array.isArray(h.stack)) {
+        return h(req, res, next);
       } else {
-        // Fallback for non-function exports
-        const handler = require(item.route);
-        if (handler && Array.isArray(handler.stack)) {
-          return handler(req, res, next);
-        } else {
-          return handler(req, res);
-        }
+        return h(req, res);
       }
     };
     if (Array.isArray(middleware.stack)) {
