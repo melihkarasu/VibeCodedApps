@@ -147,41 +147,47 @@ try {
   console.warn('[Server] Manifest otomatik rota yükleme uyarısı:', err.message);
 }
 
-routeMap.forEach(item => {
-  const handlerFactory = require(item.route);
-  if (typeof handlerFactory === 'function') {
-    // Create middleware that gets template at request time
-    const middleware = (req, res, next) => {
-      const template = res.locals.pageTemplate;
-      const h = handlerFactory(template);
-      if (h && Array.isArray(h.stack)) {
-        return h(req, res, next);
+// Register routes after middleware is set up
+function registerRoutes() {
+  routeMap.forEach(item => {
+    const handlerFactory = require(item.route);
+    if (typeof handlerFactory === 'function') {
+      // Create middleware that gets template at request time
+      const middleware = (req, res, next) => {
+        const template = res.locals.pageTemplate;
+        const h = handlerFactory(template);
+        if (h && Array.isArray(h.stack)) {
+          return h(req, res, next);
+        } else {
+          return h(req, res);
+        }
+      };
+      if (Array.isArray(middleware.stack)) {
+        app.use(item.paths, middleware);
       } else {
-        return h(req, res);
+        app.get(item.paths, middleware);
       }
-    };
-    if (Array.isArray(middleware.stack)) {
-      app.use(item.paths, middleware);
     } else {
-      app.get(item.paths, middleware);
-    }
-  } else {
-    // Fallback for non-function exports
-    const middleware = (req, res, next) => {
-      const handler = require(item.route);
-      if (handler && Array.isArray(handler.stack)) {
-        return handler(req, res, next);
+      // Fallback for non-function exports
+      const middleware = (req, res, next) => {
+        const handler = require(item.route);
+        if (handler && Array.isArray(handler.stack)) {
+          return handler(req, res, next);
+        } else {
+          return handler(req, res);
+        }
+      };
+      if (Array.isArray(middleware.stack)) {
+        app.use(item.paths, middleware);
       } else {
-        return handler(req, res);
+        app.get(item.paths, middleware);
       }
-    };
-    if (Array.isArray(middleware.stack)) {
-      app.use(item.paths, middleware);
-    } else {
-      app.get(item.paths, middleware);
     }
-  }
-});
+  });
+}
+
+// Register routes after all middleware is set up
+registerRoutes();
 
 // Sunucuyu Başlat
 app.listen(port, () => {
