@@ -1,4 +1,4 @@
-module.exports = function registerLegalRoutes(app, pageTemplate) {
+module.exports = function registerLegalRoutes(app) {
   const renderLegalNav = (activeSlug) => `
     <div class="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-mistral-beige-deep/80">
       <a href="/aydinlatma-metni" class="vibe-btn vibe-btn-sm ${activeSlug === 'aydinlatma-metni' ? 'vibe-btn-primary' : 'vibe-btn-secondary'}" style="${activeSlug === 'aydinlatma-metni' ? '' : 'background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;'}">
@@ -13,7 +13,7 @@ module.exports = function registerLegalRoutes(app, pageTemplate) {
       <a href="/kullanim-kosullari" class="vibe-btn vibe-btn-sm ${activeSlug === 'kullanim-kosullari' ? 'vibe-btn-primary' : 'vibe-btn-secondary'}" style="${activeSlug === 'kullanim-kosullari' ? '' : 'background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;'}">
         Kullanım Koşulları
       </a>
-      <button type="button" onclick="window.openVibeCookieModal && window.openVibeCookieModal()" class="vibe-btn vibe-btn-sm cursor-pointer" style="background:#FFF7ED !important; color:#EA580C !important; border:1px solid #FDBA74 !important; font-weight:600 !important;">
+      <button type="button" data-vibe-action="open" class="vibe-btn vibe-btn-sm cursor-pointer" style="background:#FFF7ED !important; color:#EA580C !important; border:1px solid #FDBA74 !important; font-weight:600 !important;">
         Çerez Tercihleri
       </button>
     </div>
@@ -142,7 +142,7 @@ module.exports = function registerLegalRoutes(app, pageTemplate) {
         </section>
       </div>
     `;
-    res.send(pageTemplate('Aydınlatma Metni', content));
+    res.send(res.locals.pageTemplate('Aydınlatma Metni', content));
   });
 
   // 2. /kullanim-kosullari
@@ -201,7 +201,7 @@ module.exports = function registerLegalRoutes(app, pageTemplate) {
         </section>
       </div>
     `;
-    res.send(pageTemplate('Kullanım Koşulları', content));
+    res.send(res.locals.pageTemplate('Kullanım Koşulları', content));
   });
 
   // 3. /gizlilik-politikasi
@@ -247,7 +247,7 @@ module.exports = function registerLegalRoutes(app, pageTemplate) {
         </section>
       </div>
     `;
-    res.send(pageTemplate('Gizlilik Politikası', content));
+    res.send(res.locals.pageTemplate('Gizlilik Politikası', content));
   });
 
   // 4. /cerez-politikasi
@@ -372,13 +372,13 @@ module.exports = function registerLegalRoutes(app, pageTemplate) {
             Aşağıdaki butona tıklayarak veya sayfanın en altındaki (Footer) <strong>"Çerez Tercihleri"</strong> bağlantısını kullanarak Analitik ve Reklam çerezlerine verdiğiniz onayı dilediğiniz zaman değiştirebilir ya da geri çekebilirsiniz. Ayrıca tarayıcınızın gizlilik ayarlarından çerezleri ve <code>localStorage</code> verilerini her zaman temizleyebilirsiniz.
           </p>
           <div>
-            <button type="button" onclick="window.openVibeCookieModal && window.openVibeCookieModal()" class="vibe-btn vibe-btn-primary cursor-pointer" style="padding:0.625rem 1.25rem; font-size:0.875rem;">
+            <button type="button" data-vibe-action="open" class="vibe-btn vibe-btn-primary cursor-pointer" style="padding:0.625rem 1.25rem; font-size:0.875rem;">
               Çerez Tercih Panelini Aç
             </button>
           </div>
         </section>
       </div>
     `;
-    res.send(pageTemplate('Çerez ve Yerel Depolama Politikası', content));
+    res.send(res.locals.pageTemplate('Çerez ve Yerel Depolama Politikası', content));
   });
 };

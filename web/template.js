@@ -26,7 +26,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <script nonce="{nonce}">
+  <script data-cfasync="false" nonce="${nonce}">
   (function() {
     try {
       var rawHash = window.location.hash || '';
@@ -80,7 +80,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
   <!-- Favicon: Premium Siyah Zemin Üzerinde Geometrik MK Monogramı -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
   <!-- Web Awesome <wa-icon> Custom Element Desteği -->
-  <script nonce="{nonce}">
+  <script data-cfasync="false" nonce="${nonce}">
     if (typeof customElements !== 'undefined' && !customElements.get('wa-icon')) {
       customElements.define('wa-icon', class extends HTMLElement {
         connectedCallback() {
@@ -97,7 +97,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
     }
   </script>
   <!--Immediate OAuth Hash Fragment Token Capture & URL Sanitizer -->
-  <script data-cfasync="false">
+  <script data-cfasync="false" nonce="${nonce}">
     (function() {
       try {
         var h = window.location.hash || '';
@@ -120,7 +120,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
     })();
   </script>
   <!-- Privacy-by-Default ConsentGate: Analytics & AdSense load ONLY after explicit user opt-in (KVKK Çerez Rehberi & GDPR) -->
-  <script data-cfasync="false">
+  <script data-cfasync="false" nonce="${nonce}">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {
@@ -201,10 +201,10 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
           <span>Giriş Yap (SSO)</span>
         </a>
       </div>
-      <script nonce="{nonce}">
+      <script data-cfasync="false" nonce="${nonce}">
         (function() {
           function esc(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-          function safeAvatar(url) { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } }
+          function safeAvatar(url) { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? esc(u.href) : ''; } catch { return ''; } }
           try {
             var raw = localStorage.getItem('vibe_user');
             if (raw) {
@@ -222,7 +222,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
                     avatarHtml +
                     '<span class="text-xs font-semibold text-mistral-ink max-w-[96px] sm:max-w-[160px] truncate">' + name + '</span>' +
                   '</div>' +
-                  '<button type="button" onclick="logout()" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>' +
+                  '<button type="button" data-vibe-action="logout" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>' +
                 '</div>';
                 var token = localStorage.getItem('vibe_token');
                 if (typeof token === 'string' && token.length >= 10) {
@@ -283,7 +283,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
         <a href="/gizlilik-politikasi" class="hover:text-mistral-orange transition font-medium">Gizlilik Politikası</a>
         <a href="/cerez-politikasi" class="hover:text-mistral-orange transition font-medium">Çerez Politikası</a>
         <a href="/kullanim-kosullari" class="hover:text-mistral-orange transition font-medium">Kullanım Koşulları</a>
-        <button type="button" onclick="window.openVibeCookieModal && window.openVibeCookieModal()" class="hover:text-mistral-orange transition font-medium cursor-pointer">Çerez Tercihleri</button>
+        <button type="button" data-vibe-action="open" class="hover:text-mistral-orange transition font-medium cursor-pointer">Çerez Tercihleri</button>
       </nav>
     </div>
   </footer>
@@ -319,7 +319,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
     </div>
   </div>
 
-  <script data-cfasync="false">
+  <script data-cfasync="false" nonce="${nonce}">
     (function() {
       try {
         var p = window.location.pathname;
@@ -344,9 +344,9 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
 
   <!-- Global Core Utilities & SSO Authentication (Cache Destekli Statik JS) -->
   <script data-cfasync="false" src="/static/js/vibe-runtime.js?v=20261115b"></script>
-  <script data-cfasync="false" src="/static/js/core.js?v=20261115b"></script>
+  <script data-cfasync="false" src="/static/js/core.js?v=20261210c"></script>
   <!-- AdSense Sadece Yanlar (Side Rail) Koruması: DOM'dan silmeden (no_div hatası üretmeden) alt/üst/içerik reklamlarını gizler -->
-  <script data-cfasync="false">
+  <script data-cfasync="false" nonce="${nonce}">
     (function() {
       function enforceSideRailOnlyAds() {
         try {
@@ -421,13 +421,13 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
         Platformun temel işlevlerini sunmak ve oturum (SSO) durumunuzu korumak için zorunlu teknolojiler (KVKK m.5/2-c, f kapsamında onaya tabi olmaksızın) kullanılmaktadır. Açık rıza vermeniz halinde anonim trafik analizi (Google Analytics) ve yan sütun reklam gösterimi (Google AdSense) çerezleri etkinleştirilir. Detaylı bilgi için <a href="/aydinlatma-metni" class="text-mistral-orange underline font-medium">Aydınlatma Metni</a> ve <a href="/cerez-politikasi" class="text-mistral-orange underline font-medium">Çerez Politikası</a> sayfalarını inceleyebilirsiniz.
       </div>
       <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0">
-        <button type="button" onclick="window.openVibeCookieModal()" class="vibe-btn vibe-btn-sm vibe-btn-secondary flex-1 lg:flex-initial justify-center cursor-pointer" style="background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;">
+        <button type="button" data-vibe-action="open" class="vibe-btn vibe-btn-sm vibe-btn-secondary flex-1 lg:flex-initial justify-center cursor-pointer" style="background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;">
           Tercihleri Yönet
         </button>
-        <button type="button" onclick="window.saveVibeCookieConsent('essential')" class="vibe-btn vibe-btn-sm flex-1 lg:flex-initial justify-center cursor-pointer" style="background:#1E293B !important; color:#FFFFFF !important; border:1px solid #0F172A !important;">
+        <button type="button" data-vibe-action="essential" class="vibe-btn vibe-btn-sm flex-1 lg:flex-initial justify-center cursor-pointer" style="background:#1E293B !important; color:#FFFFFF !important; border:1px solid #0F172A !important;">
           Sadece Zorunlular
         </button>
-        <button type="button" onclick="window.saveVibeCookieConsent('all')" class="vibe-btn vibe-btn-sm vibe-btn-primary flex-1 lg:flex-initial justify-center cursor-pointer">
+        <button type="button" data-vibe-action="all" class="vibe-btn vibe-btn-sm vibe-btn-primary flex-1 lg:flex-initial justify-center cursor-pointer">
           Tümünü Kabul Et
         </button>
       </div>
@@ -438,7 +438,7 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
     <div class="bg-mistral-cream border border-mistral-beige-deep rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl text-mistral-ink">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-mistral-beige-deep">
         <h3 id="vibeCookieModalTitle" class="text-lg sm:text-xl font-bold font-editorial text-mistral-ink">Çerez ve Gizlilik Tercihleri</h3>
-        <button type="button" onclick="window.closeVibeCookieModal()" class="w-8 h-8 rounded-lg border border-mistral-beige-deep bg-white text-mistral-slate hover:text-mistral-ink flex items-center justify-center text-sm font-bold cursor-pointer" aria-label="Kapat">✕</button>
+        <button type="button" data-vibe-action="close" class="w-8 h-8 rounded-lg border border-mistral-beige-deep bg-white text-mistral-slate hover:text-mistral-ink flex items-center justify-center text-sm font-bold cursor-pointer" aria-label="Kapat">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-mistral-slate leading-relaxed mb-4">
         Zorunlu teknolojiler hizmetin sunulması için kanuni istisna kapsamında çalışır. Analitik ve reklam çerezleri ise varsayılan olarak kapalıdır; aşağıdan dilediğiniz zaman açık rıza verebilir veya geri çekebilirsiniz. <a href="/aydinlatma-metni" class="text-mistral-orange underline font-medium">Aydınlatma Metni</a>
@@ -477,20 +477,20 @@ const pageTemplate = (title, content, extraHead = '', nonce = '') => `
       </div>
 
       <div class="flex flex-wrap items-center justify-end gap-2.5 mt-5 pt-4 border-t border-mistral-beige-deep">
-        <button type="button" onclick="window.saveVibeCookieConsent('essential')" class="vibe-btn vibe-btn-sm cursor-pointer" style="background:#1E293B !important; color:#FFFFFF !important; border:1px solid #0F172A !important;">
+        <button type="button" data-vibe-action="essential" class="vibe-btn vibe-btn-sm cursor-pointer" style="background:#1E293B !important; color:#FFFFFF !important; border:1px solid #0F172A !important;">
           Tümünü Reddet
         </button>
-        <button type="button" onclick="window.saveVibeCookieCustom()" class="vibe-btn vibe-btn-sm vibe-btn-secondary cursor-pointer" style="background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;">
+        <button type="button" data-vibe-action="custom" class="vibe-btn vibe-btn-sm vibe-btn-secondary cursor-pointer" style="background:#FFFFFF !important; color:#0F172A !important; border:1px solid #CBD5E1 !important;">
           Seçimi Kaydet
         </button>
-        <button type="button" onclick="window.saveVibeCookieConsent('all')" class="vibe-btn vibe-btn-sm vibe-btn-primary cursor-pointer">
+        <button type="button" data-vibe-action="all" class="vibe-btn vibe-btn-sm vibe-btn-primary cursor-pointer">
           Tümünü Kabul Et
         </button>
       </div>
     </div>
   </div>
 
-  <script data-cfasync="false">
+  <script data-cfasync="false" nonce="${nonce}">
     (function() {
       var STORAGE_KEY = 'vibe_cookie_consent_v1';
       var banner = document.getElementById('vibeCookieBanner');
