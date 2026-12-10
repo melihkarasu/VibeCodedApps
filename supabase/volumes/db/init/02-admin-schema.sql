@@ -106,58 +106,24 @@ BEGIN
 END
 $$;
 
--- Ensure owner account always retains admin role in auth.users even after OAuth metadata sync
-CREATE OR REPLACE FUNCTION public.ensure_owner_admin_role()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public, auth
-AS $$
-BEGIN
-  IF NEW.email = 'karasu.mlh@gmail.com'
-     OR (NEW.raw_user_meta_data->>'user_name') = 'melihkarasu'
-     OR (NEW.raw_user_meta_data->>'preferred_username') = 'melihkarasu'
-  THEN
-    IF COALESCE(NEW.raw_app_meta_data->>'role', '') = '' OR (NEW.raw_app_meta_data->>'role') = 'authenticated' THEN
-      NEW.raw_app_meta_data := COALESCE(NEW.raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb;
-    END IF;
-  END IF;
-  RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_ensure_owner_admin_role ON auth.users;
-CREATE TRIGGER trg_ensure_owner_admin_role
-BEFORE INSERT OR UPDATE ON auth.users
-FOR EACH ROW
-EXECUTE FUNCTION public.ensure_owner_admin_role();
-
-UPDATE auth.users
-SET raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
-WHERE email = 'karasu.mlh@gmail.com'
-   OR (raw_user_meta_data->>'user_name') = 'melihkarasu'
-   OR (raw_user_meta_data->>'preferred_username') = 'melihkarasu';
-
--- 1) get_user_role(uid uuid)
 CREATE OR REPLACE FUNCTION public.get_user_role(uid uuid)
-RETURNS text
-LANGUAGE sql
-SECURITY DEFINER
-SET search_path = public, auth
+RETURNS text LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog
 AS $$
-  SELECT COALESCE(
-    NULLIF(raw_app_meta_data->>'role', ''),
-    CASE
-      WHEN email = 'karasu.mlh@gmail.com'
-        OR (raw_user_meta_data->>'user_name') = 'melihkarasu'
-        OR (raw_user_meta_data->>'preferred_username') = 'melihkarasu'
-      THEN 'admin'
-      ELSE 'authenticated'
-    END
-  )
-  FROM auth.users
-  WHERE id = uid;
+  SELECT COALESCE(NULLIF(raw_app_meta_data->>'role', ''), 'authenticated')
+  FROM auth.users WHERE id = uid;
 $$;
+
+CREATE OR REPLACE FUNCTION public.active_admin_role(user_id_arg uuid, session_id_arg uuid)
+RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog
+AS $$
+  SELECT u.raw_app_meta_data->>'role'
+  FROM auth.users u JOIN auth.sessions s ON s.user_id = u.id
+  WHERE u.id = user_id_arg AND s.id = session_id_arg
+    AND (u.banned_until IS NULL OR u.banned_until <= now())
+    AND (s.not_after IS NULL OR s.not_after > now());
+$$;
+REVOKE ALL ON FUNCTION public.active_admin_role(uuid,uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.active_admin_role(uuid,uuid) TO service_role;
 
 -- 2) get_admin_users()
 DROP FUNCTION IF EXISTS public.get_admin_users();
@@ -180,12 +146,7 @@ AS $$
     u.id,
     u.email::varchar,
     COALESCE(u.raw_user_meta_data, '{}'::jsonb) AS raw_user_meta_data,
-    CASE
-      WHEN (u.email = 'karasu.mlh@gmail.com' OR (u.raw_user_meta_data->>'user_name') = 'melihkarasu')
-           AND COALESCE(u.raw_app_meta_data->>'role', '') = ''
-      THEN COALESCE(u.raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
-      ELSE COALESCE(u.raw_app_meta_data, '{}'::jsonb)
-    END AS raw_app_meta_data,
+    COALESCE(u.raw_app_meta_data, '{}'::jsonb) AS raw_app_meta_data,
     COALESCE(
       u.raw_app_meta_data->'providers',
       CASE
@@ -292,9 +253,8 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.get_user_role(uuid) TO anon, authenticated, service_role;
-GRANT EXECUTE ON FUNCTION public.get_admin_users() TO anon, authenticated, service_role;
-GRANT EXECUTE ON FUNCTION public.admin_set_user_role(uuid, text, uuid) TO anon, authenticated, service_role;
-GRANT EXECUTE ON FUNCTION public.admin_set_user_ban(uuid, boolean, uuid) TO anon, authenticated, service_role;
+REVOKE EXECUTE ON FUNCTION public.get_admin_users(), public.admin_set_user_role(uuid,text,uuid), public.admin_set_user_ban(uuid,boolean,uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_admin_users(), public.admin_set_user_role(uuid,text,uuid), public.admin_set_user_ban(uuid,boolean,uuid) TO service_role;
 
 -- =============================================================
 -- XSS Prevention: Sanitize user metadata on insert/update
@@ -317,7 +277,7 @@ BEGIN
   -- Sanitize full_name (max 100 chars, strip HTML/JS)
   IF meta ? 'full_name' THEN
     clean_text := regexp_replace(meta->>'full_name', '<[^>]*>', '', 'g');
-    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := regexp_replace(clean_text, '["''<>]', '', 'g');
     clean_text := regexp_replace(clean_text, '(?i)(javascript:|on\w+\s*=|data:text/html)', '', 'g');
     clean_text := substring(clean_text from 1 for 100);
     meta := jsonb_set(meta, '{full_name}', to_jsonb(clean_text));
@@ -326,7 +286,7 @@ BEGIN
   -- Sanitize name
   IF meta ? 'name' THEN
     clean_text := regexp_replace(meta->>'name', '<[^>]*>', '', 'g');
-    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := regexp_replace(clean_text, '["''<>]', '', 'g');
     clean_text := regexp_replace(clean_text, '(?i)(javascript:|on\w+\s*=|data:text/html)', '', 'g');
     clean_text := substring(clean_text from 1 for 100);
     meta := jsonb_set(meta, '{name}', to_jsonb(clean_text));
@@ -335,7 +295,7 @@ BEGIN
   -- Sanitize user_name
   IF meta ? 'user_name' THEN
     clean_text := regexp_replace(meta->>'user_name', '<[^>]*>', '', 'g');
-    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := regexp_replace(clean_text, '["''<>]', '', 'g');
     clean_text := substring(clean_text from 1 for 50);
     meta := jsonb_set(meta, '{user_name}', to_jsonb(clean_text));
   END IF;

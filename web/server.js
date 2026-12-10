@@ -58,7 +58,7 @@ app.use('/api', require('./routes/api'));
 // 2. Vitrin & SSO Auth Sayfaları (Ana Sayfa Doğrudan /)
 // -------------------------------------------------------------
 app.get('/', (req, res) => require('./routes/vitrin')(res.locals.pageTemplate)(req, res));
-require('./routes/legal')(app, (req, res) => require('./routes/legal')(res.locals.pageTemplate)(req, res));
+require('./routes/legal')(app);
 app.get('/app', (req, res) => res.redirect(301, '/'));
 
 app.get(['/auth', '/app/auth'], (req, res) => require('./routes/auth')(res.locals.pageTemplate)(req, res));

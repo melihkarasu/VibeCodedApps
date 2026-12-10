@@ -1,26 +1,13 @@
 const express = require('express');
 const router = express.Router();
-const crypto = require('crypto');
 
 const SUPABASE_URL = process.env.INTERNAL_SUPABASE_URL || process.env.SUPABASE_URL || 'http://vibe-supabase-kong:8000';
 // Yetkilendirme tamamen veritabanındaki kullanıcı rolü (auth.users raw_app_meta_data->role) ile yapılır
 
-// PostgREST ile tam uyumlu dinamik Service Role anahtarı üretici
-function getServiceRoleKey() {
-  const secret = process.env.JWT_SECRET;
-  if (secret) {
-    const h = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
-    const p = Buffer.from(JSON.stringify({ role: 'service_role', iss: 'supabase', iat: 1700000000, exp: 2100000000 })).toString('base64url');
-    const s = crypto.createHmac('sha256', secret).update(h + '.' + p).digest('base64url');
-    return h + '.' + p + '.' + s;
-  }
-  return process.env.SERVICE_ROLE_KEY;
-}
-
 // PostgREST Client Helper (Service Role Yetkisiyle)
 async function supabaseRequest(path, options = {}) {
   const url = SUPABASE_URL.replace(/\/app$/, '') + '/rest/v1' + path;
-  const serviceKey = getServiceRoleKey();
+  const serviceKey = process.env.SERVICE_ROLE_KEY;
   const headers = {
     'Content-Type': 'application/json',
     'apikey': serviceKey,
@@ -44,54 +31,40 @@ async function supabaseRequest(path, options = {}) {
 
 // Admin Yetki Doğrulama Middleware (Saf Veritabanı Rolü / RBAC)
 async function adminGuard(req, res, next) {
-  let token = null;
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    token = authHeader.slice(7);
-  } else if (req.headers.cookie) {
-    const match = req.headers.cookie.match(/vibe_token=([^;]+)/);
-    if (match) token = decodeURIComponent(match[1]);
-  }
-
-  if (!token) {
-    return res.status(401).json({ success: false, error: 'Oturum açmanız gerekiyor' });
-  }
-
+  const bearer = req.headers.authorization?.match(/^Bearer (\S+)$/i);
+  const cookie = req.headers.cookie?.match(/(?:^|;\s*)vibe_token=([^;]+)/);
+  let token;
   try {
-    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
-    const appMeta = payload.app_metadata || {};
-    const userRole = appMeta.role || payload.role;
-    const isSuperAdmin = payload.is_super_admin === true;
-
-    // 1) Token claims içinde rol 'admin' mi?
-    if (userRole === 'admin' || userRole === 'super_admin' || isSuperAdmin) {
-      req.adminUser = { id: payload.sub, role: userRole };
-      return next();
-    }
-
-    // 2) Token henüz yenilenmediyse, veritabanından doğrudan kullanıcının güncel rolünü sorgula
-    if (payload.sub) {
-      try {
-        const dbRole = await supabaseRequest('/rpc/get_user_role', {
-          method: 'POST',
-          body: JSON.stringify({ uid: payload.sub })
-        });
-        if (dbRole === 'admin' || dbRole === 'super_admin') {
-          req.adminUser = { id: payload.sub, role: dbRole };
-          return next();
-        }
-      } catch (dbErr) {
-        console.warn('[AdminGuard] DB rol sorgulama hatası:', dbErr.message);
-      }
-    }
-
-    return res.status(403).json({ 
-      success: false, 
-      error: 'Erişim reddedildi. Bu alana yalnızca veritabanında yönetici rolüne (admin) sahip kullanıcılar erişebilir.' 
+    token = bearer?.[1] || (cookie && decodeURIComponent(cookie[1]));
+  } catch {}
+  if (!token) return res.status(401).json({ success: false, error: 'Oturum açmanız gerekiyor' });
+  try {
+    const response = await fetch('http://vibe-supabase-auth:9999/user', {
+      headers: { Authorization: 'Bearer ' + token },
+      signal: AbortSignal.timeout(5000)
     });
-  } catch (e) {
-    return res.status(401).json({ success: false, error: 'Geçersiz oturum anahtarı' });
+    if (!response.ok) {
+      const status = [400,401,403,404,422].includes(response.status) ? 401 : 503;
+      return res.status(status).json({ success: false, error: 'Oturum doğrulanamadı' });
+    }
+    const user = await response.json();
+    // GoTrue has authenticated this exact token. Bind its session to the live database row.
+    const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+    if (!user.id || !claims.session_id || claims.sub !== user.id) {
+      return res.status(401).json({ success: false, error: 'Yeniden giriş yapmanız gerekiyor' });
+    }
+    const role = await supabaseRequest('/rpc/active_admin_role', {
+      method: 'POST',
+      body: JSON.stringify({ user_id_arg: user.id, session_id_arg: claims.session_id })
+    });
+    if (!['admin', 'super_admin'].includes(role)) {
+      return res.status(403).json({ success: false, error: 'Yönetici yetkisi gerekiyor' });
+    }
+    req.adminUser = { id: user.id, role };
+  } catch {
+    return res.status(503).json({ success: false, error: 'Kimlik servisine erişilemiyor' });
   }
+  return next();
 }
 
 router.use(adminGuard);
@@ -112,7 +85,7 @@ router.get('/stats', async (req, res) => {
       supabaseRequest('/categories?select=id'),
       supabaseRequest('/apps?select=id,status'),
       supabaseRequest('/user_favorites?select=id'),
-      supabaseRequest('/rpc/get_admin_users', { method: 'GET' }).catch(() => [])
+      supabaseRequest('/rpc/get_admin_users', { method: 'GET' })
     ]);
 
     res.json({

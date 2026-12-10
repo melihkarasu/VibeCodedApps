@@ -125,7 +125,7 @@ function parseJwtPayload(token) {
     const currentNav = document.getElementById('auth-nav');
     if (currentNav && profile) {
       const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } };
+      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? esc(u.href) : ''; } catch { return ''; } };
       const name = esc(profile.name || 'Kullanıcı');
       const avatar = safeAvatar(profile.avatar);
       const userIconSvg = '<svg class="w-3.5 h-3.5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
@@ -138,7 +138,7 @@ function parseJwtPayload(token) {
             ${avatarHtml}
             <span class="text-xs font-semibold text-mistral-ink max-w-[96px] sm:max-w-[160px] truncate">${name}</span>
           </div>
-          <button type="button" onclick="logout()" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>
+          <button type="button" data-vibe-action="logout" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>
         </div>
       `;
       const tk = localStorage.getItem('vibe_token');
@@ -158,7 +158,7 @@ function parseJwtPayload(token) {
     const authCard = document.getElementById('auth-card');
     if (authCard && profile) {
       const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } };
+      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? esc(u.href) : ''; } catch { return ''; } };
       const name = esc(profile.name || 'Kullanıcı');
       const avatar = safeAvatar(profile.avatar);
       const email = esc(profile.email || '');
@@ -177,7 +177,7 @@ function parseJwtPayload(token) {
             <a href="/" class="vibe-btn vibe-btn-primary">
               <span>Vitrine Git</span> &rarr;
             </a>
-            <button type="button" onclick="logout()" class="vibe-btn vibe-btn-secondary">
+            <button type="button" data-vibe-action="logout" class="vibe-btn vibe-btn-secondary">
               Çıkış Yap
             </button>
           </div>
@@ -658,3 +658,15 @@ window.closeVibeDialog = function(dialogOrId, returnValue) {
     } catch (_) {}
   })();
 
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-vibe-action]');
+  if (!button) return;
+  switch (button.dataset.vibeAction) {
+    case 'logout': return window.logout();
+    case 'open': return window.openVibeCookieModal();
+    case 'close': return window.closeVibeCookieModal();
+    case 'all': case 'essential': return window.saveVibeCookieConsent(button.dataset.vibeAction);
+    case 'custom': return window.saveVibeCookieCustom();
+  }
+});
