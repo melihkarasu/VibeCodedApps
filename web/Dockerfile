@@ -2,8 +2,8 @@ FROM node:22.24.0-alpine AS base
 
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm install --production
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY server.js template.js ./
 COPY public ./public

@@ -88,6 +88,20 @@ function getAppSvg(appId, catId) {
   return APP_SVGS[appId] || CAT_SVGS[catId] || DEFAULT_SVG;
 }
 
+function escapeHtml(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value ?? '').replace(/[&<>"']/g, ch => entities[ch]);
+}
+
+function safeAppUrl(value) {
+  try {
+    const url = new URL(value, 'https://app.melihkarasu.com');
+    return ['http:', 'https:'].includes(url.protocol) ? String(value).trim() : '#';
+  } catch {
+    return '#';
+  }
+}
+
 module.exports = function(pageTemplate) {
   return async function(req, res) {
     let categories = [
@@ -677,22 +691,14 @@ module.exports = function(pageTemplate) {
 
     const totalApps = categories.reduce((sum, c) => sum + c.apps.length, 0);
 
-    // Tüm uygulamaların haritası (Favori render için)
-    const appsMap = {};
-    categories.forEach(c => {
-      c.apps.forEach(a => {
-        appsMap[a.id] = a;
-      });
-    });
-
     const starOutlineSvg = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
     const arrowRightSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 
     // Kategori Hızlı Filtre Hapları
     const categoryPillsHtml = categories.map(c => `
-      <button type="button" onclick="filterByCategory('${c.id}')" id="cat-pill-${c.id}" class="vibe-cat-pill">
+      <button type="button" data-filter-category="${escapeHtml(c.id)}" id="cat-pill-${escapeHtml(c.id)}" class="vibe-cat-pill">
         ${c.icon}
-        <span>${c.title}</span>
+        <span>${escapeHtml(c.title)}</span>
         <span class="text-[10px] font-mono opacity-75">(${c.apps.length})</span>
       </button>
     `).join('');
@@ -700,13 +706,13 @@ module.exports = function(pageTemplate) {
     // Accordion Sections (Modern Bento + Vector SVG Style)
     const accordionHtml = categories.map((c) => {
       return `
-        <div id="cat-section-${c.id}" data-cat-id="${c.id}" class="accordion-item vibe-accordion-card mb-5">
+        <div id="cat-section-${escapeHtml(c.id)}" data-cat-id="${escapeHtml(c.id)}" class="accordion-item vibe-accordion-card mb-5">
           <!-- Accordion Header / Trigger -->
           <button 
             type="button" 
-            onclick="toggleAccordion('${c.id}')"
+            data-accordion="${escapeHtml(c.id)}"
             aria-expanded="true"
-            id="acc-btn-${c.id}"
+            id="acc-btn-${escapeHtml(c.id)}"
             class="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left bg-white hover:bg-stone-50/80 transition group cursor-pointer select-none">
             
             <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
@@ -716,31 +722,31 @@ module.exports = function(pageTemplate) {
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <h2 class="text-lg sm:text-2xl font-bold font-editorial text-mistral-ink tracking-tight group-hover:text-mistral-orange transition-colors">
-                    ${c.title}
+                    ${escapeHtml(c.title)}
                   </h2>
                   <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-orange-50 text-mistral-orange border border-orange-200 font-bold">
                     ${c.apps.length} Uygulama
                   </span>
                 </div>
                 <p class="text-xs text-mistral-slate mt-0.5 font-normal line-clamp-1 sm:line-clamp-none">
-                  ${c.desc}
+                  ${escapeHtml(c.desc)}
                 </p>
               </div>
             </div>
 
             <!-- Chevron Icon -->
             <div class="ml-3 shrink-0 flex items-center justify-center w-8 h-8 rounded-lg bg-stone-50 border border-stone-200 group-hover:border-orange-200 group-hover:bg-orange-50 transition">
-              <svg id="chevron-${c.id}" class="w-4 h-4 text-mistral-slate transform transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg id="chevron-${escapeHtml(c.id)}" class="w-4 h-4 text-mistral-slate transform transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
               </svg>
             </div>
           </button>
 
           <!-- Accordion Body / App Cards Grid -->
-          <div id="acc-body-${c.id}" style="padding-top: 1.25rem; padding-bottom: 1.5rem;" class="accordion-content px-4 sm:px-6 pb-6 pt-5 border-t border-stone-200/70 bg-[#F8FAFC] block">
+          <div id="acc-body-${escapeHtml(c.id)}" style="padding-top: 1.25rem; padding-bottom: 1.5rem;" class="accordion-content px-4 sm:px-6 pb-6 pt-5 border-t border-stone-200/70 bg-[#F8FAFC] block">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               ${c.apps.map(app => `
-                <article data-app-id="${app.id}" data-search="${(app.name + ' ' + app.desc + ' ' + c.title).toLowerCase().replace(/"/g, '')}" style="view-transition-name: card-${app.id}; view-transition-class: vibe-vt-card;" class="vibe-app-card vibe-cq-container group">
+                <article data-app-id="${escapeHtml(app.id)}" data-search="${escapeHtml((app.name + ' ' + app.desc + ' ' + c.title).toLowerCase())}" style="view-transition-name: card-${String(app.id).replace(/[^a-zA-Z0-9_-]/g, '-')}; view-transition-class: vibe-vt-card;" class="vibe-app-card vibe-cq-container group">
                   <div>
                     <!-- Üst Satır: Vektörel İkon + İsim + Favori Butonu -->
                     <div class="flex items-start justify-between gap-3 mb-3">
@@ -748,27 +754,27 @@ module.exports = function(pageTemplate) {
                         <div class="vibe-app-icon">
                           ${app.icon}
                         </div>
-                        <h3 class="text-base font-bold font-editorial text-mistral-ink tracking-tight leading-snug line-clamp-2 min-w-0" title="${app.name}">
-                          ${app.name}
+                        <h3 class="text-base font-bold font-editorial text-mistral-ink tracking-tight leading-snug line-clamp-2 min-w-0" title="${escapeHtml(app.name)}">
+                          ${escapeHtml(app.name)}
                         </h3>
                       </div>
                       <button 
                         type="button"
-                        onclick="toggleFav(event, '${app.id}')"
-                        id="star-btn-${app.id}"
+                        data-favorite="${escapeHtml(app.id)}"
+                        id="star-btn-${escapeHtml(app.id)}"
                         title="Favorilere Ekle / Çıkar"
                         class="vibe-fav-btn">
-                        <span id="star-icon-${app.id}" class="inline-flex items-center justify-center">${starOutlineSvg}</span>
+                        <span id="star-icon-${escapeHtml(app.id)}" class="inline-flex items-center justify-center">${starOutlineSvg}</span>
                       </button>
                     </div>
 
                     <p class="text-mistral-slate text-xs sm:text-sm leading-relaxed">
-                      ${app.desc}
+                      ${escapeHtml(app.desc)}
                     </p>
                   </div>
 
-                  <a href="${app.url}" ${app.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="vibe-card-cta">
-                    <span>${app.action}</span>
+                  <a href="${escapeHtml(safeAppUrl(app.url))}" ${app.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="vibe-card-cta">
+                    <span>${escapeHtml(app.action)}</span>
                     ${arrowRightSvg}
                   </a>
                 </article>
@@ -823,14 +829,13 @@ module.exports = function(pageTemplate) {
               <input
                 type="text"
                 id="vitrin-search-input"
-                oninput="filterVitrinApps()"
                 placeholder="${totalApps} mikro uygulama içinde ara (örn: eczane, güvenlik, sudoku, döviz, radyo, dns...)"
                 class="w-full pl-10 pr-9 py-2.5 sm:py-3 bg-white border border-stone-200 rounded-xl text-xs sm:text-sm text-mistral-ink placeholder-stone-400 transition-all"
               />
               <button
                 type="button"
                 id="vitrin-search-clear"
-                onclick="clearVitrinSearch()"
+                data-vitrin-action="clearVitrinSearch"
                 class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-mistral-ink cursor-pointer"
                 title="Aramayı Temizle"
               >
@@ -838,11 +843,11 @@ module.exports = function(pageTemplate) {
               </button>
             </div>
             <div class="flex items-center gap-1.5 shrink-0 justify-end">
-              <button type="button" onclick="expandAllAccordions()" class="vibe-btn vibe-btn-sm vibe-btn-dark">
+              <button type="button" data-vitrin-action="expandAllAccordions" class="vibe-btn vibe-btn-sm vibe-btn-dark">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 <span>Tümünü Aç</span>
               </button>
-              <button type="button" onclick="collapseAllAccordions()" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
+              <button type="button" data-vitrin-action="collapseAllAccordions" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
                 <span>Daralt</span>
               </button>
@@ -851,7 +856,7 @@ module.exports = function(pageTemplate) {
 
           <!-- Yatay Kaydırılabilir Hızlı Kategori Filtresi -->
           <div class="vibe-cat-pills" role="navigation" aria-label="Kategori Filtreleri">
-            <button type="button" onclick="filterByCategory('all')" id="cat-pill-all" class="vibe-cat-pill is-active">
+            <button type="button" data-filter-category="all" id="cat-pill-all" class="vibe-cat-pill is-active">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
               <span>Tümü (${totalApps})</span>
             </button>
@@ -867,7 +872,7 @@ module.exports = function(pageTemplate) {
         </div>
         <h3 class="text-base font-bold font-editorial text-mistral-ink mb-1">Eşleşen Uygulama Bulunamadı</h3>
         <p class="text-xs text-mistral-slate mb-4">Arama teriminizi değiştirerek veya tüm kategorileri göstererek tekrar deneyin.</p>
-        <button type="button" onclick="clearVitrinSearch()" class="vibe-btn vibe-btn-sm vibe-btn-primary">Filtreyi Sıfırla</button>
+        <button type="button" data-vitrin-action="clearVitrinSearch" class="vibe-btn vibe-btn-sm vibe-btn-primary">Filtreyi Sıfırla</button>
       </div>
 
       <!-- Accordions Container -->
@@ -878,7 +883,7 @@ module.exports = function(pageTemplate) {
           <!-- Accordion Header -->
           <button 
             type="button" 
-            onclick="toggleAccordion('favorites')"
+            data-accordion="favorites"
             aria-expanded="true"
             id="acc-btn-favorites"
             class="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left bg-amber-50/40 hover:bg-amber-50/70 transition group cursor-pointer select-none">
@@ -933,7 +938,7 @@ module.exports = function(pageTemplate) {
           <!-- Accordion Header -->
           <button 
             type="button" 
-            onclick="toggleAccordion('developer-recommendations')"
+            data-accordion="developer-recommendations"
             aria-expanded="true"
             id="acc-btn-developer-recommendations"
             class="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left bg-emerald-50/40 hover:bg-emerald-50/70 transition group cursor-pointer select-none">
@@ -979,7 +984,7 @@ module.exports = function(pageTemplate) {
             </div>
 
             <!-- Öneri Kartlar Izgarası -->
-            <div id="devrec-cards-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            <div data-recommended="${escapeHtml(JSON.stringify(devRecommendedIds))}" id="devrec-cards-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
           </div>
         </div>
 
@@ -1008,463 +1013,16 @@ module.exports = function(pageTemplate) {
               <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               <span>Google ile Giriş Yap</span>
             </a>
-            <button type="button" onclick="closeVitrinAuthModal()" class="vibe-btn vibe-btn-secondary w-full">
+            <button type="button" data-vitrin-action="closeVitrinAuthModal" class="vibe-btn vibe-btn-secondary w-full">
               Vazgeç
             </button>
           </div>
         </div>
       </div>
 
-      <script>
-        const APPS_DATA = ${JSON.stringify(appsMap)};
-        let developerRecommendationsCache = ${JSON.stringify(devRecommendedIds)};
-        const STAR_OUTLINE_SVG = '${starOutlineSvg}';
-        const STAR_SOLID_SVG = '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-        const ARROW_RIGHT_SVG = '${arrowRightSvg}';
-        let activeCategoryFilter = 'all';
-
-        function getVitrinUser() {
-          try {
-            const raw = localStorage.getItem('vibe_user');
-            return raw ? JSON.parse(raw) : null;
-          } catch(e) {
-            return null;
-          }
-        }
-
-        // Canlı Omni-Search & Kategori Filtreleme
-        window.filterByCategory = function(catId) {
-          activeCategoryFilter = catId || 'all';
-          document.querySelectorAll('.vibe-cat-pill').forEach(function(btn) {
-            btn.classList.toggle('is-active', btn.id === 'cat-pill-' + activeCategoryFilter);
-          });
-          filterVitrinApps();
-        };
-
-        window.clearVitrinSearch = function() {
-          var inp = document.getElementById('vitrin-search-input');
-          if (inp) inp.value = '';
-          filterByCategory('all');
-        };
-
-        window.filterVitrinApps = function() {
-          var inp = document.getElementById('vitrin-search-input');
-          var clearBtn = document.getElementById('vitrin-search-clear');
-          var noRes = document.getElementById('vitrin-no-results');
-          var q = (inp ? inp.value : '').trim().toLowerCase();
-          if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-
-          var visibleCats = 0;
-          document.querySelectorAll('[id^="cat-section-"]').forEach(function(sec) {
-            var cId = sec.getAttribute('data-cat-id');
-            var catMatches = (activeCategoryFilter === 'all' || activeCategoryFilter === cId);
-            if (!catMatches) {
-              sec.style.display = 'none';
-              return;
-            }
-            var cards = sec.querySelectorAll('.vibe-app-card');
-            var visibleInCat = 0;
-            cards.forEach(function(card) {
-              var hay = (card.getAttribute('data-search') || '').toLowerCase();
-              var match = !q || hay.indexOf(q) !== -1;
-              card.style.display = match ? 'flex' : 'none';
-              if (match) visibleInCat++;
-            });
-            if (visibleInCat > 0) {
-              sec.style.display = 'block';
-              visibleCats++;
-              if (q) {
-                var body = document.getElementById('acc-body-' + cId);
-                var chev = document.getElementById('chevron-' + cId);
-                if (body) { body.style.display = 'block'; body.classList.remove('hidden'); }
-                if (chev) chev.style.transform = 'rotate(180deg)';
-              }
-            } else {
-              sec.style.display = 'none';
-            }
-          });
-
-          if (noRes) {
-            noRes.classList.toggle('hidden', visibleCats > 0);
-          }
-        };
-
-        // Favoriler bellekte (in-memory) tutulur; kalıcı kaynak yalnızca PostgreSQL (user_favorites tablosu)
-        let favoritesCache = null;
-        let isFetchingFavorites = false;
-
-        async function fetchFavoritesFromAPI() {
-          const user = getVitrinUser();
-          if (!user) {
-            favoritesCache = [];
-            updateFavoriteUI();
-            return;
-          }
-          const token = localStorage.getItem('vibe_token');
-          if (!token) return;
-
-          if (isFetchingFavorites) return;
-          isFetchingFavorites = true;
-
-          try {
-            const res = await fetch('/api/favorites', {
-              headers: { 'Authorization': 'Bearer ' + token }
-            });
-            if (res.ok) {
-              const data = await res.json();
-              if (data.success && Array.isArray(data.favorites)) {
-                favoritesCache = data.favorites.filter(function(id) { return !!APPS_DATA[id]; });
-                updateFavoriteUI();
-              }
-            }
-          } catch(err) {
-            console.warn('Favoriler veritabanından çekilemedi:', err.message);
-          } finally {
-            isFetchingFavorites = false;
-          }
-        }
-
-        // ===== GELİŞTİRİCİ ÖNERİLERİ =====
-        let isFetchingDeveloperRecommendations = false;
-
-        async function fetchDeveloperRecommendations() {
-          updateDeveloperRecommendationsUI();
-          if (isFetchingDeveloperRecommendations) return;
-          isFetchingDeveloperRecommendations = true;
-
-          try {
-            const res = await fetch('/api/developer-recommendations');
-            if (res.ok) {
-              const data = await res.json();
-              if (data.success && Array.isArray(data.apps)) {
-                developerRecommendationsCache = data.apps;
-                updateDeveloperRecommendationsUI();
-              }
-            }
-          } catch(err) {
-            console.warn('Geliştirici önerileri yüklenemedi:', err.message);
-          } finally {
-            isFetchingDeveloperRecommendations = false;
-          }
-        }
-
-        function updateDeveloperRecommendationsUI() {
-          const grid = document.getElementById('devrec-cards-grid');
-          const emptyState = document.getElementById('devrec-empty-state');
-          const badge = document.getElementById('devrec-badge-count');
-          const section = document.getElementById('section-developer-recommendations');
-          
-          if (!grid || !emptyState || !badge || !section) return;
-          
-          const validIds = (developerRecommendationsCache || []).filter(function(id) { return !!APPS_DATA[id]; });
-          badge.innerText = validIds.length + ' Uygulama';
-
-          if (validIds.length === 0) {
-            section.classList.add('hidden');
-            section.style.display = 'none';
-            emptyState.classList.remove('hidden');
-            grid.classList.add('hidden');
-            grid.classList.remove('grid');
-            grid.innerHTML = '';
-            return;
-          }
-          
-          section.classList.remove('hidden');
-          section.style.display = 'block';
-          emptyState.classList.add('hidden');
-          grid.classList.remove('hidden');
-          grid.classList.add('grid');
-          
-          const favs = getFavorites();
-          grid.innerHTML = validIds.map(function(appId) {
-            var app = APPS_DATA[appId];
-            var isFav = favs.indexOf(app.id) !== -1;
-            return '<div class="vibe-app-card group !border-emerald-200">' +
-              '<div>' +
-                '<div class="flex items-start justify-between gap-3 mb-3">' +
-                  '<div class="flex items-center gap-3 min-w-0">' +
-                    '<div class="vibe-app-icon">' + app.icon + '</div>' +
-                    '<h3 class="text-base font-bold font-editorial text-mistral-ink tracking-tight leading-snug line-clamp-2 min-w-0" title="' + app.name + '">' + app.name + '</h3>' +
-                  '</div>' +
-                  '<button type="button" onclick="toggleFav(event, \\\'' + app.id + '\\\')" title="Favorilere Ekle / Çıkar" class="vibe-fav-btn' + (isFav ? ' is-favorited' : '') + '">' + (isFav ? STAR_SOLID_SVG : STAR_OUTLINE_SVG) + '</button>' +
-                '</div>' +
-                '<p class="text-mistral-slate text-xs sm:text-sm leading-relaxed">' + app.desc + '</p>' +
-              '</div>' +
-              '<a href="' + app.url + '"' + (app.url.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="vibe-card-cta">' +
-                '<span>' + app.action + '</span>' +
-                ARROW_RIGHT_SVG +
-              '</a>' +
-            '</div>';
-          }).join('');
-        }
-
-        function getFavorites() {
-          const user = getVitrinUser();
-          if (!user) return [];
-          return favoritesCache || [];
-        }
-
-        async function saveFavoritesToAPI(appId, action) {
-          const token = localStorage.getItem('vibe_token');
-          if (!token) return false;
-          try {
-            const res = await fetch('/api/favorites', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + token
-              },
-              body: JSON.stringify({ app_id: appId, action: action })
-            });
-            return res.ok;
-          } catch(err) {
-            console.warn('Favori PostgreSQL veritabanına kaydedilemedi:', err.message);
-            return false;
-          }
-        }
-
-        async function toggleFav(e, appId) {
-          if (e) {
-            e.preventDefault();
-            e.stopPropagation();
-          }
-
-          const user = getVitrinUser();
-          if (!user) {
-            openVitrinAuthModal(APPS_DATA[appId]?.name || 'Uygulama', window.location.href);
-            return;
-          }
-
-          let favs = [...getFavorites()];
-          const idx = favs.indexOf(appId);
-          const isAdding = idx < 0;
-
-          // Optimistik UI güncellemesi
-          if (isAdding) {
-            favs.unshift(appId);
-            if (window.showToast) window.showToast('Favorilere eklendi!');
-          } else {
-            favs.splice(idx, 1);
-            if (window.showToast) window.showToast('Favorilerden kaldırıldı');
-          }
-
-          favoritesCache = favs;
-          updateFavoriteUI();
-
-          // Kalıcı kayıt doğrudan PostgreSQL veritabanına yapılır (localStorage kullanılmaz)
-          const ok = await saveFavoritesToAPI(appId, isAdding ? 'add' : 'remove');
-          if (!ok) {
-            // Hata durumunda UI'ı geri al
-            fetchFavoritesFromAPI();
-          }
-        }
-
-        function updateFavoriteUI() {
-          const user = getVitrinUser();
-          const secFav = document.getElementById('section-favorites');
-
-          if (!user) {
-            favoritesCache = null;
-            if (secFav) {
-              secFav.classList.add('hidden');
-              secFav.style.display = 'none';
-            }
-            Object.keys(APPS_DATA).forEach(id => {
-              const btn = document.getElementById('star-btn-' + id);
-              const icon = document.getElementById('star-icon-' + id);
-              if (btn && icon) {
-                btn.className = 'vibe-fav-btn';
-                icon.innerHTML = STAR_OUTLINE_SVG;
-              }
-            });
-            return;
-          }
-
-          const favs = getFavorites();
-          const badge = document.getElementById('fav-badge-count');
-          const emptyState = document.getElementById('fav-empty-state');
-          const grid = document.getElementById('fav-cards-grid');
-
-          if (badge) {
-            badge.innerText = favs.length + ' Uygulama';
-          }
-
-          Object.keys(APPS_DATA).forEach(id => {
-            const btn = document.getElementById('star-btn-' + id);
-            const icon = document.getElementById('star-icon-' + id);
-            const isFav = favs.includes(id);
-
-            if (btn && icon) {
-              btn.className = isFav ? 'vibe-fav-btn is-favorited' : 'vibe-fav-btn';
-              icon.innerHTML = isFav ? STAR_SOLID_SVG : STAR_OUTLINE_SVG;
-            }
-          });
-
-          if (!emptyState || !grid) return;
-
-          if (favs.length === 0) {
-            if (secFav) {
-              secFav.classList.add('hidden');
-              secFav.style.display = 'none';
-            }
-            emptyState.classList.remove('hidden');
-            emptyState.style.display = 'block';
-            grid.classList.add('hidden');
-            grid.classList.remove('grid');
-            grid.style.display = 'none';
-            grid.innerHTML = '';
-          } else {
-            if (secFav) {
-              secFav.classList.remove('hidden');
-              secFav.style.display = 'block';
-            }
-            emptyState.classList.add('hidden');
-            emptyState.style.display = 'none';
-            grid.classList.remove('hidden');
-            grid.classList.add('grid');
-            grid.style.display = 'grid';
-
-            grid.innerHTML = favs.map(id => {
-              const app = APPS_DATA[id];
-              if (!app) return '';
-              return '<article class="vibe-app-card vibe-cq-container group">' +
-                '<div>' +
-                  '<div class="flex items-start justify-between gap-3 mb-3">' +
-                    '<div class="flex items-center gap-3 min-w-0">' +
-                      '<div class="vibe-app-icon">' + app.icon + '</div>' +
-                      '<h3 class="text-base font-bold font-editorial text-mistral-ink tracking-tight leading-snug line-clamp-2 min-w-0" title="' + app.name + '">' + app.name + '</h3>' +
-                    '</div>' +
-                    '<button type="button" onclick="toggleFav(event, \\'' + app.id + '\\')" title="Favorilerden Çıkar" class="vibe-fav-btn is-favorited">' + STAR_SOLID_SVG + '</button>' +
-                  '</div>' +
-                  '<p class="text-mistral-slate text-xs sm:text-sm leading-relaxed">' + app.desc + '</p>' +
-                '</div>' +
-                '<a href="' + app.url + '"' + (app.url.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="vibe-card-cta">' +
-                  '<span>' + app.action + '</span>' +
-                  ARROW_RIGHT_SVG +
-                '</a>' +
-              '</article>';
-            }).join('');
-          }
-        }
-
-        window.addEventListener('vibe_auth_change', function() {
-          fetchFavoritesFromAPI();
-          updateFavoriteUI();
-        });
-
-        window.addEventListener('storage', function(e) {
-          if (e.key === 'vibe_user') {
-            fetchFavoritesFromAPI();
-          }
-        });
-
-        window.toggleAccordion = function(catId) {
-          var body = document.getElementById("acc-body-" + catId);
-          var chevron = document.getElementById("chevron-" + catId);
-          var btn = document.getElementById("acc-btn-" + catId);
-
-          if (!body) return;
-
-          var isHidden = body.style.display === "none" || body.classList.contains("hidden");
-
-          if (isHidden) {
-            body.style.display = "block";
-            body.classList.remove("hidden");
-            body.classList.add("block");
-            if (chevron) chevron.style.transform = "rotate(180deg)";
-            if (btn) btn.setAttribute("aria-expanded", "true");
-          } else {
-            body.style.display = "none";
-            body.classList.remove("block");
-            body.classList.add("hidden");
-            if (chevron) chevron.style.transform = "rotate(0deg)";
-            if (btn) btn.setAttribute("aria-expanded", "false");
-          }
-        };
-
-        window.expandAllAccordions = function() {
-          document.querySelectorAll(".accordion-content").forEach(function(b) {
-            b.style.display = "block";
-            b.classList.remove("hidden");
-            b.classList.add("block");
-          });
-          document.querySelectorAll("[id^='chevron-']").forEach(function(c) {
-            c.style.transform = "rotate(180deg)";
-          });
-          document.querySelectorAll("[id^='acc-btn-']").forEach(function(btn) {
-            btn.setAttribute("aria-expanded", "true");
-          });
-        };
-
-        window.collapseAllAccordions = function() {
-          document.querySelectorAll(".accordion-content").forEach(function(b) {
-            b.style.display = "none";
-            b.classList.remove("block");
-            b.classList.add("hidden");
-          });
-          document.querySelectorAll("[id^='chevron-']").forEach(function(c) {
-            c.style.transform = "rotate(0deg)";
-          });
-          document.querySelectorAll("[id^='acc-btn-']").forEach(function(btn) {
-            btn.setAttribute("aria-expanded", "false");
-          });
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-          updateFavoriteUI();
-          fetchFavoritesFromAPI();
-          fetchDeveloperRecommendations();
-
-          document.addEventListener('click', function(e) {
-            var cardLink = e.target.closest('a.vibe-card-cta[href^="/"], a[href^="/app/"]');
-            if (cardLink && !cardLink.getAttribute('href').includes('/auth')) {
-              var user = getVitrinUser();
-              if (!user) {
-                e.preventDefault();
-                e.stopPropagation();
-                var targetUrl = cardLink.getAttribute('href');
-                var appCard = cardLink.closest('.group');
-                var appName = appCard ? (appCard.querySelector('h3')?.innerText || 'Uygulama') : 'Uygulama';
-                openVitrinAuthModal(appName, targetUrl);
-              }
-            }
-          });
-        });
-
-        function openVitrinAuthModal(appName, targetUrl) {
-          var modal = document.getElementById('vitrin-auth-modal');
-          var nameEl = document.getElementById('vitrin-modal-app-name');
-          var gh = document.getElementById('vitrin-modal-gh-btn');
-          var gg = document.getElementById('vitrin-modal-gg-btn');
-
-          if (nameEl) nameEl.innerText = appName;
-          var encodedTarget = encodeURIComponent(targetUrl);
-          if (gh) gh.href = '/auth/v1/authorize?provider=github&redirect_to=' + encodedTarget;
-          if (gg) gg.href = '/auth/v1/authorize?provider=google&redirect_to=' + encodedTarget;
-
-          if (window.openVibeDialog) {
-            window.openVibeDialog(modal);
-          } else if (modal && typeof modal.showModal === 'function') {
-            modal.showModal();
-          }
-        }
-
-        function closeVitrinAuthModal() {
-          var modal = document.getElementById('vitrin-auth-modal');
-          if (window.closeVibeDialog) {
-            window.closeVibeDialog(modal);
-          } else if (modal && typeof modal.close === 'function') {
-            modal.close();
-          }
-        }
-
-        window.closeVitrinAuthModal = closeVitrinAuthModal;
-
-        updateFavoriteUI();
-        fetchFavoritesFromAPI();
-      </script>
+      <script data-cfasync="false" src="/static/js/vitrin.js?v=20261210a" defer></script>
     `;
 
-    res.send(pageTemplate('Vitrin', content));
+    res.send(pageTemplate('Vitrin', content, '<style>.vitrin-filtered #section-favorites, .vitrin-filtered #section-developer-recommendations { display: none !important; }</style>'));
   };
 };
