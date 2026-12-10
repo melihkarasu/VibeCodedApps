@@ -34,10 +34,11 @@ app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: '1d'
 // Ortak Sayfa Şablonu (Tailwind, Header, Zero-Flicker SSO Auth & Token Refresh)
 const pageTemplate = require('./template');
 
-// Wrapper to inject CSP nonce into pageTemplate
-function withNonce(template) {
-  return (req, res, title, content, extraHead = '') => template(title, content, extraHead, res.locals.cspNonce);
-}
+// Middleware to attach pageTemplate with nonce to res.locals
+app.use((req, res, next) => {
+  res.locals.pageTemplate = (title, content, extraHead = '') => pageTemplate(title, content, extraHead, res.locals.cspNonce);
+  next();
+});
 
 // Health Check Endpoint
 app.get('/health', (req, res) => {
@@ -56,12 +57,12 @@ app.use('/api', require('./routes/api'));
 // -------------------------------------------------------------
 // 2. Vitrin & SSO Auth Sayfaları (Ana Sayfa Doğrudan /)
 // -------------------------------------------------------------
-app.get('/', (req, res) => require('./routes/vitrin')(withNonce(pageTemplate))(req, res));
-require('./routes/legal')(app, (req, res, title, content, extraHead = '') => pageTemplate(title, content, extraHead, res.locals.cspNonce));
+app.get('/', (req, res) => require('./routes/vitrin')(res.locals.pageTemplate)(req, res));
+require('./routes/legal')(app, (req, res) => require('./routes/legal')(res.locals.pageTemplate)(req, res));
 app.get('/app', (req, res) => res.redirect(301, '/'));
 
-app.get(['/auth', '/app/auth'], (req, res) => require('./routes/auth')(withNonce(pageTemplate))(req, res));
-app.get(['/admin', '/app/admin'], (req, res) => require('./routes/admin')(withNonce(pageTemplate))(req, res));
+app.get(['/auth', '/app/auth'], (req, res) => require('./routes/auth')(res.locals.pageTemplate)(req, res));
+app.get(['/admin', '/app/admin'], (req, res) => require('./routes/admin')(res.locals.pageTemplate)(req, res));
 
 // -------------------------------------------------------------
 // 3. Mikro Uygulama Modülleri (Hem /:name hem /app/:name destekli)
@@ -147,7 +148,7 @@ try {
 }
 
 routeMap.forEach(item => {
-  const handler = require(item.route)(withNonce(pageTemplate));
+  const handler = require(item.route)(res.locals.pageTemplate);
   if (handler && Array.isArray(handler.stack)) {
     app.use(item.paths, handler);
   } else {
