@@ -20,7 +20,7 @@ let marketData = [];
         function renderTrending(trending) {
           const box = document.getElementById('trending-container');
           if (trending.length === 0) {
-            box.innerHTML = '<span class="text-mistral-stone">Trend bulunamadı</span>';
+            box.innerHTML.textContent = "Yükleniyor...";
             return;
           }
 

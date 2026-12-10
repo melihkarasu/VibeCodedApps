@@ -215,7 +215,7 @@ let currentBooks = [];
             renderBooks(currentBooks);
           } catch(err) {
             console.error('loadAudiobooks error:', err);
-            loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Sesli kitaplar yüklenemedi: ' + err.message + '</span>';
+            loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
           }
         }
 

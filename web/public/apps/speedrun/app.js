@@ -55,7 +55,7 @@ async function loadSpeedrunRecords() {
             `).join('');
 
           } catch(err) {
-            loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Rekorlar yüklenemedi: ' + err.message + '</span>';
+            loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
           }
         }
 

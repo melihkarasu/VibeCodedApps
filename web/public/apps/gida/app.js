@@ -181,7 +181,7 @@ const DEFAULT_ALLERGENS = [
             }).join('');
           } catch(err) {
             loading.classList.add('hidden');
-            resultsBox.innerHTML = '<div class="p-6 text-center text-rose-500 text-sm font-medium">Arama yapılamadı: ' + err.message + '</div>';
+            resultsBox.innerHTML.textContent = "Hata: " + err.message;
           }
         }
 

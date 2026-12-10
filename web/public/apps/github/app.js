@@ -184,7 +184,7 @@ let currentCardTheme = 'dark';
         function renderStarredRepos(starred) {
           const grid = document.getElementById('starred-repos-grid');
           if (!starred || starred.length === 0) {
-            grid.innerHTML = '<span class="text-xs text-mistral-stone col-span-full py-6 text-center">Yıldızlanmış herhangi bir repo bulunamadı.</span>';
+            grid.innerHTML.textContent = "Yükleniyor...";
             return;
           }
 
@@ -282,7 +282,7 @@ let currentCardTheme = 'dark';
           if (!grid) return;
 
           if (!repos || repos.length === 0) {
-            grid.innerHTML = '<span class="text-xs text-mistral-stone col-span-full py-6 text-center">Henüz herkese açık bir repo oluşturulmamış.</span>';
+            grid.innerHTML.textContent = "Yükleniyor...";
             return;
           }
 

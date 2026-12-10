@@ -292,7 +292,7 @@ const STORAGE_KEY = '***';
           const grid = document.getElementById('recent-lookups-grid');
           const list = getRecentLookups();
           if (list.length === 0) {
-            grid.innerHTML = '<span class="col-span-full text-xs text-mistral-stone">Henüz arama geçmişi yok.</span>';
+            grid.innerHTML.textContent = "Yükleniyor...";
             return;
           }
           grid.innerHTML = list.map(d => `

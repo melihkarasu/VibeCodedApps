@@ -80,7 +80,7 @@ let currentColors = [];
             updateContrastAnalysis(data.seedHex);
             updateCodeExport();
           } catch(err) {
-            loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Renk paleti oluşturulamadı: ' + err.message + '</span>';
+            loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
           }
         }
 

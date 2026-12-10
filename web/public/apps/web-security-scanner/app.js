@@ -490,7 +490,7 @@ async function detectScannerMode() {
       if (data.mode === 'local_server') {
         STATE.mode = 'local_api';
         if (modeBadgeEl) {
-          modeBadgeEl.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-[11px] font-mono shadow-xs">Lokal Mod (Tam Başlık Taraması Aktif)</span>';
+          modeBadgeEl.innerHTML.textContent = "Yükleniyor...";
         }
         if (modeNoticeEl) {
           modeNoticeEl.className = 'p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 mb-4 flex items-start gap-2.5';
@@ -504,7 +504,7 @@ async function detectScannerMode() {
   // GitHub Pages veya Statik Barındırma Modu
   STATE.mode = 'github_pages';
   if (modeBadgeEl) {
-    modeBadgeEl.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px] font-mono shadow-xs">GitHub Pages Modu (Pasif DoH)</span>';
+    modeBadgeEl.innerHTML.textContent = "Yükleniyor...";
   }
   if (modeNoticeEl) {
     modeNoticeEl.className = 'p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 mb-4 flex items-start gap-2.5';

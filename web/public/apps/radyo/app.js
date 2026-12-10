@@ -27,7 +27,7 @@ let currentStations = [];
 
             renderStations(currentStations);
           } catch(err) {
-            loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">İstasyonlar yüklenemedi: ' + err.message + '</span>';
+            loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
           }
         }
 

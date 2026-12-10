@@ -24,7 +24,7 @@ async function loadGames() {
     document.getElementById('game-count-badge').innerText = allGamesList.length;
     renderGamesGrid();
   } catch (err) {
-    loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Oyunlar alınamadı: ' + err.message + '</span>';
+    loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
   }
 }
 

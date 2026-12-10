@@ -608,11 +608,11 @@ function toggleTurkeyOnly() {
     if (isTurkeyOnly) {
       btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
       btn.classList.remove('bg-white', 'text-mistral-ink', 'border-mistral-hairline');
-      btn.innerHTML = '<span>🇹🇷 Yalnızca Türkiye</span>';
+      btn.innerHTML.textContent = "Yükleniyor...";
     } else {
       btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
       btn.classList.add('bg-white', 'text-mistral-ink', 'border-mistral-hairline');
-      btn.innerHTML = '<span>Küresel / Tüm Ülkeler</span>';
+      btn.innerHTML.textContent = "Yükleniyor...";
     }
   }
   searchStudies();

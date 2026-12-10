@@ -71,7 +71,7 @@ async function loadRandomPoem() {
     renderPoem(currentPoemData);
   } catch(err) {
     console.error('loadRandomPoem error:', err);
-    loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Şiir yüklenemedi: ' + err.message + '</span>';
+    loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
   }
 }
 
@@ -96,13 +96,13 @@ async function searchAuthorPoems() {
 
     // PoetryDB bulunamadığında {status: 404, reason: ...} döner
     if (data && data.status === 404) {
-      loading.innerHTML = '<span class="text-mistral-stone font-medium text-sm">Bu şaire ait şiir bulunamadı.</span>';
+      loading.innerHTML.textContent = "Yükleniyor...";
       return;
     }
 
     const poems = (Array.isArray(data) ? data : []).slice(0, 15);
     if (poems.length === 0) {
-      loading.innerHTML = '<span class="text-mistral-stone font-medium text-sm">Bu şaire ait şiir bulunamadı.</span>';
+      loading.innerHTML.textContent = "Yükleniyor...";
       return;
     }
 
@@ -136,7 +136,7 @@ async function searchAuthorPoems() {
     }
   } catch(err) {
     console.error('searchAuthorPoems error:', err);
-    loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Şair sorgulanamadı: ' + err.message + '</span>';
+    loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
   }
 }
 
@@ -307,7 +307,7 @@ async function openAnthologyItem(idx) {
     });
   } catch(err) {
     console.error('openAnthologyItem error:', err);
-    loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Şiir açılamadı: ' + err.message + '</span>';
+    loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
   }
 }
 

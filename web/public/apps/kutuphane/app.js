@@ -640,7 +640,7 @@ async function searchBooks(customQuery = null) {
 
     renderSearchResults(data.books, query);
   } catch(err) {
-    grid.innerHTML = '<div class="col-span-full py-10 text-center text-xs text-rose-500">Arama servisine erişilemedi: ' + err.message + '</div>';
+    grid.innerHTML.textContent = "Hata: " + err.message;
   } finally {
     btnSearch.disabled = false;
     if (spinner) spinner.classList.add('hidden');
