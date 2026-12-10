@@ -1,4 +1,14 @@
 const SHELF_KEY = '***';
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         let currentRecordings = [];
         let activeSoundUrl = null;
         let visualizerAnimId = null;

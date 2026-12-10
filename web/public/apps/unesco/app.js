@@ -1,4 +1,14 @@
 let unescoMap = null;
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         let allSites = [];
         let markers = [];
 

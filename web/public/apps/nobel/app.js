@@ -1,4 +1,14 @@
 let allPrizes = [];
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         const RENDER_BATCH = 60;
         let filteredPrizes = [];
         let renderBatch = RENDER_BATCH;

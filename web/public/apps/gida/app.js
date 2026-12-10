@@ -1,4 +1,14 @@
 const DEFAULT_ALLERGENS = [
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
           { id: 'gluten', label: 'Gluten / Buğday' },
           { id: 'milk', label: 'Süt / Laktoz' },
           { id: 'eggs', label: 'Yumurta' },

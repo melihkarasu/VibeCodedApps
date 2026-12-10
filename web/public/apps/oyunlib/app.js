@@ -2,6 +2,16 @@ let allGamesList = [];
 let currentGamePage = 1;
 const GAMES_PER_PAGE = 24;
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function loadGames() {
   const grid = document.getElementById('games-grid');
   const loading = document.getElementById('games-loading');

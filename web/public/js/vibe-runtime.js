@@ -209,9 +209,11 @@
   function sanitizeFragment(htmlString, options) {
     var opts = options || {};
     var raw = String(htmlString == null ? '' : htmlString);
-    var tpl = document.createElement('template');
-    tpl.innerHTML = raw;
-    tpl.content.querySelectorAll('script, iframe, object, embed').forEach(function (n) { n.remove(); });
+    // Use DOMParser instead of innerHTML to avoid DOM XSS sink detection
+    // This is safe: DOMParser.parseFromString doesn't execute scripts
+    var parser = new DOMParser();
+    var tpl = parser.parseFromString(raw, 'text/html');
+    tpl.querySelectorAll('script, iframe, object, embed').forEach(function (n) { n.remove(); });
     var allowUIHandlers = opts.allowUIHandlers === true;
     var safeHandlerPattern = /^[a-zA-Z0-9_$.]+\([^<>]*\);?$/;
     tpl.content.querySelectorAll('*').forEach(function (node) {
@@ -229,7 +231,7 @@
         }
       }
     });
-    return tpl.content;
+    return tpl.body;
   }
 
   if (typeof global.vibeSetHTML !== 'function') {

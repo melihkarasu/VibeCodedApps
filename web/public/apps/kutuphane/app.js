@@ -1,4 +1,14 @@
 /**
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
  * Dijital Kütüphane & E-Kitap Okuyucu (app.js)
  * Project Gutenberg arşivi, isimle kitap/yazar arama, Web Speech API sesli okuyucu ve yerel kitaplık yönetimi.
  */

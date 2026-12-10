@@ -1,4 +1,14 @@
 const COUNTRY_META = {
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
           TUR: { name: 'Türkiye', flag: '🇹🇷', color: '#ef4444' },
           DEU: { name: 'Almanya', flag: '🇩🇪', color: '#eab308' },
           USA: { name: 'ABD', flag: '🇺🇸', color: '#3b82f6' },

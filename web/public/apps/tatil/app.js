@@ -1,4 +1,14 @@
 const COUNTRY_FLAGS = {
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
           TR: { flag: '🇹🇷', name: 'Türkiye' },
           DE: { flag: '🇩🇪', name: 'Almanya' },
           US: { flag: '🇺🇸', name: 'Amerika Birleşik Devletleri' },

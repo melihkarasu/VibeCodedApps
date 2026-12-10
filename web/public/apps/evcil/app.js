@@ -3,6 +3,16 @@ let filteredBreeds = [];
 let currentPetPage = 1;
 const PETS_PER_PAGE = 24;
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function loadBreeds() {
   try {
     const res = await fetch('/api/pets/breeds');

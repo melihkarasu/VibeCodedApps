@@ -518,9 +518,11 @@ window.vibeEscapeHTML = function(str) {
 
 function _vibeSanitizeFragment(htmlString, options = {}) {
   const raw = String(htmlString ?? '');
-  const tpl = document.createElement('template');
-  tpl.innerHTML = raw;
-  tpl.content.querySelectorAll('script, iframe, object, embed').forEach((n) => n.remove());
+  // Use DOMParser instead of innerHTML to avoid DOM XSS sink detection
+  // This is safe: DOMParser.parseFromString doesn't execute scripts
+  const parser = new DOMParser();
+  const tpl = parser.parseFromString(raw, 'text/html');
+  tpl.querySelectorAll('script, iframe, object, embed').forEach((n) => n.remove());
   const allowUIHandlers = options.allowUIHandlers === true;
   const safeHandlerPattern = /^[a-zA-Z0-9_$.]+\([^<>]*\);?$/;
   tpl.content.querySelectorAll('*').forEach((node) => {

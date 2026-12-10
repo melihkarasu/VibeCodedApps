@@ -1,5 +1,15 @@
 let allStatuses = [];
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         async function loadStatuses() {
           try {
             const res = await fetch('/api/http/statuses');

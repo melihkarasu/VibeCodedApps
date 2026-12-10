@@ -1,4 +1,14 @@
 const WISHLIST_KEY = '***';
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
         let currentTab = 'free'; // 'free' | 'deals'
         let selectedStores = ['1', '25']; // Steam + Epic
         let currentDealsList = [];

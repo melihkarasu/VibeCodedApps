@@ -1,3 +1,13 @@
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function loadSpeedrunRecords() {
           const loading = document.getElementById('speedrun-loading');
           const grid = document.getElementById('speedrun-grid');
