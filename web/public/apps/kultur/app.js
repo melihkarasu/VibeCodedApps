@@ -1,3 +1,13 @@
+// XSS Prevention: HTML escape utility
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function safeCopyToClipboard(text, msg) {
   if (window.copyToClipboard) {
     window.copyToClipboard(text, msg);
@@ -532,14 +542,22 @@ function fallbackExecCopy(text, msg) {
             const res = await fetch('/api/arena/leaderboard');
             const list = await res.json();
             
+            // XSS Prevention: escape user data and validate avatar URL
+            function safeAvatarUrl(url) {
+              if (!url) return '';
+              try {
+                const u = new URL(url);
+                return (u.protocol === 'https:' || u.protocol === 'http:') ? url : '';
+              } catch { return ''; }
+            }
             tbody.innerHTML = list.map((user, idx) => `
               <tr class="hover:bg-mistral-cream transition">
                 <td class="py-3 pl-2 font-mono font-bold ${idx === 0 ? 'text-amber-700' : (idx === 1 ? 'text-mistral-slate' : (idx === 2 ? 'text-amber-600' : 'text-mistral-stone'))}">
                   #${idx + 1}
                 </td>
                 <td class="py-3 flex items-center gap-2">
-                  <img src="${user.avatar}" class="w-6 h-6 rounded-full border border-mistral-hairline">
-                  <span class="font-bold text-mistral-ink">${user.name}</span>
+                  <img src="${safeAvatarUrl(user.avatar)}" class="w-6 h-6 rounded-full border border-mistral-hairline">
+                  <span class="font-bold text-mistral-ink">${escapeHtml(user.name)}</span>
                 </td>
                 <td class="py-3 text-center">
                   <span class="px-2 py-0.5 rounded bg-white text-yellow-300 font-bold text-[10px]">Lvl ${user.level}</span>

@@ -124,15 +124,18 @@ function parseJwtPayload(token) {
   function renderUserNav(profile) {
     const currentNav = document.getElementById('auth-nav');
     if (currentNav && profile) {
-      const name = profile.name || 'Kullanıcı';
-      const avatar = profile.avatar || '';
+      const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } };
+      const name = esc(profile.name || 'Kullanıcı');
+      const avatar = safeAvatar(profile.avatar);
       const userIconSvg = '<svg class="w-3.5 h-3.5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-      const gearIconSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+      const gearIconSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2-2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+      const avatarHtml = avatar ? '<img src="' + avatar + '" class="w-6 h-6 rounded-full border border-mistral-orange object-cover shrink-0" alt="Avatar">' : '<div class="w-6 h-6 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">' + userIconSvg + '</div>';
       currentNav.innerHTML = `
         <div class="flex items-center gap-2 sm:gap-2.5">
           <a href="/admin" id="admin-nav-btn" class="hidden vibe-btn vibe-btn-xs vibe-btn-amber">${gearIconSvg}<span>Yönetim</span></a>
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-stone-50 border border-stone-200">
-            ${avatar ? '<img src="' + avatar + '" class="w-6 h-6 rounded-full border border-mistral-orange object-cover shrink-0" alt="Avatar">' : '<div class="w-6 h-6 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">' + userIconSvg + '</div>'}
+            ${avatarHtml}
             <span class="text-xs font-semibold text-mistral-ink max-w-[96px] sm:max-w-[160px] truncate">${name}</span>
           </div>
           <button type="button" onclick="logout()" class="vibe-btn vibe-btn-xs vibe-btn-secondary">Çıkış</button>
@@ -154,15 +157,19 @@ function parseJwtPayload(token) {
 
     const authCard = document.getElementById('auth-card');
     if (authCard && profile) {
-      const name = profile.name || 'Kullanıcı';
-      const avatar = profile.avatar || '';
+      const esc = (str) => String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const safeAvatar = (url) => { if (!url) return ''; try { const u = new URL(url); return (u.protocol === 'https:' || u.protocol === 'http:') ? url : ''; } catch { return ''; } };
+      const name = esc(profile.name || 'Kullanıcı');
+      const avatar = safeAvatar(profile.avatar);
+      const email = esc(profile.email || '');
+      const avatarHtml = avatar ? '<img src="' + avatar + '" class="w-full h-full object-cover">' : '<div class="w-full h-full bg-orange-50 flex items-center justify-center text-mistral-orange"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>';
       authCard.innerHTML = `
         <div class="text-center">
           <div class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-2 border-mistral-orange shadow-lg">
-            ${avatar ? '<img src="' + avatar + '" class="w-full h-full object-cover">' : '<div class="w-full h-full bg-orange-50 flex items-center justify-center text-mistral-orange"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>'}
+            ${avatarHtml}
           </div>
           <h3 class="text-xl font-bold font-editorial text-mistral-ink">${name}</h3>
-          <p class="text-sm text-mistral-slate mb-6">${profile.email || ''}</p>
+          <p class="text-sm text-mistral-slate mb-6">${email}</p>
           <div class="p-3 mb-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium">
             Oturumunuz açık durumda. Tüm mikro uygulamalara tam erişiminiz mevcuttur.
           </div>

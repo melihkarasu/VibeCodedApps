@@ -296,4 +296,72 @@ GRANT EXECUTE ON FUNCTION public.get_admin_users() TO anon, authenticated, servi
 GRANT EXECUTE ON FUNCTION public.admin_set_user_role(uuid, text, uuid) TO anon, authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.admin_set_user_ban(uuid, boolean, uuid) TO anon, authenticated, service_role;
 
+-- =============================================================
+-- XSS Prevention: Sanitize user metadata on insert/update
+-- =============================================================
+CREATE OR REPLACE FUNCTION public.sanitize_user_metadata()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  meta jsonb;
+  app_meta jsonb;
+  clean_text text;
+  clean_url text;
+BEGIN
+  -- Sanitize raw_user_meta_data
+  meta := COALESCE(NEW.raw_user_meta_data, '{}'::jsonb);
+  
+  -- Sanitize full_name (max 100 chars, strip HTML/JS)
+  IF meta ? 'full_name' THEN
+    clean_text := regexp_replace(meta->>'full_name', '<[^>]*>', '', 'g');
+    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := regexp_replace(clean_text, '(?i)(javascript:|on\w+\s*=|data:text/html)', '', 'g');
+    clean_text := substring(clean_text from 1 for 100);
+    meta := jsonb_set(meta, '{full_name}', to_jsonb(clean_text));
+  END IF;
+  
+  -- Sanitize name
+  IF meta ? 'name' THEN
+    clean_text := regexp_replace(meta->>'name', '<[^>]*>', '', 'g');
+    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := regexp_replace(clean_text, '(?i)(javascript:|on\w+\s*=|data:text/html)', '', 'g');
+    clean_text := substring(clean_text from 1 for 100);
+    meta := jsonb_set(meta, '{name}', to_jsonb(clean_text));
+  END IF;
+  
+  -- Sanitize user_name
+  IF meta ? 'user_name' THEN
+    clean_text := regexp_replace(meta->>'user_name', '<[^>]*>', '', 'g');
+    clean_text := regexp_replace(clean_text, '["\'<>]', '', 'g');
+    clean_text := substring(clean_text from 1 for 50);
+    meta := jsonb_set(meta, '{user_name}', to_jsonb(clean_text));
+  END IF;
+  
+  -- Validate and sanitize avatar_url (must be valid HTTP/HTTPS URL)
+  IF meta ? 'avatar_url' THEN
+    clean_url := meta->>'avatar_url';
+    IF clean_url !~ '^https?://' OR clean_url ~ '(?i)(javascript:|data:|vbscript:)' THEN
+      clean_url := '';
+    ELSE
+      -- Limit length
+      clean_url := substring(clean_url from 1 for 500);
+    END IF;
+    meta := jsonb_set(meta, '{avatar_url}', to_jsonb(clean_url));
+  END IF;
+  
+  NEW.raw_user_meta_data := meta;
+  
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_sanitize_user_metadata ON auth.users;
+CREATE TRIGGER trg_sanitize_user_metadata
+BEFORE INSERT OR UPDATE ON auth.users
+FOR EACH ROW
+EXECUTE FUNCTION public.sanitize_user_metadata();
+
 NOTIFY pgrst, 'reload schema';

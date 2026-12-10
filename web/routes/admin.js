@@ -467,50 +467,163 @@ module.exports = function(pageTemplate) {
                 });
               }
 
-              tbody.innerHTML = users.map(u => {
-                const meta = u.raw_user_meta_data || {};
-                const name = meta.full_name || meta.name || 'Kullanıcı';
-                const avatar = meta.avatar_url || '';
-                const providers = u.providers || ['oauth'];
-                const created = u.created_at ? new Date(u.created_at).toLocaleDateString('tr-TR') : '--';
-                const lastLogin = u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString('tr-TR') : '--';
-                const appMeta = u.raw_app_meta_data || {};
-                const userRole = appMeta.role === 'admin' ? 'admin' : 'authenticated';
-                const isBanned = !!(u.banned_until && new Date(u.banned_until) > new Date());
-                let myUserId = '';
-                try { myUserId = ((JSON.parse(localStorage.getItem('vibe_user') || '{}') || {}).id) || ''; } catch(e) {}
-                const isSelf = !!u.id && u.id === myUserId;
-                const hasId = !!u.id;
+              // XSS Koruması: Kullanıcı verilerini escape et ve güvenli DOM API ile render et
+            function esc(str) {
+              return window.vibeEscapeHTML ? window.vibeEscapeHTML(str) : String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            }
+            function safeAvatarUrl(url) {
+              if (!url) return '';
+              try {
+                const u = new URL(url);
+                return (u.protocol === 'https:' || u.protocol === 'http:') ? url : '';
+              } catch { return ''; }
+            }
 
-                return '<tr class="hover:bg-mistral-cream/40 transition"' + (isBanned ? ' style="background:#fff7f7;opacity:0.75;"' : '') + '>' +
-                  '<td class="py-3 px-4 flex items-center gap-2.5 font-semibold text-mistral-ink">' +
-                    (avatar ? '<img src="' + avatar + '" class="w-6 h-6 rounded-full border border-mistral-orange object-cover">' : '<span class="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-xs"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>') +
-                    '<span>' + name + (isSelf ? ' <span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-sans">SİZ</span>' : '') + '</span>' +
-                  '</td>' +
-                  '<td class="py-3 px-4 font-mono text-mistral-slate">' + (u.email || '--') + '</td>' +
-                  '<td class="py-3 px-4">' +
-                    providers.map(p => '<span class="px-2 py-0.5 rounded-full bg-mistral-cream text-mistral-ink text-[10px] font-semibold border border-mistral-beige-deep uppercase mr-1">' + p + '</span>').join('') +
-                  '</td>' +
-                  '<td class="py-3 px-4 text-mistral-slate">' + created + '</td>' +
-                  '<td class="py-3 px-4 text-mistral-slate">' + lastLogin + '</td>' +
-                  '<td class="py-3 px-4">' +
-                    (userRole === 'admin'
-                      ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-300">Yönetici</span>'
-                      : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">Kullanıcı</span>') +
-                  '</td>' +
-                  '<td class="py-3 px-4">' +
-                    (isBanned
-                      ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold border border-rose-300">Askıda</span>'
-                      : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200">Aktif</span>') +
-                  '</td>' +
-                  '<td class="py-3 px-4 text-right">' +
-                    (hasId && !isSelf
-                      ? '<button type="button" onclick="adminUserAction(this)" data-user-action="' + (userRole === 'admin' ? 'demote' : 'promote') + '" data-user-id="' + u.id + '" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer border ' + (userRole === 'admin' ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200' : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200') + '">' + (userRole === 'admin' ? 'Yetkiyi Kaldır' : 'Yönetici Yap') + '</button> ' +
-                        '<button type="button" onclick="adminUserAction(this)" data-user-action="' + (isBanned ? 'unban' : 'ban') + '" data-user-id="' + u.id + '" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer border ' + (isBanned ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200') + '">' + (isBanned ? 'Askıyı Kaldır' : 'Askıya Al') + '</button>'
-                      : '<span class="text-[10px] text-mistral-stone">—</span>') +
-                  '</td>' +
-                '</tr>';
-              }).join('');
+            tbody.innerHTML = '';
+            users.forEach(u => {
+              const meta = u.raw_user_meta_data || {};
+              const name = meta.full_name || meta.name || 'Kullanıcı';
+              const avatar = safeAvatarUrl(meta.avatar_url);
+              const providers = u.providers || ['oauth'];
+              const created = u.created_at ? new Date(u.created_at).toLocaleDateString('tr-TR') : '--';
+              const lastLogin = u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString('tr-TR') : '--';
+              const appMeta = u.raw_app_meta_data || {};
+              const userRole = appMeta.role === 'admin' ? 'admin' : 'authenticated';
+              const isBanned = !!(u.banned_until && new Date(u.banned_until) > new Date());
+              let myUserId = '';
+              try { myUserId = ((JSON.parse(localStorage.getItem('vibe_user') || '{}') || {}).id) || ''; } catch(e) {}
+              const isSelf = !!u.id && u.id === myUserId;
+              const hasId = !!u.id;
+
+              const tr = document.createElement('tr');
+              tr.className = 'hover:bg-mistral-cream/40 transition' + (isBanned ? ' opacity-75' : '');
+              if (isBanned) tr.style.background = '#fff7f7';
+
+              // Hücre 1: Avatar + İsim
+              const td1 = document.createElement('td');
+              td1.className = 'py-3 px-4 flex items-center gap-2.5 font-semibold text-mistral-ink';
+              const avatarWrap = document.createElement('span');
+              if (avatar) {
+                const img = document.createElement('img');
+                img.src = avatar;
+                img.className = 'w-6 h-6 rounded-full border border-mistral-orange object-cover';
+                avatarWrap.appendChild(img);
+              } else {
+                avatarWrap.className = 'w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-xs';
+                avatarWrap.innerHTML = '<svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+              }
+              td1.appendChild(avatarWrap);
+              const nameSpan = document.createElement('span');
+              nameSpan.textContent = name;
+              td1.appendChild(nameSpan);
+              if (isSelf) {
+                const badge = document.createElement('span');
+                badge.className = 'px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-sans ml-2';
+                badge.textContent = 'SİZ';
+                td1.appendChild(badge);
+              }
+              tr.appendChild(td1);
+
+              // Hücre 2: Email
+              const td2 = document.createElement('td');
+              td2.className = 'py-3 px-4 font-mono text-mistral-slate';
+              td2.textContent = u.email || '--';
+              tr.appendChild(td2);
+
+              // Hücre 3: Providers
+              const td3 = document.createElement('td');
+              td3.className = 'py-3 px-4';
+              providers.forEach(p => {
+                const span = document.createElement('span');
+                span.className = 'px-2 py-0.5 rounded-full bg-mistral-cream text-mistral-ink text-[10px] font-semibold border border-mistral-beige-deep uppercase mr-1';
+                span.textContent = p;
+                td3.appendChild(span);
+              });
+              tr.appendChild(td3);
+
+              // Hücre 4: Oluşturma Tarihi
+              const td4 = document.createElement('td');
+              td4.className = 'py-3 px-4 text-mistral-slate';
+              td4.textContent = created;
+              tr.appendChild(td4);
+
+              // Hücre 5: Son Giriş
+              const td5 = document.createElement('td');
+              td5.className = 'py-3 px-4 text-mistral-slate';
+              td5.textContent = lastLogin;
+              tr.appendChild(td5);
+
+              // Hücre 6: Rol
+              const td6 = document.createElement('td');
+              td6.className = 'py-3 px-4';
+              const roleSpan = document.createElement('span');
+              roleSpan.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold border';
+              if (userRole === 'admin') {
+                roleSpan.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+                roleSpan.textContent = 'Yönetici';
+              } else {
+                roleSpan.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-200');
+                roleSpan.textContent = 'Kullanıcı';
+              }
+              td6.appendChild(roleSpan);
+              tr.appendChild(td6);
+
+              // Hücre 7: Durum
+              const td7 = document.createElement('td');
+              td7.className = 'py-3 px-4';
+              const statusSpan = document.createElement('span');
+              statusSpan.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold border';
+              if (isBanned) {
+                statusSpan.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-300');
+                statusSpan.textContent = 'Askıda';
+              } else {
+                statusSpan.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+                statusSpan.textContent = 'Aktif';
+              }
+              td7.appendChild(statusSpan);
+              tr.appendChild(td7);
+
+              // Hücre 8: Aksiyonlar
+              const td8 = document.createElement('td');
+              td8.className = 'py-3 px-4 text-right';
+              if (hasId && !isSelf) {
+                const promoteBtn = document.createElement('button');
+                promoteBtn.type = 'button';
+                promoteBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer border mr-1';
+                promoteBtn.dataset.userId = u.id;
+                promoteBtn.dataset.userAction = userRole === 'admin' ? 'demote' : 'promote';
+                if (userRole === 'admin') {
+                  promoteBtn.classList.add('bg-rose-50', 'hover:bg-rose-100', 'text-rose-700', 'border-rose-200');
+                  promoteBtn.textContent = 'Yetkiyi Kaldır';
+                } else {
+                  promoteBtn.classList.add('bg-amber-50', 'hover:bg-amber-100', 'text-amber-800', 'border-amber-200');
+                  promoteBtn.textContent = 'Yönetici Yap';
+                }
+                promoteBtn.onclick = () => adminUserAction(promoteBtn);
+                td8.appendChild(promoteBtn);
+
+                const banBtn = document.createElement('button');
+                banBtn.type = 'button';
+                banBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold transition cursor-pointer border';
+                banBtn.dataset.userId = u.id;
+                banBtn.dataset.userAction = isBanned ? 'unban' : 'ban';
+                if (isBanned) {
+                  banBtn.classList.add('bg-emerald-50', 'hover:bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+                  banBtn.textContent = 'Askıyı Kaldır';
+                } else {
+                  banBtn.classList.add('bg-slate-50', 'hover:bg-slate-100', 'text-slate-600', 'border-slate-200');
+                  banBtn.textContent = 'Askıya Al';
+                }
+                banBtn.onclick = () => adminUserAction(banBtn);
+                td8.appendChild(banBtn);
+              } else {
+                td8.textContent = '—';
+                td8.classList.add('text-[10px]', 'text-mistral-stone');
+              }
+              tr.appendChild(td8);
+
+              tbody.appendChild(tr);
+            });
             }
           } catch(e) {
             tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-rose-600">Kullanıcılar yüklenemedi</td></tr>';
