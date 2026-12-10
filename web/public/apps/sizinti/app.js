@@ -41,6 +41,8 @@ function fallbackExecCopy(text, msg) {
 let checkDebounceTimer = null;
 
         // 1. SHA-1 Hash Hesaplama (Hibrit: Secure Context için Web Crypto API, Düz HTTP / IP için Saf JS Motoru)
+        // NOT: SHA-1 kullanımı HIBP k-Anonymity protokolü gerektirir (ilk 5 karakter prefix sorgusu)
+        // HIBP API (api.pwnedpasswords.com/range/{prefix}) SHA-1 tabanlı k-anonymity kullanır
         async function sha1(str) {
           if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
             try {

@@ -41,7 +41,7 @@ router.get('/iss/now', async (req, res) => {
   } catch(err) {
     // Fallback: Open Notify
     try {
-      const fbRes = await fetch('http://api.open-notify.org/iss-now.json', { signal: AbortSignal.timeout(4000) });
+      const fbRes = await fetch('https://api.open-notify.org/iss-now.json', { signal: AbortSignal.timeout(4000) });
       const fbData = await fbRes.json();
       const output = {
         success: true,
