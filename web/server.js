@@ -148,11 +148,30 @@ try {
 }
 
 routeMap.forEach(item => {
-  const handler = require(item.route)(res.locals.pageTemplate);
-  if (handler && Array.isArray(handler.stack)) {
-    app.use(item.paths, handler);
+  const handlerFactory = require(item.route);
+  if (typeof handlerFactory === 'function') {
+    const handler = (req, res, next) => {
+      const template = res.locals.pageTemplate;
+      const h = handlerFactory(template);
+      if (h && Array.isArray(h.stack)) {
+        return h(req, res, next);
+      } else {
+        return h(req, res);
+      }
+    };
+    if (handler && Array.isArray(handler.stack)) {
+      app.use(item.paths, handler);
+    } else {
+      app.get(item.paths, handler);
+    }
   } else {
-    app.get(item.paths, (req, res) => handler(req, res));
+    // Fallback for non-function exports
+    const handler = require(item.route);
+    if (handler && Array.isArray(handler.stack)) {
+      app.use(item.paths, handler);
+    } else {
+      app.get(item.paths, handler);
+    }
   }
 });
 
