@@ -351,7 +351,7 @@ const CURRENCIES = {
               const bSell = item.banknoteSelling ? item.banknoteSelling.toFixed(4) : '-';
 
               return `
-                <tr class="hover:bg-mistral-cream cursor-pointer transition" onclick="selectTargetCurrency('${code}')">
+                <tr class="hover:bg-mistral-cream cursor-pointer transition" data-vibe-onclick="selectTargetCurrency|t:${code}>
                   <td class="py-2.5 flex items-center gap-2">
                     <span class="text-base">${c.flag}</span>
                     <div>
@@ -375,7 +375,7 @@ const CURRENCIES = {
                 const total = amount * rate;
                 const c = CURRENCIES[code] || { name: code, flag: '', symbol: '' };
                 return `
-                  <tr class="hover:bg-mistral-cream cursor-pointer transition" onclick="selectTargetCurrency('${code}')">
+                  <tr class="hover:bg-mistral-cream cursor-pointer transition" data-vibe-onclick="selectTargetCurrency|t:${code}>
                     <td class="py-2.5 flex items-center gap-2">
                       <span class="text-base">${c.flag}</span>
                       <div>
@@ -628,15 +628,15 @@ const CURRENCIES = {
             const cT = CURRENCIES[t] || { flag: '' };
             return `
               <div class="p-3 rounded-xl bg-white border border-mistral-hairline hover:border-emerald-500/40 transition flex items-center justify-between">
-                <div class="flex items-center gap-2 cursor-pointer" onclick="loadFavoritePair('${f}', '${t}')">
+                <div class="flex items-center gap-2 cursor-pointer" data-vibe-onclick="loadFavoritePair|t:${f}|t:${t}>
                   <span class="text-base">${cF.flag}${cT.flag}</span>
                   <span class="font-bold text-sm text-mistral-ink">${f} / ${t}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button onclick="loadFavoritePair('${f}', '${t}')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-medium transition">
+                  <button data-vibe-onclick="loadFavoritePair|t:${f}|t:${t} class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-medium transition">
                     Yükle
                   </button>
-                  <button onclick="removeFavorite('${pair}')" class="text-xs text-mistral-stone hover:text-rose-400 transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                  <button data-vibe-onclick="removeFavorite|t:${pair} class="text-xs text-mistral-stone hover:text-rose-400 transition"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
                 </div>
               </div>
             `;
@@ -695,3 +695,6 @@ const CURRENCIES = {
           renderFavorites();
           updateFavoriteButtonState();
         });
+window.loadFavoritePair = loadFavoritePair;
+window.removeFavorite = removeFavorite;
+window.selectTargetCurrency = selectTargetCurrency;

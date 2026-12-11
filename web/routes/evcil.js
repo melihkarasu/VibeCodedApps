@@ -1,7 +1,7 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <script src="/static/apps/evcil/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/evcil/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -34,14 +34,14 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="pet-search" 
               placeholder="Irk adı, ülke veya mizaç ara (örn: Van, Kangal, Golden, Husky, sakin, oyuncu)..." 
-              oninput="filterBreeds()"
+              data-vibe-oninput="filterBreeds"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
 
           <!-- Tür Seçici (Kedi / Köpek / Tümü) -->
           <div class="sm:col-span-4">
-            <select id="pet-type-select" onchange="filterBreeds()" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
+            <select id="pet-type-select" data-vibe-onchange="filterBreeds" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
               <option value="all" selected>Tümü (Kedi & Köpek)</option>
               <option value="cat">Sadece Kediler</option>
               <option value="dog">Sadece Köpekler</option>
@@ -52,11 +52,11 @@ module.exports = function(pageTemplate) {
         <!-- Mizaç Filtre Hapları -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Popüler Mizaçlar:</span>
-          <button type="button" onclick="setTemperamentFilter('oyuncu')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Oyuncu</button>
-          <button type="button" onclick="setTemperamentFilter('sakin')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Sakin & Uysal</button>
-          <button type="button" onclick="setTemperamentFilter('zeki')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Üstün Zekalı</button>
-          <button type="button" onclick="setTemperamentFilter('koruyucu')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Koruyucu & Sadık</button>
-          <button type="button" onclick="setTemperamentFilter('')" class="px-2.5 py-1 rounded-md bg-white hover:bg-mistral-cream text-mistral-stone border border-mistral-hairline transition cursor-pointer">Filtreyi Temizle</button>
+          <button type="button" data-vibe-onclick="setTemperamentFilter|s:b3l1bmN1" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Oyuncu</button>
+          <button type="button" data-vibe-onclick="setTemperamentFilter|s:c2FraW4=" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Sakin & Uysal</button>
+          <button type="button" data-vibe-onclick="setTemperamentFilter|s:emVraQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Üstün Zekalı</button>
+          <button type="button" data-vibe-onclick="setTemperamentFilter|s:a29ydXl1Y3U=" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper border border-mistral-beige-deep transition cursor-pointer">Koruyucu & Sadık</button>
+          <button type="button" data-vibe-onclick="setTemperamentFilter|s:" class="px-2.5 py-1 rounded-md bg-white hover:bg-mistral-cream text-mistral-stone border border-mistral-hairline transition cursor-pointer">Filtreyi Temizle</button>
         </div>
       </div>
 
@@ -75,9 +75,9 @@ module.exports = function(pageTemplate) {
       <div id="pets-pagination" class="hidden mb-16 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-mistral-hairline shadow-2xs"></div>
 
       <!-- IRK DETAY MODALI -->
-      <div id="pet-modal" onclick="if(event.target===this)closePetModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div id="pet-modal" data-vibe-onclick="selfclose|closePetModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="relative w-full max-w-lg bg-white border border-mistral-hairline rounded-2xl shadow-xl overflow-hidden p-6 space-y-4">
-          <button type="button" onclick="closePetModal()" aria-label="Kapat" title="Kapat" class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-lg bg-white/95 hover:bg-mistral-cream text-mistral-ink hover:text-mistral-orange border border-mistral-hairline shadow-sm flex items-center justify-center transition cursor-pointer">
+          <button type="button" data-vibe-onclick="closePetModal" aria-label="Kapat" title="Kapat" class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-lg bg-white/95 hover:bg-mistral-cream text-mistral-ink hover:text-mistral-orange border border-mistral-hairline shadow-sm flex items-center justify-center transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
 

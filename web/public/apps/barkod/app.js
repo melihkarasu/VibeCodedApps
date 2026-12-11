@@ -25,6 +25,8 @@
     pdf417: 'PDF417 (2D Kimlik & Kart Kodu)',
   };
 
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(String(s)))); } catch (e) { return ''; } }
+
   function escapeHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -176,7 +178,7 @@
     }
     box.innerHTML = savedBarcodes.map((b) =>
       '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-mistral-cream-light border border-mistral-hairline text-xs">' +
-      '<button type="button" onclick="window.applySavedBarcode(\'' + escapeHtml(b.type) + '\', \'' + escapeHtml(b.data) + '\', \'' + escapeHtml(b.text || '') + '\')" class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">' +
+      '<button type="button" data-vibe-onclick="applySavedBarcode|s:' + b64(escapeHtml(b.type)) + '|s:' + b64(escapeHtml(b.data)) + '|s:' + b64(escapeHtml(b.text || '')) + '" class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">' +
       escapeHtml(b.type.toUpperCase()) + ' · ' + escapeHtml(b.data) + '</button>' +
       '</div>'
     ).join('');

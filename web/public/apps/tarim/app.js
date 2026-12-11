@@ -174,7 +174,7 @@ function escapeHtml(str) {
             dropdown.innerHTML = `
               <div class="p-3 text-center text-xs text-mistral-slate">
                 <span class="block text-mistral-slate font-semibold mb-1">Yerel havza listesinde bulunamadı</span>
-                <button onclick="executeLiveGeocoding('${query.replace(/'/g, "\\\\'")}')" class="px-3 py-1.5 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 font-bold transition">
+                <button data-vibe-onclick="executeLiveGeocoding|t:${query}" class="px-3 py-1.5 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 font-bold transition">
                   "${query}" için Türkiye & Dünya Haritasında Ara &rarr;
                 </button>
               </div>
@@ -189,7 +189,7 @@ function escapeHtml(str) {
           }
 
           dropdown.innerHTML = matches.map(b => `
-            <div onclick="selectBasin(${b.lat}, ${b.lon}, '${b.name}', '${b.city}', '${b.type}')" class="p-2.5 rounded-xl hover:bg-white transition cursor-pointer flex items-center justify-between group">
+            <div data-vibe-onclick="selectBasin|t:b.lat|t:b.lon|t:${b.name}|t:${b.city}|t:${b.type} class="p-2.5 rounded-xl hover:bg-white transition cursor-pointer flex items-center justify-between group">
               <div class="min-w-0 pr-2">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-xs text-mistral-ink group-hover:text-mistral-orange transition">${b.name}</span>
@@ -208,7 +208,7 @@ function escapeHtml(str) {
             dropdown.innerHTML += `
               <div class="pt-2 border-t border-mistral-hairline px-2 py-1 flex items-center justify-between text-[11px]">
                 <span class="text-mistral-stone">Listede yok mu?</span>
-                <button onclick="executeLiveGeocoding('${query.replace(/'/g, "\\\\'")}')" class="text-teal-400 hover:underline font-bold">
+                <button data-vibe-onclick="executeLiveGeocoding|t:${query}" class="text-teal-400 hover:underline font-bold">
                   Canlı Haritada Ara &rarr;
                 </button>
               </div>
@@ -592,7 +592,7 @@ function escapeHtml(str) {
 
           empty.classList.add('hidden');
           grid.innerHTML = list.map(item => `
-            <div class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-teal-500/40 transition cursor-pointer flex flex-col justify-between" onclick="loadSavedField(${item.lat}, ${item.lon}, '${item.region}', '${item.crop}')">
+            <div class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-teal-500/40 transition cursor-pointer flex flex-col justify-between" data-vibe-onclick="loadSavedField|t:item.lat|t:item.lon|t:${item.region}|t:${item.crop}>
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300 truncate max-w-[150px]">${item.region}</span>
@@ -603,7 +603,7 @@ function escapeHtml(str) {
               </div>
               <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3 text-xs">
                 <span class="text-[10px] text-mistral-stone font-mono">${item.lat.toFixed(2)}N, ${item.lon.toFixed(2)}E</span>
-                <button onclick="event.stopPropagation(); removeSavedField('${item.id}')" class="text-mistral-stone hover:text-rose-400">Sil</button>
+                <button data-vibe-onclick="stopprop|removeSavedField|t:${item.id}" class="text-mistral-stone hover:text-rose-400">Sil</button>
               </div>
             </div>
           `).join('');
@@ -642,3 +642,6 @@ function escapeHtml(str) {
           fetchAgroForecast(37.87, 32.49, 'Konya Ovası');
           renderSavedFields();
         });
+window.executeLiveGeocoding = executeLiveGeocoding;
+window.loadSavedField = loadSavedField;
+window.selectBasin = selectBasin;

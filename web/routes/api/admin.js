@@ -4,6 +4,17 @@ const router = express.Router();
 const SUPABASE_URL = process.env.INTERNAL_SUPABASE_URL || process.env.SUPABASE_URL || 'http://vibe-supabase-kong:8000';
 // Yetkilendirme tamamen veritabanındaki kullanıcı rolü (auth.users raw_app_meta_data->role) ile yapılır
 
+// Katalog metin sanitizasyonu (sunucu tarafı savunma — Stored XSS / payload enjeksiyonu)
+function sanitizeCatalogText(value, maxLen = 500) {
+  if (value === undefined || value === null) return undefined;
+  let s = String(value)
+    .replace(/<[^>]*>/g, '')                                   // HTML etiketleri tamamen kaldır
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');       // kontrol karakterleri
+  s = s.trim();
+  if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+  return s;
+}
+
 // PostgREST Client Helper (Service Role Yetkisiyle)
 async function supabaseRequest(path, options = {}) {
   const url = SUPABASE_URL.replace(/\/app$/, '') + '/rest/v1' + path;
@@ -166,6 +177,28 @@ router.post('/users/:id/ban', async (req, res) => {
   }
 });
 
+// 2c. Kullanıcı Kalıcı Silme (tüm verileriyle: favoriler, uygulama verileri, oturumlar)
+router.delete('/users/:id', async (req, res) => {
+  const targetUserId = req.params.id;
+  const callerId = req.adminUser && req.adminUser.id;
+
+  if (!callerId) {
+    return res.status(401).json({ success: false, error: 'Oturum bilgisi eksik' });
+  }
+
+  try {
+    const result = await supabaseRequest('/rpc/admin_delete_user', {
+      method: 'POST',
+      body: JSON.stringify({ target_uid: targetUserId, caller_uid: callerId })
+    });
+    const summary = result && (result.deleted_favorites || result.deleted_app_data || result.deleted_audio_progress)
+      ? ` (${result.deleted_favorites} favori, ${result.deleted_app_data} uygulama verisi, ${result.deleted_audio_progress} ses kaydı silindi)` : '';
+    res.json({ success: true, message: 'Kullanıcı ve tüm verileri kalıcı olarak silindi' + summary });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message.includes('Kendi hesabinizi') ? 'Kendi hesabınızı silemezsiniz' : (err.message.includes('Son yonetici') ? 'Son yönetici silinemez' : 'Kullanıcı silinemedi: ' + err.message) });
+  }
+});
+
 // -------------------------------------------------------------
 // 3. Kategoriler CRUD
 // -------------------------------------------------------------
@@ -189,8 +222,8 @@ router.post('/categories', async (req, res) => {
       method: 'POST',
       body: JSON.stringify({
         id: String(id).trim().toLowerCase(),
-        title: String(title).trim(),
-        icon: icon || '',
+        title: sanitizeCatalogText(title, 80) || '',
+        icon: sanitizeCatalogText(icon, 40) || '',
         color: color || 'emerald',
         sort_order: Number(sort_order) || 0
       })
@@ -209,8 +242,8 @@ router.put('/categories/:id', async (req, res) => {
     const updated = await supabaseRequest(`/categories?id=eq.${encodeURIComponent(catId)}`, {
       method: 'PATCH',
       body: JSON.stringify({
-        title: title !== undefined ? String(title).trim() : undefined,
-        icon: icon !== undefined ? String(icon).trim() : undefined,
+        title: title !== undefined ? sanitizeCatalogText(title, 80) : undefined,
+        icon: icon !== undefined ? sanitizeCatalogText(icon, 40) : undefined,
         color: color !== undefined ? String(color).trim() : undefined,
         sort_order: sort_order !== undefined ? Number(sort_order) : undefined
       })
@@ -291,8 +324,8 @@ router.post('/apps', async (req, res) => {
         id: String(id).trim().toLowerCase(),
         category_id: category_id || null,
         name: String(name).trim(),
-        desc: String(desc || '').trim(),
-        icon: icon || '',
+        desc: sanitizeCatalogText(desc, 500) || '',
+        icon: sanitizeCatalogText(icon, 40) || '',
         url: String(url).trim(),
         action: action || 'Uygulamayı Aç',
         status: status || 'active',
@@ -338,9 +371,9 @@ router.put('/apps/:id', async (req, res) => {
       method: 'PATCH',
       body: JSON.stringify({
         category_id: category_id !== undefined ? (category_id || null) : undefined,
-        name: name !== undefined ? String(name).trim() : undefined,
-        desc: desc !== undefined ? String(desc).trim() : undefined,
-        icon: icon !== undefined ? String(icon).trim() : undefined,
+        name: name !== undefined ? sanitizeCatalogText(name, 120) : undefined,
+        desc: desc !== undefined ? sanitizeCatalogText(desc, 500) : undefined,
+        icon: icon !== undefined ? sanitizeCatalogText(icon, 40) : undefined,
         url: url !== undefined ? String(url).trim() : undefined,
         action: action !== undefined ? String(action).trim() : undefined,
         status: status !== undefined ? String(status).trim() : undefined,

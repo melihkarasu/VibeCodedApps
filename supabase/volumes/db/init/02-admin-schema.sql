@@ -87,6 +87,10 @@ INSERT INTO public.apps (id, category_id, name, "desc", icon, url, action, sort_
 INSERT INTO public.apps (id, category_id, name, "desc", icon, url, action, sort_order) VALUES ('http-status', 'gelistirici-araclari', 'HTTP Sözlüğü & Cihaz Röntgeni', '1xx-5xx HTTP durum kodları referansı, çözüm rehberi, cURL örnekleri ve canlı donanım/GPU parmak izi analizi.', '💻', '/http-status', 'Teşhisi Aç', 5) ON CONFLICT (id) DO UPDATE SET category_id=EXCLUDED.category_id, name=EXCLUDED.name, "desc"=EXCLUDED."desc", icon=EXCLUDED.icon, url=EXCLUDED.url, action=EXCLUDED.action, sort_order=EXCLUDED.sort_order;
 INSERT INTO public.categories (id, title, icon, color, sort_order) VALUES ('web-araclari', 'Web Araçları', '🛠️', 'undefined', 8) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title, icon=EXCLUDED.icon, color=EXCLUDED.color, sort_order=EXCLUDED.sort_order;
 INSERT INTO public.apps (id, category_id, name, "desc", icon, url, action, sort_order) VALUES ('qr-studio', 'web-araclari', 'QR Studio', 'Vektörel, logolu, gradyan renkli ve çok formatlı (URL, Wi-Fi, vCard) profesyonel QR üretici.', '📱', '/qr-studio', 'Stüdyoyu Başlat', 0) ON CONFLICT (id) DO UPDATE SET category_id=EXCLUDED.category_id, name=EXCLUDED.name, "desc"=EXCLUDED."desc", icon=EXCLUDED.icon, url=EXCLUDED.url, action=EXCLUDED.action, sort_order=EXCLUDED.sort_order;
+-- Akademik kategori ve uygulamaları (admin panel DB sayacı ile vitrin fallback paritesi)
+INSERT INTO public.categories (id, title, icon, color, sort_order) VALUES ('akademik', 'Akademik', '', 'emerald', 9) ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title, icon=EXCLUDED.icon, sort_order=EXCLUDED.sort_order;
+INSERT INTO public.apps (id, category_id, name, "desc", icon, url, action, sort_order) VALUES ('akademik-radar', 'akademik', 'Akademik Makale & Atıf Ağı Kaşifi', 'OpenAlex ve Crossref üzerinden 250M+ bilimsel yayını konu, yazar, kurum veya DOI ile tarayın; açık erişim PDF, yıllara göre atıf grafiği ve tek tıkla kaynakça üretimi.', '', '/akademik-radar', 'Makale Ara', 0) ON CONFLICT (id) DO UPDATE SET category_id=EXCLUDED.category_id, name=EXCLUDED.name, "desc"=EXCLUDED."desc", icon=EXCLUDED.icon, url=EXCLUDED.url, action=EXCLUDED.action, sort_order=EXCLUDED.sort_order;
+INSERT INTO public.apps (id, category_id, name, "desc", icon, url, action, sort_order) VALUES ('yazar-atif', 'akademik', 'Akademik Yazar & Tüm Yayın Atıf Röntgeni', 'Bir akademisyenin tüm yayınlarını, H-indeksi/i10-indeksi metriklerini, yıllara göre atıf dağılımını ve atıf listelerini tablo halinde inceleyin.', '', '/yazar-atif', 'Yazar Sorgula', 1) ON CONFLICT (id) DO UPDATE SET category_id=EXCLUDED.category_id, name=EXCLUDED.name, "desc"=EXCLUDED."desc", icon=EXCLUDED.icon, url=EXCLUDED.url, action=EXCLUDED.action, sort_order=EXCLUDED.sort_order;
 
 -- =============================================================
 -- RBAC, Developer Recommendations & Admin RPC Functions
@@ -255,6 +259,70 @@ GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role
 GRANT EXECUTE ON FUNCTION public.get_user_role(uuid) TO anon, authenticated, service_role;
 REVOKE EXECUTE ON FUNCTION public.get_admin_users(), public.admin_set_user_role(uuid,text,uuid), public.admin_set_user_ban(uuid,boolean,uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.get_admin_users(), public.admin_set_user_role(uuid,text,uuid), public.admin_set_user_ban(uuid,boolean,uuid) TO service_role;
+
+-- 5) admin_delete_user(target_uid uuid, caller_uid uuid)
+-- Kullanıcıyı TÜM verileriyle (favoriler, uygulama verileri, ses ilerlemesi, oturumlar,
+-- token'lar, kimlikler) kalıcı ve atomik olarak siler. Son yönetici silinemez.
+DROP FUNCTION IF EXISTS public.admin_delete_user(uuid, uuid);
+CREATE OR REPLACE FUNCTION public.admin_delete_user(target_uid uuid, caller_uid uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  caller_role text;
+  target_role text;
+  admin_count int;
+  deleted_favs int;
+  deleted_data int;
+  deleted_audio int;
+BEGIN
+  SELECT public.get_user_role(caller_uid) INTO caller_role;
+  IF caller_role IS DISTINCT FROM 'admin' AND caller_role IS DISTINCT FROM 'super_admin' THEN
+    RAISE EXCEPTION 'Yetkisiz islem';
+  END IF;
+
+  IF target_uid = caller_uid THEN
+    RAISE EXCEPTION 'Kendi hesabinizi silemezsiniz';
+  END IF;
+
+  SELECT public.get_user_role(target_uid) INTO target_role;
+  IF target_role = 'admin' OR target_role = 'super_admin' THEN
+    SELECT count(*) INTO admin_count
+    FROM auth.users
+    WHERE (raw_app_meta_data->>'role') IN ('admin', 'super_admin')
+      AND id <> target_uid
+      AND (banned_until IS NULL OR banned_until <= now());
+    IF admin_count < 1 THEN
+      RAISE EXCEPTION 'Son yonetici silinemez';
+    END IF;
+  END IF;
+
+  -- Kullanıcı verileri (FK CASCADE de korur; açık silme denetlenebilirlik için)
+  DELETE FROM public.user_favorites WHERE user_id = target_uid;
+  GET DIAGNOSTICS deleted_favs = ROW_COUNT;
+  DELETE FROM public.user_app_data WHERE user_id = target_uid;
+  GET DIAGNOSTICS deleted_data = ROW_COUNT;
+  DELETE FROM public.user_audio_progress WHERE user_id = target_uid;
+  GET DIAGNOSTICS deleted_audio = ROW_COUNT;
+
+  -- Oturumlar, token'lar, kimlikler ve kullanıcı kaydı
+  DELETE FROM auth.sessions WHERE user_id = target_uid;
+  DELETE FROM auth.refresh_tokens WHERE user_id = target_uid;
+  DELETE FROM auth.identities WHERE user_id = target_uid;
+  DELETE FROM auth.users WHERE id = target_uid;
+
+  RETURN jsonb_build_object(
+    'id', target_uid,
+    'deleted_favorites', deleted_favs,
+    'deleted_app_data', deleted_data,
+    'deleted_audio_progress', deleted_audio
+  );
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.admin_delete_user(uuid,uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_delete_user(uuid,uuid) TO service_role;
 
 -- =============================================================
 -- XSS Prevention: Sanitize user metadata on insert/update

@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/oyun/app.css?v=20261202a">
-      <script src="/static/apps/oyun/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/oyun/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -31,10 +31,10 @@ module.exports = function(pageTemplate) {
         <!-- Sekmeler & Mağaza Filtreleri -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex p-1 rounded-2xl bg-white border border-mistral-hairline">
-            <button onclick="switchTab('free')" id="tab-btn-free" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white transition flex items-center gap-1.5 shadow">
+            <button data-vibe-onclick="switchTab|s:ZnJlZQ==" id="tab-btn-free" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white transition flex items-center gap-1.5 shadow">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span> %100 Ücretsiz Oyunlar
             </button>
-            <button onclick="switchTab('deals')" id="tab-btn-deals" class="px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
+            <button data-vibe-onclick="switchTab|s:ZGVhbHM=" id="tab-btn-deals" class="px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-1.5">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> Büyük İndirimler
             </button>
           </div>
@@ -42,19 +42,19 @@ module.exports = function(pageTemplate) {
           <!-- Mağazalar Filtresi (İndirimler Sekmesi İçin) -->
           <div id="stores-filter-box" class="hidden flex flex-wrap items-center gap-1.5 text-xs">
             <span class="text-mistral-stone text-[11px] mr-1">Mağaza:</span>
-            <button onclick="toggleStore('1')" id="st-1" class="store-tag-btn px-2.5 py-1 rounded-lg bg-[#171a21] border border-[#2a475e] text-white font-bold transition shadow-sm">Steam</button>
-            <button onclick="toggleStore('25')" id="st-25" class="store-tag-btn px-2.5 py-1 rounded-lg bg-[#202020] border border-[#3f3f46] text-white font-bold transition shadow-sm">Epic Games</button>
-            <button onclick="toggleStore('7')" id="st-7" class="store-tag-btn px-2.5 py-1 rounded-lg bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream font-medium transition">GOG</button>
+            <button data-vibe-onclick="toggleStore|s:MQ==" id="st-1" class="store-tag-btn px-2.5 py-1 rounded-lg bg-[#171a21] border border-[#2a475e] text-white font-bold transition shadow-sm">Steam</button>
+            <button data-vibe-onclick="toggleStore|s:MjU=" id="st-25" class="store-tag-btn px-2.5 py-1 rounded-lg bg-[#202020] border border-[#3f3f46] text-white font-bold transition shadow-sm">Epic Games</button>
+            <button data-vibe-onclick="toggleStore|s:Nw==" id="st-7" class="store-tag-btn px-2.5 py-1 rounded-lg bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream font-medium transition">GOG</button>
           </div>
         </div>
 
         <!-- Arama Çubuğu -->
         <div class="pt-2 border-t border-mistral-hairline flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <input type="text" id="input-game-search" placeholder="Oyun adı yazın (Örn: Cyberpunk, Witcher, Red Dead, Batman, Bioshock)..." onkeyup="if(event.key==='Enter') searchGames()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-violet-400 focus:outline-none">
+            <input type="text" id="input-game-search" placeholder="Oyun adı yazın (Örn: Cyberpunk, Witcher, Red Dead, Batman, Bioshock)..." data-vibe-onkeydown="enter|searchGames" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-violet-400 focus:outline-none">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
-          <button onclick="searchGames()" class="px-6 py-2.5 rounded-xl text-mistral-ink font-bold bg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition shrink-0">
+          <button data-vibe-onclick="searchGames" class="px-6 py-2.5 rounded-xl text-mistral-ink font-bold bg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition shrink-0">
             Fırsat Ara
           </button>
         </div>
@@ -96,7 +96,7 @@ module.exports = function(pageTemplate) {
             </h3>
             <p class="text-mistral-slate text-xs">Kaydettiğiniz oyunların indirim ve mağaza bağlantıları.</p>
           </div>
-          <button onclick="clearWishlist()" class="text-xs text-rose-400 hover:underline">Listeyi Temizle</button>
+          <button data-vibe-onclick="clearWishlist" class="text-xs text-rose-400 hover:underline">Listeyi Temizle</button>
         </div>
 
         <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">

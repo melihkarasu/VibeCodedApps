@@ -72,7 +72,7 @@ async function searchDrug(query) {
         resultsContainer.innerHTML = data.results.map(item => `
           <button 
             type="button" 
-            onclick="loadDrugDetails('${escapeHtml(item.brandName)}')" 
+            data-vibe-onclick="loadDrugDetails|t:${escapeHtml(item.brandName)} 
             class="text-left p-3 rounded-lg border border-mistral-hairline hover:border-mistral-orange hover:bg-mistral-cream transition flex items-center justify-between group cursor-pointer bg-white">
             <div>
               <div class="font-bold text-sm text-mistral-ink group-hover:text-mistral-orange">${escapeHtml(item.brandName)}</div>

@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <script src="/static/apps/kripto/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/kripto/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -46,7 +46,7 @@ module.exports = function(pageTemplate) {
                 type="text" 
                 id="search-kripto" 
                 placeholder="Coin ara (BTC, SOL, Ethereum)..." 
-                oninput="renderMarketTable()"
+                data-vibe-oninput="renderMarketTable"
                 class="px-3 py-1.5 rounded-lg bg-white border border-mistral-hairline text-xs text-mistral-ink focus:outline-none focus:border-mistral-orange">
             </div>
 
@@ -80,12 +80,12 @@ module.exports = function(pageTemplate) {
             
             <div>
               <label class="block text-xs text-mistral-slate mb-1">Miktar</label>
-              <input type="number" id="calc-amount" value="1" min="0.0001" step="any" oninput="calculateKripto()" class="w-full px-3 py-2 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-semibold">
+              <input type="number" id="calc-amount" value="1" min="0.0001" step="any" data-vibe-oninput="calculateKripto" class="w-full px-3 py-2 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-semibold">
             </div>
 
             <div>
               <label class="block text-xs text-mistral-slate mb-1">Seçilen Kripto Para</label>
-              <select id="calc-select" onchange="calculateKripto()" class="w-full px-3 py-2 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink">
+              <select id="calc-select" data-vibe-onchange="calculateKripto" class="w-full px-3 py-2 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink">
                 <!-- JS ile doldurulur -->
               </select>
             </div>

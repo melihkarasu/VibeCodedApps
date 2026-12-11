@@ -41,7 +41,7 @@ function renderMuscleChips(muscles) {
   const chipsHtml = `
     <button 
       type="button" 
-      onclick="selectMuscle('all')" 
+      data-vibe-onclick="selectMuscle|s:YWxs" 
       id="chip-all" 
       class="muscle-chip-btn active px-3.5 py-1.5 rounded-lg border border-mistral-hairline text-xs font-semibold cursor-pointer">
       Tüm Vücut
@@ -49,7 +49,7 @@ function renderMuscleChips(muscles) {
   ` + muscles.map(m => `
     <button 
       type="button" 
-      onclick="selectMuscle('${m.id}')" 
+      data-vibe-onclick="selectMuscle|t:${m.id} 
       id="chip-${m.id}" 
       class="muscle-chip-btn px-3 py-1.5 rounded-lg border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink text-xs font-medium cursor-pointer flex items-center gap-1.5">
       <span>${m.icon}</span>
@@ -269,7 +269,7 @@ function renderExerciseCards(exercises) {
         <div class="flex items-center gap-2 pt-2">
           <button 
             type="button" 
-            onclick="addToRoutine('${ex.id}')" 
+            data-vibe-onclick="addToRoutine|t:${ex.id} 
             class="flex-1 py-2.5 px-3 rounded-xl ${isInRoutine ? 'bg-emerald-600 text-white' : 'bg-stone-900 hover:bg-stone-800 text-white'} font-semibold text-xs transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs">
             <i class="fa-solid ${isInRoutine ? 'fa-check' : 'fa-plus'} text-xs"></i>
             <span>${isInRoutine ? 'Programda Ekli' : 'Programa Ekle'}</span>
@@ -277,7 +277,7 @@ function renderExerciseCards(exercises) {
           
           <button 
             type="button" 
-            onclick="openExerciseModal('${ex.id}')" 
+            data-vibe-onclick="openExerciseModal|t:${ex.id} 
             title="Adım Adım Form & Video İzle"
             class="py-2.5 px-3 rounded-xl bg-mistral-cream hover:bg-mistral-orange hover:text-white text-mistral-ink font-semibold text-xs transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer border border-mistral-beige-deep shrink-0">
             <i class="fa-solid fa-play text-xs"></i>
@@ -451,7 +451,7 @@ function renderRoutine() {
                 min="1" 
                 max="12" 
                 value="${item.sets}" 
-                onchange="updateRoutineItem(${idx}, 'sets', this.value)" 
+                data-vibe-onchange="updateRoutineItem|t:${idx}|s:c2V0cw==|$el.value" 
                 class="w-12 text-center font-bold text-mistral-ink focus:outline-none focus:text-mistral-orange">
             </div>
 
@@ -462,7 +462,7 @@ function renderRoutine() {
                 min="1" 
                 max="100" 
                 value="${item.reps}" 
-                onchange="updateRoutineItem(${idx}, 'reps', this.value)" 
+                data-vibe-onchange="updateRoutineItem|t:${idx}|s:cmVwcw==|$el.value" 
                 class="w-12 text-center font-bold text-mistral-ink focus:outline-none focus:text-mistral-orange">
             </div>
 
@@ -474,7 +474,7 @@ function renderRoutine() {
                 max="500" 
                 step="2.5" 
                 value="${item.weight}" 
-                onchange="updateRoutineItem(${idx}, 'weight', this.value)" 
+                data-vibe-onchange="updateRoutineItem|t:${idx}|s:d2VpZ2h0|$el.value" 
                 class="w-14 text-center font-bold text-mistral-ink focus:outline-none focus:text-mistral-orange">
               <span class="text-mistral-stone text-[11px]">kg</span>
             </div>
@@ -487,7 +487,7 @@ function renderRoutine() {
                 max="300" 
                 step="15" 
                 value="${item.restSeconds}" 
-                onchange="updateRoutineItem(${idx}, 'restSeconds', this.value)" 
+                data-vibe-onchange="updateRoutineItem|t:${idx}|s:cmVzdFNlY29uZHM=|$el.value" 
                 class="w-12 text-center font-bold text-mistral-ink focus:outline-none focus:text-mistral-orange">
               <span class="text-mistral-stone text-[11px]">sn</span>
             </div>
@@ -497,21 +497,21 @@ function renderRoutine() {
           <div class="flex items-center gap-1 self-end md:self-center">
             <button 
               type="button" 
-              onclick="moveRoutineItem(${idx}, -1)" 
+              data-vibe-onclick="moveRoutineItem|t:idx|n:-1" 
               ${idx === 0 ? 'disabled class="w-7 h-7 rounded text-stone-300 cursor-not-allowed"' : 'class="w-7 h-7 rounded hover:bg-stone-200 text-mistral-slate cursor-pointer"'} 
               title="Yukarı Taşı">
               <i class="fa-solid fa-chevron-up text-xs"></i>
             </button>
             <button 
               type="button" 
-              onclick="moveRoutineItem(${idx}, 1)" 
+              data-vibe-onclick="moveRoutineItem|t:idx|n:1" 
               ${idx === userRoutine.length - 1 ? 'disabled class="w-7 h-7 rounded text-stone-300 cursor-not-allowed"' : 'class="w-7 h-7 rounded hover:bg-stone-200 text-mistral-slate cursor-pointer"'} 
               title="Aşağı Taşı">
               <i class="fa-solid fa-chevron-down text-xs"></i>
             </button>
             <button 
               type="button" 
-              onclick="removeFromRoutine(${idx})" 
+              data-vibe-onclick="removeFromRoutine|t:idx" 
               class="w-7 h-7 rounded hover:bg-rose-100 text-rose-600 transition cursor-pointer flex items-center justify-center ml-1" 
               title="Programdan Çıkar">
               <i class="fa-solid fa-trash text-xs"></i>
@@ -622,7 +622,7 @@ function exportRoutine(format) {
       <body>
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <h1>Kişisel Antrenman Takip Formu</h1>
-          <button onclick="window.print()" style="padding: 6px 14px; font-size: 12px; font-weight: bold; cursor: pointer;">Yazdır / PDF</button>
+          <button data-vibe-onclick="print" style="padding: 6px 14px; font-size: 12px; font-weight: bold; cursor: pointer;">Yazdır / PDF</button>
         </div>
         <div class="meta">
           <strong>Tarih:</strong> ${dateStr} &bull; <strong>Toplam Egzersiz:</strong> ${userRoutine.length} &bull; <strong>Hedef:</strong> Güç & Postür Gelişimi
@@ -686,7 +686,7 @@ function openExerciseModal(exerciseId) {
       </div>
       <button 
         type="button" 
-        onclick="closeExerciseModal()" 
+        data-vibe-onclick="closeExerciseModal" 
         class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center text-sm cursor-pointer transition"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 

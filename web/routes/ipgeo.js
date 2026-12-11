@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     const extraHead = `
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-      <script src="/static/apps/ipgeo/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/ipgeo/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -34,19 +34,19 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="input-ip" 
               placeholder="IP adresi girin (örn: 8.8.8.8 veya 1.1.1.1) ya da boş bırakıp kendi IP'nizi arayın..." 
-              onkeydown="if(event.key==='Enter') lookupIp()"
+              data-vibe-onkeydown="enter|lookupIp"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <button 
             type="button" 
-            onclick="lookupIp()" 
+            data-vibe-onclick="lookupIp" 
             class="px-5 py-2.5 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white text-xs font-medium transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
             <span>Sorgula</span> &rarr;
           </button>
           <button 
             type="button" 
-            onclick="lookupSelfIp()" 
+            data-vibe-onclick="lookupSelfIp" 
             class="px-4 py-2.5 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Kendi IP'mi Getir
           </button>

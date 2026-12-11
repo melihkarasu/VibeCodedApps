@@ -470,7 +470,7 @@
         const distKm = haversineKm(ref.lat, ref.lon, q.lat, q.lon).toFixed(0);
         const srcClass = q.source === 'Kandilli' ? 'quake-source-kandilli' : 'quake-source-usgs';
         return `
-          <div class="quake-item-card flex items-start gap-3" onclick="window.focusQuakeOnMap('${escapeHtml(q.id)}')">
+          <div class="quake-item-card flex items-start gap-3" data-vibe-onclick="focusQuakeOnMap|t:${escapeHtml(q.id)}>
             <span class="quake-mag-badge ${style.badge} shrink-0">${q.mag.toFixed(1)}</span>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1.5">
@@ -629,10 +629,10 @@
       .map(
         (r) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-mistral-cream-light border border-mistral-hairline text-xs">
-          <button type="button" onclick="window.applyWatchedRegion('${escapeHtml(r.id)}')" class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">
+          <button type="button" data-vibe-onclick="applyWatchedRegion|t:${escapeHtml(r.id)} class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">
             ${escapeHtml(r.label)}
           </button>
-          <button type="button" onclick="window.removeWatchedRegion('${escapeHtml(r.id)}')" class="text-mistral-stone hover:text-rose-600 px-1 cursor-pointer" aria-label="Sil">&times;</button>
+          <button type="button" data-vibe-onclick="removeWatchedRegion|t:${escapeHtml(r.id)} class="text-mistral-stone hover:text-rose-600 px-1 cursor-pointer" aria-label="Sil">&times;</button>
         </div>
       `
       )

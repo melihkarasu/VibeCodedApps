@@ -57,7 +57,7 @@ function escapeHtml(str) {
                     <img 
                       src="${s.favicon}" 
                       alt="${s.name}" 
-                      onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80'"
+                      data-vibe-fallback-src="aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1MTE2NzE3ODI3NzktYzk3ZDNkMjdhMWQ0P3c9MjAwJmF1dG89Zm9ybWF0JmZpdD1jcm9wJnE9ODA="
                       class="w-10 h-10 rounded-lg object-contain bg-mistral-cream p-1 border border-mistral-hairline shrink-0">
                     <div class="min-w-0">
                       <h4 class="font-bold text-sm font-editorial text-mistral-ink truncate group-hover:text-mistral-orange transition">${s.name}</h4>
@@ -72,7 +72,7 @@ function escapeHtml(str) {
 
                 <div class="pt-2 border-t border-mistral-hairline flex items-center justify-between gap-2">
                   <button 
-                    onclick="playStation('${s.id}')" 
+                    data-vibe-onclick="playStation|t:${s.id} 
                     class="flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition flex items-center justify-center gap-1.5 ${isPlayingThis ? 'bg-mistral-orange text-white' : 'text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">
                     <span>${isPlayingThis ? 'Durdur' : '▶ Canlı Dinle'}</span>
                   </button>
@@ -156,3 +156,4 @@ function escapeHtml(str) {
         });
 
         document.addEventListener('DOMContentLoaded', loadStations);
+window.playStation = playStation;

@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/web-security-scanner/app.css?v=20261023a">
-      <script src="/static/apps/web-security-scanner/app.js?v=20261025a" defer></script>
+      <script src="/static/apps/web-security-scanner/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -37,7 +37,7 @@ module.exports = function(pageTemplate) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
             <span>Standalone Repo (GitHub)</span>
           </a>
-          <button type="button" onclick="exportMarkdownReport()" class="wss-btn wss-btn-secondary">
+          <button type="button" data-vibe-onclick="exportMarkdownReport" class="wss-btn wss-btn-secondary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Rapor İndir (.md)</span>
           </button>
@@ -73,7 +73,7 @@ module.exports = function(pageTemplate) {
           <button 
             type="button"
             id="scan-btn" 
-            onclick="startSecurityScan()" 
+            data-vibe-onclick="startSecurityScan" 
             class="wss-btn wss-btn-primary wss-mobile-full !py-3 !px-6 text-sm font-bold disabled:opacity-50"
           >
             <svg id="scan-spinner" class="hidden animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
@@ -86,15 +86,15 @@ module.exports = function(pageTemplate) {
       <!-- Modern Sekmeler (Yatay Kaydırılabilir) -->
       <div class="mb-6">
         <nav class="wss-tabs-nav" aria-label="Tarama Sekmeleri">
-          <button type="button" id="tab-btn-audit" onclick="switchTab('audit')" class="wss-tab-btn active">
+          <button type="button" id="tab-btn-audit" data-vibe-onclick="switchTab|s:YXVkaXQ=" class="wss-tab-btn active">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span>Denetim Sonuçları &amp; Skor</span>
           </button>
-          <button type="button" id="tab-btn-headers" onclick="switchTab('headers')" class="wss-tab-btn">
+          <button type="button" id="tab-btn-headers" data-vibe-onclick="switchTab|s:aGVhZGVycw==" class="wss-tab-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             <span>Ham Header Taraması (cURL)</span>
           </button>
-          <button type="button" id="tab-btn-checklist" onclick="switchTab('checklist')" class="wss-tab-btn">
+          <button type="button" id="tab-btn-checklist" data-vibe-onclick="switchTab|s:Y2hlY2tsaXN0" class="wss-tab-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Güvenlik Kılavuzu &amp; Tam Sürüm Karşılaştırması</span>
           </button>
@@ -113,7 +113,7 @@ module.exports = function(pageTemplate) {
           <p class="text-xs text-mistral-slate max-w-md mx-auto mb-4">
             Yukarıdaki arama çubuğuna bir alan adı girerek pasif güvenlik denetimini başlatabilirsiniz.
           </p>
-          <button type="button" onclick="document.getElementById('target-input').focus()" class="wss-btn wss-btn-dark">
+          <button type="button" data-vibe-onclick="focusEl|s:dGFyZ2V0LWlucHV0" class="wss-btn wss-btn-dark">
             <span>Alan Adı Girin</span>
           </button>
         </div>
@@ -141,7 +141,7 @@ module.exports = function(pageTemplate) {
             </div>
 
             <div class="flex items-center gap-3 w-full md:w-auto justify-end border-t md:border-t-0 pt-4 md:pt-0 border-stone-100">
-              <button type="button" onclick="exportMarkdownReport()" class="wss-btn wss-btn-dark wss-mobile-full">
+              <button type="button" data-vibe-onclick="exportMarkdownReport" class="wss-btn wss-btn-dark wss-mobile-full">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Raporu Dışa Aktar (.md)</span>
               </button>
@@ -217,7 +217,7 @@ module.exports = function(pageTemplate) {
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span class="text-[11px] text-stone-500">Başlıkları yapıştırdıktan sonra aşağıdaki butona tıklayın.</span>
-            <button type="button" onclick="startSecurityScan()" class="wss-btn wss-btn-primary">
+            <button type="button" data-vibe-onclick="startSecurityScan" class="wss-btn wss-btn-primary">
               <span>Başlıkları Ayrıştır ve Puanla</span>
             </button>
           </div>

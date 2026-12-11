@@ -107,7 +107,7 @@ function escapeHtml(str) {
 
           if (list.length > renderBatch) {
             grid.innerHTML += `
-              <button onclick="showMoreNobel()" class="col-span-full mx-auto px-6 py-3 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 text-sm font-bold text-mistral-ink transition">
+              <button data-vibe-onclick="showMoreNobel" class="col-span-full mx-auto px-6 py-3 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 text-sm font-bold text-mistral-ink transition">
                 ${list.length - renderBatch} kaydı daha göster ▾
               </button>
             `;
@@ -115,3 +115,4 @@ function escapeHtml(str) {
         }
 
         document.addEventListener('DOMContentLoaded', loadNobelPrizes);
+window.showMoreNobel = showMoreNobel;

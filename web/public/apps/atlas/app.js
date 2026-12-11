@@ -83,7 +83,7 @@ function renderGrid() {
   const pageItems = filteredCountries.slice(startIdx, startIdx + COUNTRIES_PER_PAGE);
 
   grid.innerHTML = pageItems.map(c => `
-    <div onclick="openModal('${c.cca2}')" class="p-5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 cursor-pointer group flex flex-col justify-between">
+    <div data-vibe-onclick="openModal|t:${c.cca2} class="p-5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 cursor-pointer group flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between mb-3">
           <img src="${c.flagSvg}" alt="${c.commonName}" loading="lazy" class="w-10 h-7 object-cover rounded border border-mistral-hairline shadow-2xs group-hover:scale-105 transition-transform duration-200">
@@ -119,7 +119,7 @@ function renderGrid() {
       const pageBtns = pages.map(p => {
         if (p === '...') return '<span class="px-2 text-xs text-mistral-stone">...</span>';
         const active = p === currentAtlasPage;
-        return `<button type="button" onclick="goToAtlasPage(${p})" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
+        return `<button type="button" data-vibe-onclick="goToAtlasPage|t:p" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
       }).join('');
 
       pager.innerHTML = `
@@ -127,9 +127,9 @@ function renderGrid() {
           Toplam <strong class="text-mistral-ink">${filteredCountries.length}</strong> ülkeden <strong class="text-mistral-ink">${startIdx + 1}–${endIdx}</strong> arası gösteriliyor (Sayfa ${currentAtlasPage} / ${totalPages})
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="goToAtlasPage(${currentAtlasPage - 1})" ${currentAtlasPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
+          <button type="button" data-vibe-onclick="goToAtlasPage|t:currentAtlasPage - 1" ${currentAtlasPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
           ${pageBtns}
-          <button type="button" onclick="goToAtlasPage(${currentAtlasPage + 1})" ${currentAtlasPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
+          <button type="button" data-vibe-onclick="goToAtlasPage|t:currentAtlasPage + 1" ${currentAtlasPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
         </div>
       `;
     }
@@ -166,3 +166,5 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('DOMContentLoaded', loadAtlas);
+window.goToAtlasPage = goToAtlasPage;
+window.openModal = openModal;

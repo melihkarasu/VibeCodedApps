@@ -65,7 +65,7 @@ function escapeHtml(str) {
           }
 
           grid.innerHTML = list.map(s => `
-            <div onclick="focusSite(${s.lat}, ${s.lon})" class="rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 overflow-hidden flex flex-col justify-between group cursor-pointer">
+            <div data-vibe-onclick="focusSite|t:s.lat|t:s.lon" class="rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 overflow-hidden flex flex-col justify-between group cursor-pointer">
               <div>
                 <div class="relative overflow-hidden aspect-video bg-mistral-cream">
                   <img src="${s.image}" alt="${s.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -132,3 +132,4 @@ function escapeHtml(str) {
           initMap();
           loadSites();
         });
+window.focusSite = focusSite;

@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/lezzet/app.css?v=20261202a">
-      <script src="/static/apps/lezzet/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/lezzet/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -22,23 +22,23 @@ module.exports = function(pageTemplate) {
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
           <!-- Mutfak & Bar Mod Değiştirici -->
           <div class="flex items-center gap-2 p-1 rounded-2xl bg-white border border-mistral-hairline shadow-md">
-            <button onclick="switchMode('kitchen')" id="btn-mode-kitchen" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white transition flex items-center gap-2 shadow">
+            <button data-vibe-onclick="switchMode|s:a2l0Y2hlbg==" id="btn-mode-kitchen" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white transition flex items-center gap-2 shadow">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> Gurme Mutfak
             </button>
-            <button onclick="switchMode('bar')" id="btn-mode-bar" class="px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
+            <button data-vibe-onclick="switchMode|s:YmFy" id="btn-mode-bar" class="px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition flex items-center gap-2">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span> Miksoloji Barı
             </button>
           </div>
 
           <!-- Mutfak Kaynak Filtresi (Forkify & TheMealDB) -->
           <div id="kitchen-source-selector" class="flex items-center gap-1 p-1 rounded-2xl bg-white border border-mistral-hairline shadow-md">
-            <button onclick="setRecipeSource('all')" id="btn-src-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white transition" title="Her iki kaynaktan birleşik getir">
+            <button data-vibe-onclick="setRecipeSource|s:YWxs" id="btn-src-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white transition" title="Her iki kaynaktan birleşik getir">
               Tümü
             </button>
-            <button onclick="setRecipeSource('forkify')" id="btn-src-forkify" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition" title="Forkify 1M+ Global Gurme Arşivi">
+            <button data-vibe-onclick="setRecipeSource|s:Zm9ya2lmeQ==" id="btn-src-forkify" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition" title="Forkify 1M+ Global Gurme Arşivi">
               Forkify
             </button>
-            <button onclick="setRecipeSource('themealdb')" id="btn-src-themealdb" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition" title="TheMealDB Dünya Mutfakları">
+            <button data-vibe-onclick="setRecipeSource|s:dGhlbWVhbGRi" id="btn-src-themealdb" class="px-3 py-1.5 rounded-xl text-xs font-bold text-mistral-slate hover:text-white transition" title="TheMealDB Dünya Mutfakları">
               MealDB
             </button>
           </div>
@@ -58,7 +58,7 @@ module.exports = function(pageTemplate) {
           </div>
 
           <!-- Sürpriz Tarif Butonu (Şans Çarkı) -->
-          <button onclick="fetchRandomRecipe()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2 shrink-0">
+          <button data-vibe-onclick="fetchRandomRecipe" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2 shrink-0">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span> <span id="btn-random-label">Ne Yesem? (Rastgele Sürpriz)</span>
           </button>
         </div>
@@ -66,10 +66,10 @@ module.exports = function(pageTemplate) {
         <!-- Serbest Metinle Malzeme Girişi & Arama -->
         <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
-            <input type="text" id="input-ingredient" placeholder="Malzeme yazın (Örn: patates, tavuk, sarımsak, soğan, cheese, mint)..." onkeyup="if(event.key==='Enter') addCustomIngredient()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-rose-400 focus:outline-none">
+            <input type="text" id="input-ingredient" placeholder="Malzeme yazın (Örn: patates, tavuk, sarımsak, soğan, cheese, mint)..." data-vibe-onkeydown="enter|addCustomIngredient" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-rose-400 focus:outline-none">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
           </div>
-          <button onclick="addCustomIngredient()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-1.5 shrink-0">
+          <button data-vibe-onclick="addCustomIngredient" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-1.5 shrink-0">
             <span>+</span> <span>Malzemeyi Ekle & Ara</span>
           </button>
         </div>
@@ -82,7 +82,7 @@ module.exports = function(pageTemplate) {
           <div id="selected-ingredients-container" class="flex flex-wrap gap-1.5 items-center">
             <!-- JS ile dinamik rozetler -->
           </div>
-          <button onclick="clearSelectedIngredients()" class="text-[11px] text-mistral-slate hover:text-rose-400 underline ml-auto transition">
+          <button data-vibe-onclick="clearSelectedIngredients" class="text-[11px] text-mistral-slate hover:text-rose-400 underline ml-auto transition">
             Temizle
           </button>
         </div>
@@ -101,10 +101,10 @@ module.exports = function(pageTemplate) {
         <!-- Genel Tarif Arama (Yemek/İçecek Adı) -->
         <div class="pt-3 border-t border-mistral-hairline flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <input type="text" id="input-search" placeholder="Yemek veya tarif adı arayın (Örn: Pasta, Kebab, Soup)..." onkeyup="if(event.key==='Enter') executeSearch()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-rose-400 focus:outline-none">
+            <input type="text" id="input-search" placeholder="Yemek veya tarif adı arayın (Örn: Pasta, Kebab, Soup)..." data-vibe-onkeydown="enter|executeSearch" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-rose-400 focus:outline-none">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
-          <button onclick="executeSearch()" class="px-5 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition">
+          <button data-vibe-onclick="executeSearch" class="px-5 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition">
             Tarif Adı Ara
           </button>
         </div>
@@ -146,7 +146,7 @@ module.exports = function(pageTemplate) {
               Beğenip kaydettiğiniz yemek ve kokteyl tarifleri hesabınızla saklanır.
             </p>
           </div>
-          <button onclick="clearAllSavedRecipes()" class="text-xs text-rose-400 hover:underline px-3 py-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 transition">
+          <button data-vibe-onclick="clearAllSavedRecipes" class="text-xs text-rose-400 hover:underline px-3 py-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 transition">
             Defteri Temizle
           </button>
         </div>
@@ -164,7 +164,7 @@ module.exports = function(pageTemplate) {
         <div class="relative w-full max-w-2xl bg-white border border-mistral-hairline rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
           
           <!-- Kapat Butonu -->
-          <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white hover:bg-mistral-cream text-mistral-slate hover:text-mistral-orange flex items-center justify-center transition border border-mistral-hairline text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <button data-vibe-onclick="closeModal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white hover:bg-mistral-cream text-mistral-slate hover:text-mistral-orange flex items-center justify-center transition border border-mistral-hairline text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
 
           <!-- Modal Başlık Resmi -->
           <div class="relative h-64 sm:h-72 w-full overflow-hidden shrink-0">
@@ -180,7 +180,7 @@ module.exports = function(pageTemplate) {
             
             <!-- Aksiyon Butonları (Kaydet & Video) -->
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-mistral-hairline">
-              <button onclick="toggleSaveCurrentModalRecipe()" id="btn-modal-save" class="px-4 py-2 rounded-xl bg-white hover:bg-mistral-cream text-xs font-semibold text-mistral-ink transition flex items-center gap-1.5 border border-mistral-hairline">
+              <button data-vibe-onclick="toggleSaveCurrentModalRecipe" id="btn-modal-save" class="px-4 py-2 rounded-xl bg-white hover:bg-mistral-cream text-xs font-semibold text-mistral-ink transition flex items-center gap-1.5 border border-mistral-hairline">
                 <span id="modal-save-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span> <span id="modal-save-text">Tarif Defterime Kaydet</span>
               </button>
 

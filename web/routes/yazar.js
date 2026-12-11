@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/yazar/app.css?v=20261118b" />
-      <script src="/static/apps/yazar/app.js?v=20261118b" defer></script>
+      <script src="/static/apps/yazar/app.js?v=20261211a" defer></script>
     `;
 
     const content = `

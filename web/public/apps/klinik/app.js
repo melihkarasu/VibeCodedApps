@@ -147,7 +147,7 @@ function renderStudyCards(studies) {
             </span>
             <button 
               type="button" 
-              onclick="toggleFollowStudy('${escapeHtml(st.nctId)}')" 
+              data-vibe-onclick="toggleFollowStudy|t:${escapeHtml(st.nctId)} 
               title="${isFollowed ?'Takibi Bırak' : 'Bu Klinik Çalışmayı Takip Et / Favla'}"
               class="w-7 h-7 rounded-lg ${isFollowed ? 'bg-amber-100 text-amber-600 border border-amber-300' : 'bg-stone-50 text-stone-400 hover:text-amber-500 hover:bg-amber-50 border border-stone-200'} flex items-center justify-center transition cursor-pointer shrink-0">
               <i class="fa-${isFollowed ? 'solid' : 'regular'} fa-star text-xs"></i>
@@ -187,7 +187,7 @@ function renderStudyCards(studies) {
         <div class="flex items-center gap-2 pt-4">
           <button 
             type="button" 
-            onclick="openStudyModal('${escapeHtml(st.nctId)}')" 
+            data-vibe-onclick="openStudyModal|t:${escapeHtml(st.nctId)} 
             class="flex-1 py-2.5 px-3 rounded-xl bg-mistral-cream hover:bg-mistral-orange hover:text-white text-mistral-ink font-semibold text-xs transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer border border-mistral-beige-deep shadow-2xs">
             <span>Kriterler & Protokol Detayı</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -311,7 +311,7 @@ function renderFollowedStudies() {
                 </span>
                 ${item.statusChanged ? '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px] animate-pulse">Durum Güncellendi!</span>' : ''}
               </div>
-              <h4 class="font-bold text-sm text-mistral-ink line-clamp-1 hover:text-mistral-orange transition cursor-pointer" onclick="openStudyModal('${escapeHtml(item.nctId)}')">
+              <h4 class="font-bold text-sm text-mistral-ink line-clamp-1 hover:text-mistral-orange transition cursor-pointer" data-vibe-onclick="openStudyModal|t:${escapeHtml(item.nctId)}>
                 ${escapeHtml(item.briefTitle)}
               </h4>
               <div class="text-[11px] text-mistral-stone flex items-center gap-3">
@@ -329,7 +329,7 @@ function renderFollowedStudies() {
 
               <button 
                 type="button" 
-                onclick="openStudyModal('${escapeHtml(item.nctId)}')" 
+                data-vibe-onclick="openStudyModal|t:${escapeHtml(item.nctId)} 
                 title="Detaylı Protokolü İncele"
                 class="px-3 py-1.5 rounded-lg bg-mistral-cream hover:bg-mistral-orange hover:text-white text-mistral-ink text-xs font-semibold border border-mistral-beige-deep transition cursor-pointer flex items-center gap-1">
                 <span>İncele</span>
@@ -338,7 +338,7 @@ function renderFollowedStudies() {
 
               <button 
                 type="button" 
-                onclick="removeFromFollowed('${escapeHtml(item.nctId)}')" 
+                data-vibe-onclick="removeFromFollowed|t:${escapeHtml(item.nctId)} 
                 title="Takibi Bırak"
                 class="w-7 h-7 rounded-lg hover:bg-rose-100 text-rose-600 border border-stone-200 transition cursor-pointer flex items-center justify-center">
                 <i class="fa-solid fa-trash-can text-xs"></i>
@@ -484,7 +484,7 @@ function openStudyModal(nctId) {
       <div class="flex items-center gap-2 shrink-0">
         <button 
           type="button" 
-          onclick="toggleFollowStudy('${escapeHtml(st.nctId)}'); openStudyModal('${escapeHtml(st.nctId)}');" 
+          data-vibe-onclick="seq2stop|toggleFollowStudy|t:${escapeHtml(st.nctId)}|openStudyModal|t:${escapeHtml(st.nctId)}" 
           title="${isFollowed ?'Takibi Bırak' : 'Takip Et / Favla'}"
           class="px-3 py-1.5 rounded-lg ${isFollowed ? 'bg-amber-100 text-amber-700 border border-amber-300' : 'bg-stone-100 hover:bg-amber-50 text-mistral-ink border border-stone-200'} text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
           <i class="fa-${isFollowed ? 'solid' : 'regular'} fa-star text-amber-500"></i>
@@ -492,7 +492,7 @@ function openStudyModal(nctId) {
         </button>
         <button 
           type="button" 
-          onclick="closeStudyModal()" 
+          data-vibe-onclick="closeStudyModal" 
           class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center text-sm cursor-pointer transition"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>

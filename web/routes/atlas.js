@@ -1,7 +1,7 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <script src="/static/apps/atlas/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/atlas/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -33,7 +33,7 @@ module.exports = function(pageTemplate) {
             <input 
               type="text" 
               id="atlas-search" 
-              oninput="filterCountries()"
+              data-vibe-oninput="filterCountries"
               placeholder="Ülke adı veya başkent ara (örn: Türkiye, Japan, Berlin)..." 
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -41,7 +41,7 @@ module.exports = function(pageTemplate) {
 
           <!-- Kıta Filtresi -->
           <div class="sm:col-span-3">
-            <select id="atlas-region" onchange="filterCountries()" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
+            <select id="atlas-region" data-vibe-onchange="filterCountries" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
               <option value="all">Tüm Kıtalar (Global)</option>
               <option value="Europe">Avrupa (Europe)</option>
               <option value="Asia">Asya (Asia)</option>
@@ -53,7 +53,7 @@ module.exports = function(pageTemplate) {
 
           <!-- Sıralama -->
           <div class="sm:col-span-3">
-            <select id="atlas-sort" onchange="filterCountries()" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
+            <select id="atlas-sort" data-vibe-onchange="filterCountries" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
               <option value="name">İsme Göre (A-Z)</option>
               <option value="pop-desc">Nüfus (En Yüksek)</option>
               <option value="pop-asc">Nüfus (En Düşük)</option>
@@ -77,7 +77,7 @@ module.exports = function(pageTemplate) {
       <!-- ÜLKE DETAY MODALI -->
       <div id="country-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="relative w-full max-w-xl bg-white border border-mistral-hairline rounded-2xl shadow-xl overflow-hidden p-6 space-y-5 animate-in fade-in duration-200">
-          <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-slate hover:text-mistral-ink flex items-center justify-center text-sm font-bold transition"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <button data-vibe-onclick="closeModal" class="absolute top-4 right-4 w-8 h-8 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-slate hover:text-mistral-ink flex items-center justify-center text-sm font-bold transition"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           
           <div class="flex items-center gap-4">
             <img id="m-flag" src="" alt="Bayrak" class="w-16 h-11 object-cover rounded-md border border-mistral-hairline shadow-2xs shrink-0">

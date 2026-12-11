@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/ilac/app.css?v=20261023a.0" />
-      <script src="/static/apps/ilac/app.js?v=20261023a.0" defer></script>
+      <script src="/static/apps/ilac/app.js?v=20261211a.0" defer></script>
     `;
 
     const content = `
@@ -33,7 +33,7 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="drug-search-input" 
               placeholder="İlaç adı veya ticari marka arayın (Örn: Calpol, Pedifen, Parol, Dolorex, Arveles, Augmentin)..." 
-              onkeydown="if(event.key==='Enter') searchDrug()"
+              data-vibe-onkeydown="enter|searchDrug"
               class="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-4 text-mistral-stone text-sm"></i>
             <span id="search-loading" class="hidden absolute right-3.5 top-3.5 text-mistral-orange text-sm">
@@ -42,7 +42,7 @@ module.exports = function(pageTemplate) {
           </div>
           <button 
             type="button" 
-            onclick="searchDrug()" 
+            data-vibe-onclick="searchDrug" 
             class="px-6 py-3 rounded-lg bg-mistral-orange hover:bg-mistral-orange-deep text-white text-sm font-semibold transition shadow-xs cursor-pointer flex items-center justify-center gap-2 shrink-0">
             <span>Ara</span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -54,14 +54,14 @@ module.exports = function(pageTemplate) {
           <span class="font-medium text-mistral-stone flex items-center gap-1">
             <i class="fa-solid fa-bolt text-mistral-orange text-[10px]"></i> Sık Arananlar:
           </span>
-          <button type="button" onclick="selectPresetDrug('Calpol')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Calpol</button>
-          <button type="button" onclick="selectPresetDrug('Pedifen')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Pedifen</button>
-          <button type="button" onclick="selectPresetDrug('Parol')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Parol</button>
-          <button type="button" onclick="selectPresetDrug('Dolorex')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Dolorex</button>
-          <button type="button" onclick="selectPresetDrug('Arveles')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Arveles</button>
-          <button type="button" onclick="selectPresetDrug('Apranax')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Apranax</button>
-          <button type="button" onclick="selectPresetDrug('Augmentin')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Augmentin</button>
-          <button type="button" onclick="selectPresetDrug('Aspirin')" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Aspirin</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:Q2FscG9s" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Calpol</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:UGVkaWZlbg==" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Pedifen</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:UGFyb2w=" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Parol</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:RG9sb3JleA==" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Dolorex</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:QXJ2ZWxlcw==" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Arveles</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:QXByYW5heA==" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Apranax</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:QXVnbWVudGlu" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Augmentin</button>
+          <button type="button" data-vibe-onclick="selectPresetDrug|s:QXNwaXJpbg==" class="drug-pill-btn px-2.5 py-1 rounded-md bg-stone-100 hover:bg-mistral-cream border border-stone-200 text-mistral-ink font-medium cursor-pointer">Aspirin</button>
         </div>
 
         <!-- Çoklu Arama Sonuçları Listesi -->

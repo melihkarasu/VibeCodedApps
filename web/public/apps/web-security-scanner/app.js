@@ -550,7 +550,7 @@ function renderHeaderResults(headerEval) {
       <div class="mt-3 pt-3 border-t border-rose-100">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-[11px] font-semibold text-mistral-slate uppercase tracking-wider">Önerilen Nginx Çözümü:</span>
-          <button type="button" onclick="copyToClipboard('${escapeAttr(item.fix.nginx)}')" class="wss-btn wss-btn-secondary !py-1 !px-2.5 !text-[11px]">Kopyala</button>
+          <button type="button" data-vibe-onclick="copyToClipboard|t:${escapeAttr(item.fix.nginx)} class="wss-btn wss-btn-secondary !py-1 !px-2.5 !text-[11px]">Kopyala</button>
         </div>
         <pre class="bg-stone-900 text-stone-100 p-2.5 rounded-xl text-xs font-mono overflow-x-auto select-all"><code>${escapeHtml(item.fix.nginx)}</code></pre>
       </div>
@@ -637,7 +637,7 @@ function renderDnsResults(dns) {
       <p class="text-xs text-mistral-slate">${escapeHtml(item.note)}</p>
       ${item.fix ? `
         <div class="mt-2 text-right">
-          <button type="button" onclick="copyToClipboard('${escapeAttr(item.fix)}')" class="wss-btn wss-btn-secondary !py-1 !px-2.5 !text-[11px]">Örnek TXT Kopyala</button>
+          <button type="button" data-vibe-onclick="copyToClipboard|t:${escapeAttr(item.fix)} class="wss-btn wss-btn-secondary !py-1 !px-2.5 !text-[11px]">Örnek TXT Kopyala</button>
         </div>
       ` : ''}
     `;
@@ -830,3 +830,4 @@ document.addEventListener('DOMContentLoaded', () => {
     inputEl.value = '';
   }
 });
+window.copyToClipboard = copyToClipboard;

@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     // Dijital Kütüphane Özel Varlıkları (Cache Destekli Modüler CSS & JS)
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/kutuphane/app.css?v=20261202a">
-      <script src="/static/apps/kutuphane/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/kutuphane/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -40,16 +40,16 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="input-book-search" 
               placeholder="Örn: Suç ve Ceza, Dostoyevski, Frankenstein, Kafka, Gurur ve Önyargı, Sherlock Holmes..." 
-              onkeydown="if(event.key==='Enter') searchBooks()"
+              data-vibe-onkeydown="enter|searchBooks"
               class="w-full pl-10 pr-20 py-3 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-400 focus:border-emerald-500 focus:outline-none font-medium">
             <span class="absolute left-3.5 top-3.5 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-            <button onclick="clearSearchInput()" id="btn-clear-search" class="hidden absolute right-3 top-3 text-xs text-mistral-stone hover:text-mistral-ink px-2 py-1 rounded bg-mistral-cream-light border border-mistral-hairline transition cursor-pointer">
+            <button data-vibe-onclick="clearSearchInput" id="btn-clear-search" class="hidden absolute right-3 top-3 text-xs text-mistral-stone hover:text-mistral-ink px-2 py-1 rounded bg-mistral-cream-light border border-mistral-hairline transition cursor-pointer">
               Temizle
             </button>
           </div>
           <button 
             type="button" 
-            onclick="searchBooks()" 
+            data-vibe-onclick="searchBooks" 
             id="btn-search-book" 
             class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-600/20 shrink-0 flex items-center justify-center gap-2 cursor-pointer">
             <span id="search-spinner" class="hidden animate-spin"></span>
@@ -60,14 +60,14 @@ module.exports = function(pageTemplate) {
         <!-- Hızlı Arama Önerileri -->
         <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
           <span class="text-mistral-stone text-[11px] mr-1">Popüler Aramalar:</span>
-          <button onclick="searchBooks('Dostoyevski')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Dostoyevski</button>
-          <button onclick="searchBooks('Tolstoy')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Tolstoy</button>
-          <button onclick="searchBooks('Kafka')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Kafka</button>
-          <button onclick="searchBooks('Jane Austen')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Jane Austen</button>
-          <button onclick="searchBooks('Frankenstein')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Frankenstein</button>
-          <button onclick="searchBooks('Sherlock Holmes')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Sherlock Holmes</button>
-          <button onclick="searchBooks('Dracula')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Dracula</button>
-          <button onclick="searchBooks('Savaş Sanatı')" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Savaş Sanatı</button>
+          <button data-vibe-onclick="searchBooks|s:RG9zdG95ZXZza2k=" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Dostoyevski</button>
+          <button data-vibe-onclick="searchBooks|s:VG9sc3RveQ==" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Tolstoy</button>
+          <button data-vibe-onclick="searchBooks|s:S2Fma2E=" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Kafka</button>
+          <button data-vibe-onclick="searchBooks|s:SmFuZSBBdXN0ZW4=" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Jane Austen</button>
+          <button data-vibe-onclick="searchBooks|s:RnJhbmtlbnN0ZWlu" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Frankenstein</button>
+          <button data-vibe-onclick="searchBooks|s:U2hlcmxvY2sgSG9sbWVz" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Sherlock Holmes</button>
+          <button data-vibe-onclick="searchBooks|s:RHJhY3VsYQ==" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Dracula</button>
+          <button data-vibe-onclick="searchBooks|s:U2F2YcWfIFNhbmF0xLE=" class="px-2.5 py-1 rounded-lg bg-mistral-cream-light hover:bg-mistral-cream text-mistral-ink font-semibold text-[11px] border border-mistral-beige-deep transition cursor-pointer">Savaş Sanatı</button>
         </div>
 
         <!-- Arama Sonuçları Paneli -->
@@ -76,7 +76,7 @@ module.exports = function(pageTemplate) {
             <h3 class="text-xs font-bold text-mistral-ink uppercase tracking-wider flex items-center gap-1.5" id="search-results-header">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Arama Sonuçları
             </h3>
-            <button onclick="closeSearchResults()" class="text-xs text-mistral-slate hover:text-mistral-ink cursor-pointer">Sonuçları Kapat <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button data-vibe-onclick="closeSearchResults" class="text-xs text-mistral-slate hover:text-mistral-ink cursor-pointer">Sonuçları Kapat <svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="search-results-grid">
             <!-- app.js ile doldurulur -->
@@ -99,7 +99,7 @@ module.exports = function(pageTemplate) {
           <!-- Özel Gutenberg Kitap ID ile Açma -->
           <div class="flex items-center gap-2 shrink-0">
             <input type="number" id="input-gutenberg-id" placeholder="Gutenberg ID (Örn: 84)" class="w-44 px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs font-mono text-mistral-ink focus:border-emerald-400 focus:outline-none">
-            <button onclick="loadCustomGutenbergBook()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow cursor-pointer">
+            <button data-vibe-onclick="loadCustomGutenbergBook" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow cursor-pointer">
               Kitabı Aç
             </button>
           </div>
@@ -107,11 +107,11 @@ module.exports = function(pageTemplate) {
 
         <!-- Hızlı Kategori Filtre Butonları -->
         <div class="flex flex-wrap gap-2 pt-1 text-xs">
-          <button onclick="filterBooks('all')" id="f-all" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold transition shadow cursor-pointer">Tüm Klasikler</button>
-          <button onclick="filterBooks('roman')" id="f-roman" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Roman & Kurgu</button>
-          <button onclick="filterBooks('felsefe')" id="f-felsefe" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Felsefe & Strateji</button>
-          <button onclick="filterBooks('macera')" id="f-macera" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Macera & Gotik</button>
-          <button onclick="filterBooks('bilim')" id="f-bilim" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Bilimkurgu & Distopya</button>
+          <button data-vibe-onclick="filterBooks|s:YWxs" id="f-all" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold transition shadow cursor-pointer">Tüm Klasikler</button>
+          <button data-vibe-onclick="filterBooks|s:cm9tYW4=" id="f-roman" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Roman & Kurgu</button>
+          <button data-vibe-onclick="filterBooks|s:ZmVsc2VmZQ==" id="f-felsefe" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Felsefe & Strateji</button>
+          <button data-vibe-onclick="filterBooks|s:bWFjZXJh" id="f-macera" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Macera & Gotik</button>
+          <button data-vibe-onclick="filterBooks|s:YmlsaW0=" id="f-bilim" class="filter-tag-btn px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition cursor-pointer">Bilimkurgu & Distopya</button>
         </div>
 
         <!-- Kitap Kartları Izgarası -->
@@ -126,7 +126,7 @@ module.exports = function(pageTemplate) {
           <h3 class="text-sm font-bold text-mistral-ink flex items-center gap-2">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Kişisel Kitaplığım & Kaldığım Yerler
           </h3>
-          <button onclick="clearShelf()" class="text-xs text-rose-400 hover:underline cursor-pointer">Kitaplığı Temizle</button>
+          <button data-vibe-onclick="clearShelf" class="text-xs text-rose-400 hover:underline cursor-pointer">Kitaplığı Temizle</button>
         </div>
 
         <div id="shelf-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -143,7 +143,7 @@ module.exports = function(pageTemplate) {
         <!-- Okuyucu Üst Araç Çubuğu (Controls Bar) -->
         <header class="p-3 sm:p-4 bg-white border-b border-mistral-hairline flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
           <div class="flex items-center gap-3 min-w-0">
-            <button onclick="closeReader()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream-light text-mistral-slate hover:text-mistral-ink font-bold text-xs transition flex items-center gap-1.5 border border-mistral-hairline cursor-pointer">
+            <button data-vibe-onclick="closeReader" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream-light text-mistral-slate hover:text-mistral-ink font-bold text-xs transition flex items-center gap-1.5 border border-mistral-hairline cursor-pointer">
               &larr; Çıkış
             </button>
             <div class="min-w-0">
@@ -157,30 +157,30 @@ module.exports = function(pageTemplate) {
             
             <!-- Tema Seçici (Koyu / Sepya / Açık) -->
             <div class="flex p-0.5 rounded-xl bg-white border border-mistral-hairline text-xs">
-              <button onclick="setReaderTheme('dark')" id="theme-btn-dark" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Koyu Mod"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-              <button onclick="setReaderTheme('sepya')" id="theme-btn-sepya" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Sepya Kitap Kağıdı"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></button>
-              <button onclick="setReaderTheme('light')" id="theme-btn-light" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Açık Mod"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+              <button data-vibe-onclick="setReaderTheme|s:ZGFyaw==" id="theme-btn-dark" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Koyu Mod"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+              <button data-vibe-onclick="setReaderTheme|s:c2VweWE=" id="theme-btn-sepya" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Sepya Kitap Kağıdı"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></button>
+              <button data-vibe-onclick="setReaderTheme|s:bGlnaHQ=" id="theme-btn-light" class="px-2.5 py-1 rounded-lg text-mistral-slate font-bold transition cursor-pointer" title="Açık Mod"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
             </div>
 
             <!-- Font Ailesi (Serif / Sans) -->
-            <button onclick="toggleFontFamily()" id="btn-font-family" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-bold text-mistral-slate transition cursor-pointer" title="Yazı Tipini Değiştir">
+            <button data-vibe-onclick="toggleFontFamily" id="btn-font-family" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-bold text-mistral-slate transition cursor-pointer" title="Yazı Tipini Değiştir">
               Serif
             </button>
 
             <!-- Font Büyüklüğü (A- / A+) -->
             <div class="flex items-center bg-white rounded-xl border border-mistral-hairline text-xs font-mono">
-              <button onclick="changeFontSize(-2)" class="w-8 h-8 rounded-l-xl hover:bg-mistral-cream text-mistral-slate flex items-center justify-center font-bold cursor-pointer" title="Küçült">A-</button>
+              <button data-vibe-onclick="changeFontSize|n:-2" class="w-8 h-8 rounded-l-xl hover:bg-mistral-cream text-mistral-slate flex items-center justify-center font-bold cursor-pointer" title="Küçült">A-</button>
               <span id="label-font-size" class="px-2 text-mistral-slate">18px</span>
-              <button onclick="changeFontSize(2)" class="w-8 h-8 rounded-r-xl hover:bg-mistral-cream text-mistral-slate flex items-center justify-center font-bold cursor-pointer" title="Büyüt">A+</button>
+              <button data-vibe-onclick="changeFontSize|n:2" class="w-8 h-8 rounded-r-xl hover:bg-mistral-cream text-mistral-slate flex items-center justify-center font-bold cursor-pointer" title="Büyüt">A+</button>
             </div>
 
             <!-- Sesli Dinle Butonu (TTS Özelliği) -->
-            <button onclick="toggleTtsBar()" id="btn-toggle-tts" class="px-3 py-1.5 rounded-xl bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink font-bold text-xs transition shadow flex items-center gap-1.5 border border-mistral-beige-deep cursor-pointer">
+            <button data-vibe-onclick="toggleTtsBar" id="btn-toggle-tts" class="px-3 py-1.5 rounded-xl bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink font-bold text-xs transition shadow flex items-center gap-1.5 border border-mistral-beige-deep cursor-pointer">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span> <span>Sesli Dinle</span>
             </button>
 
             <!-- Yer İmi Kaydet -->
-            <button onclick="saveBookmark()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow flex items-center gap-1 cursor-pointer">
+            <button data-vibe-onclick="saveBookmark" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow flex items-center gap-1 cursor-pointer">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span> <span class="hidden sm:inline">Kaldığım Yeri Kaydet</span>
             </button>
           </div>
@@ -189,17 +189,17 @@ module.exports = function(pageTemplate) {
         <!-- TTS Sesli Kitap Oynatıcı Çubuğu -->
         <div id="tts-player-bar" class="hidden px-4 py-2.5 bg-mistral-cream border-b border-mistral-beige-deep flex flex-wrap items-center justify-between gap-3 text-xs text-mistral-ink shrink-0 z-20 shadow-inner">
           <div class="flex items-center gap-2">
-            <button onclick="togglePlayPauseSpeech()" id="btn-tts-play" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center shadow cursor-pointer">
+            <button data-vibe-onclick="togglePlayPauseSpeech" id="btn-tts-play" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center shadow cursor-pointer">
               ▶
             </button>
-            <button onclick="stopSpeech()" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-mistral-hairline font-bold flex items-center justify-center shadow-sm cursor-pointer" title="Durdur"><svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+            <button data-vibe-onclick="stopSpeech" class="w-8 h-8 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-mistral-hairline font-bold flex items-center justify-center shadow-sm cursor-pointer" title="Durdur"><svg class="w-3.5 h-3.5 inline-block shrink-0 fill-current" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
             <span id="tts-status-text" class="text-xs font-semibold ml-1.5">Sesli okuma hazır</span>
           </div>
 
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5 mr-1">
               <span class="text-mistral-slate text-[11px]">Dil:</span>
-              <select id="select-tts-lang" onchange="changeSpeechLanguage(this.value)" class="px-2 py-0.5 rounded-lg bg-white border border-mistral-hairline text-mistral-ink text-xs font-semibold focus:outline-none">
+              <select id="select-tts-lang" data-vibe-onchange="changeSpeechLanguage|$el.value" class="px-2 py-0.5 rounded-lg bg-white border border-mistral-hairline text-mistral-ink text-xs font-semibold focus:outline-none">
                 <option value="en-US">🇺🇸 İngilizce (US)</option>
                 <option value="tr-TR">🇹🇷 Türkçe (TR)</option>
                 <option value="en-GB">🇬🇧 İngilizce (UK)</option>
@@ -209,10 +209,10 @@ module.exports = function(pageTemplate) {
             </div>
             <span class="text-mistral-slate text-[11px]">Hız:</span>
             <div class="flex rounded-lg bg-white border border-mistral-hairline p-0.5 text-[11px] font-mono">
-              <button onclick="setSpeechRate(0.8)" id="rate-btn-08" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">0.8x</button>
-              <button onclick="setSpeechRate(1.0)" id="rate-btn-10" class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold cursor-pointer">1.0x</button>
-              <button onclick="setSpeechRate(1.25)" id="rate-btn-125" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">1.25x</button>
-              <button onclick="setSpeechRate(1.5)" id="rate-btn-15" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">1.5x</button>
+              <button data-vibe-onclick="setSpeechRate|n:0.8" id="rate-btn-08" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">0.8x</button>
+              <button data-vibe-onclick="setSpeechRate|n:1.0" id="rate-btn-10" class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold cursor-pointer">1.0x</button>
+              <button data-vibe-onclick="setSpeechRate|n:1.25" id="rate-btn-125" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">1.25x</button>
+              <button data-vibe-onclick="setSpeechRate|n:1.5" id="rate-btn-15" class="px-2 py-0.5 rounded text-mistral-slate hover:text-mistral-ink cursor-pointer">1.5x</button>
             </div>
             <span class="text-mistral-stone text-[11px] hidden md:inline ml-2">(İstediğiniz paragrafa tıklayarak oradan dinleyebilirsiniz)</span>
           </div>

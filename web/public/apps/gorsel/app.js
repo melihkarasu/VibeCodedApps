@@ -343,7 +343,7 @@
     box.innerHTML = savedPresets
       .map(
         (p) => '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-mistral-cream-light border border-mistral-hairline text-xs">' +
-          '<button type="button" onclick="window.applySavedPreset(' + Number(p.width) + ', ' + Number(p.height) + ', \'' + escapeHtml(p.label) + '\')" class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">' +
+          '<button type="button" data-vibe-onclick="applySavedPreset|n:' + Number(p.width) + '|n:' + Number(p.height) + '|s:' + btoa(unescape(encodeURIComponent(String(escapeHtml(p.label))))) + '" class="text-left font-semibold text-mistral-ink hover:text-mistral-orange truncate flex-1 cursor-pointer">' +
           escapeHtml(p.label) + '</button>' +
           '<span class="font-mono text-[11px] text-mistral-stone">' + Number(p.width) + '×' + Number(p.height) + '</span></div>'
       )

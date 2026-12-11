@@ -50,7 +50,7 @@ function escapeHtml(str) {
             if (s.code >= 500) badgeBg = 'bg-rose-50 text-rose-800 border-rose-200';
 
             return `
-              <div onclick="openModal(${s.code})" class="p-5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 flex flex-col justify-between group cursor-pointer">
+              <div data-vibe-onclick="openModal|t:s.code" class="p-5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 flex flex-col justify-between group cursor-pointer">
                 <div>
                   <div class="flex items-center justify-between mb-3">
                     <span class="text-2xl font-bold font-mono text-mistral-ink group-hover:text-mistral-orange transition">${s.code}</span>
@@ -117,3 +117,4 @@ function escapeHtml(str) {
           loadStatuses();
           detectHardware();
         });
+window.openModal = openModal;

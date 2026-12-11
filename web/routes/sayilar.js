@@ -1,7 +1,7 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <script src="/static/apps/sayilar/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/sayilar/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -35,19 +35,19 @@ module.exports = function(pageTemplate) {
               min="0" 
               max="10000000"
               placeholder="Pozitif bir tam sayı girin (örn: 7, 42, 73, 1729)..." 
-              onkeydown="if(event.key==='Enter') analyzeNumber()"
+              data-vibe-onkeydown="enter|analyzeNumber"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm font-mono font-bold text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
           </div>
           <button 
             type="button" 
-            onclick="analyzeNumber()" 
+            data-vibe-onclick="analyzeNumber" 
             class="px-5 py-2.5 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white text-xs font-medium transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
             <span>Analiz Et</span> &rarr;
           </button>
           <button 
             type="button" 
-            onclick="randomFact()" 
+            data-vibe-onclick="randomFact" 
             class="px-4 py-2.5 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span> Rastgele Sayı
           </button>
@@ -56,13 +56,13 @@ module.exports = function(pageTemplate) {
         <!-- Hızlı Örnek Sayılar -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Özel Sayılar:</span>
-          <button onclick="setQuickNumber(7)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">7 (Mistik Asal)</button>
-          <button onclick="setQuickNumber(13)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">13 (Fibonacci)</button>
-          <button onclick="setQuickNumber(42)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">42 (Nihai Cevap)</button>
-          <button onclick="setQuickNumber(64)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">64 (Satranç / 8² / 4³)</button>
-          <button onclick="setQuickNumber(73)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">73 (Sheldon Asalı)</button>
-          <button onclick="setQuickNumber(365)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">365 (Yıl Günleri)</button>
-          <button onclick="setQuickNumber(1729)" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">1729 (Ramanujan Taksi)</button>
+          <button data-vibe-onclick="setQuickNumber|n:7" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">7 (Mistik Asal)</button>
+          <button data-vibe-onclick="setQuickNumber|n:13" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">13 (Fibonacci)</button>
+          <button data-vibe-onclick="setQuickNumber|n:42" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">42 (Nihai Cevap)</button>
+          <button data-vibe-onclick="setQuickNumber|n:64" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">64 (Satranç / 8² / 4³)</button>
+          <button data-vibe-onclick="setQuickNumber|n:73" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">73 (Sheldon Asalı)</button>
+          <button data-vibe-onclick="setQuickNumber|n:365" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">365 (Yıl Günleri)</button>
+          <button data-vibe-onclick="setQuickNumber|n:1729" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">1729 (Ramanujan Taksi)</button>
         </div>
       </div>
 

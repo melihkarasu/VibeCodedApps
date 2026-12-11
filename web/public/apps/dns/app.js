@@ -235,7 +235,7 @@ const STORAGE_KEY = '***';
                 <td class="py-3 text-mistral-slate font-mono">${rec.TTL}s</td>
                 <td class="py-3 text-mistral-ink font-bold select-all break-all">${dataClean}</td>
                 <td class="py-3 text-right pr-2">
-                  <button onclick="copyRecordDataByIndex(${idx})" class="p-1 px-2 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate text-[10px] font-bold transition">
+                  <button data-vibe-onclick="copyRecordDataByIndex|t:idx" class="p-1 px-2 rounded-lg bg-white hover:bg-mistral-cream text-mistral-slate text-[10px] font-bold transition">
                     Kopyala
                   </button>
                 </td>
@@ -306,7 +306,7 @@ const STORAGE_KEY = '***';
             return;
           }
           grid.innerHTML = list.map(d => `
-            <button onclick="quickLookup('${d}')" class="p-2 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-mono text-cyan-700 truncate transition text-center shadow">
+            <button data-vibe-onclick="quickLookup|t:${d} class="p-2 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-mono text-cyan-700 truncate transition text-center shadow">
               ${d}
             </button>
           `).join('');
@@ -328,3 +328,5 @@ const STORAGE_KEY = '***';
           renderRecentLookups();
           executeDnsLookup();
         });
+window.copyRecordDataByIndex = copyRecordDataByIndex;
+window.quickLookup = quickLookup;

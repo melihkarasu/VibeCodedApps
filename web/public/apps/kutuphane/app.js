@@ -161,7 +161,7 @@ function renderBooks(list) {
   const grid = document.getElementById('books-grid');
   if (!grid) return;
   grid.innerHTML = list.map(b => `
-    <div class="book-card p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/50 transition-all duration-300 shadow-lg flex flex-col justify-between group cursor-pointer" onclick="openBookReader(${b.id})">
+    <div class="book-card p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/50 transition-all duration-300 shadow-lg flex flex-col justify-between group cursor-pointer" data-vibe-onclick="openBookReader|t:b.id">
       <div>
         <div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden mb-2.5 bg-mistral-canvas shadow">
           <img src="${b.cover}" alt="${b.title}" class="book-cover-img w-full h-full object-cover transition-transform duration-500">
@@ -239,7 +239,7 @@ async function openBookReader(bookId, optTitle = null, optAuthor = null, optCove
       .map(p => p.replace(/\r?\n/g, ' ').trim());
 
     textContainer.innerHTML = currentBookParagraphs.map((p, idx) => `
-      <p class="leading-relaxed selectable-paragraph" id="book-p-${idx}" data-idx="${idx}" onclick="startSpeechAt(${idx})" title="Bu paragrafı sesli dinlemek için tıklayın">${p}</p>
+      <p class="leading-relaxed selectable-paragraph" id="book-p-${idx}" data-idx="${idx}" data-vibe-onclick="startSpeechAt|t:idx" title="Bu paragrafı sesli dinlemek için tıklayın">${p}</p>
     `).join('');
 
     document.getElementById('reader-stats-wordcount').innerText = `${data.wordCount.toLocaleString('tr-TR')} Kelime`;
@@ -406,9 +406,9 @@ function renderShelf() {
   empty.classList.add('hidden');
   grid.innerHTML = list.map(item => `
     <div class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/40 transition flex items-center gap-3">
-      <img src="${item.cover}" class="w-12 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" onclick="openBookReader(${item.id})">
+      <img src="${item.cover}" class="w-12 h-16 rounded-xl object-cover shrink-0 cursor-pointer shadow" data-vibe-onclick="openBookReader|t:item.id">
       <div class="flex-1 min-w-0">
-        <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-700" onclick="openBookReader(${item.id})">${item.title}</h4>
+        <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-700" data-vibe-onclick="openBookReader|t:item.id">${item.title}</h4>
         <p class="text-[10px] text-mistral-slate truncate">${item.author}</p>
         <div class="flex items-center gap-2 mt-1">
           <div class="w-16 h-1 rounded-full bg-white overflow-hidden">
@@ -417,7 +417,7 @@ function renderShelf() {
           <span class="text-[9px] text-emerald-700 font-mono font-bold">%${item.progressPct || 0}</span>
         </div>
       </div>
-      <button onclick="removeFromShelf(${item.id})" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition cursor-pointer" title="Kaldır"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <button data-vibe-onclick="removeFromShelf|t:item.id" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition cursor-pointer" title="Kaldır"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
   `).join('');
 }
@@ -676,15 +676,15 @@ function renderSearchResults(books, query) {
 
     let btnHtml = '';
     if (hasId) {
-      btnHtml = '<button onclick="handleSearchResultClick(' + idx + ')" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition shadow flex items-center justify-center gap-1 cursor-pointer"><span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Hemen Oku</button>';
+      btnHtml = '<button data-vibe-onclick="handleSearchResultClick|s:ICsgaWR4ICsg" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition shadow flex items-center justify-center gap-1 cursor-pointer"><span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Hemen Oku</button>';
     } else {
-      btnHtml = '<button onclick="notifyArchive()" class="w-full py-1.5 rounded-lg bg-mistral-cream-light text-mistral-ink border border-mistral-beige-deep font-semibold text-[11px] transition cursor-pointer">Katalog Kaydı</button>';
+      btnHtml = '<button data-vibe-onclick="notifyArchive" class="w-full py-1.5 rounded-lg bg-mistral-cream-light text-mistral-ink border border-mistral-beige-deep font-semibold text-[11px] transition cursor-pointer">Katalog Kaydı</button>';
     }
 
     return '<div class="book-card p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/50 transition-all duration-300 shadow flex flex-col justify-between group">' +
       '<div>' +
         '<div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden mb-2.5 bg-mistral-canvas shadow-inner">' +
-          '<img src="' + b.cover + '" alt="' + b.title + '" class="book-cover-img w-full h-full object-cover transition-transform duration-500" onerror="handleImgError(this)">' +
+          '<img src="' + b.cover + '" alt="' + b.title + '" class="book-cover-img w-full h-full object-cover transition-transform duration-500" data-vibe-onerror="handleImgError|$event">' +
           '<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-emerald-700 font-mono font-bold">' + yearText + '</div>' +
         '</div>' +
         '<h4 class="font-bold text-xs text-mistral-ink group-hover:text-emerald-500 transition line-clamp-2 leading-tight" title="' + displayTitle + '">' + (b.trTitle || b.title) + '</h4>' +
@@ -721,3 +721,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBooks(CLASSIC_BOOKS);
   renderShelf();
 });
+window.handleImgError = handleImgError;
+window.handleSearchResultClick = handleSearchResultClick;
+window.notifyArchive = notifyArchive;
+window.openBookReader = openBookReader;
+window.removeFromShelf = removeFromShelf;
+window.startSpeechAt = startSpeechAt;

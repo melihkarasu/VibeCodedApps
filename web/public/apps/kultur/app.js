@@ -196,7 +196,7 @@ function fallbackExecCopy(text, msg) {
           // Seçenekleri oluştur
           const container = document.getElementById('game-options-container');
           container.innerHTML = q.a.map((opt, idx) => `
-            <button onclick="handleAnswer(${idx})" id="opt-btn-${idx}" class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-yellow-400 hover:bg-white text-mistral-ink text-sm font-semibold transition text-left flex items-center gap-3">
+            <button data-vibe-onclick="handleAnswer|t:idx" id="opt-btn-${idx}" class="p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-yellow-400 hover:bg-white text-mistral-ink text-sm font-semibold transition text-left flex items-center gap-3">
               <span class="w-7 h-7 rounded-lg bg-white text-mistral-slate flex items-center justify-center font-mono text-xs font-bold shrink-0">${['A','B','C','D'][idx]}</span>
               <span>${opt}</span>
             </button>
@@ -643,3 +643,4 @@ function fallbackExecCopy(text, msg) {
             joinDuelRoom();
           }
         });
+window.handleAnswer = handleAnswer;

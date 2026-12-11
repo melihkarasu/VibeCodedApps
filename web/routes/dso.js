@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
       <link rel="stylesheet" href="/static/apps/dso/app.css?v=20261023a.0" />
-      <script src="/static/apps/dso/app.js?v=20261023a.0" defer></script>
+      <script src="/static/apps/dso/app.js?v=20261211a.0" defer></script>
     `;
 
     const content = `
@@ -38,7 +38,7 @@ module.exports = function(pageTemplate) {
             <div class="relative">
               <select 
                 id="select-country-primary" 
-                onchange="onPrimaryCountryChange()" 
+                data-vibe-onchange="onPrimaryCountryChange" 
                 class="w-full px-4 py-3 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-semibold focus:outline-none focus:border-mistral-orange transition">
                 <option value="TUR">🇹🇷 Türkiye (TUR)</option>
               </select>
@@ -49,7 +49,7 @@ module.exports = function(pageTemplate) {
           <div class="sm:col-span-3 pt-4 sm:pt-5">
             <button 
               type="button" 
-              onclick="toggleCompareMode()" 
+              data-vibe-onclick="toggleCompareMode" 
               id="btn-toggle-compare"
               class="w-full px-4 py-3 rounded-lg bg-white border border-mistral-hairline hover:bg-mistral-cream text-mistral-ink text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-2 shadow-2xs">
               <i class="fa-solid fa-code-compare text-xs"></i>
@@ -75,7 +75,7 @@ module.exports = function(pageTemplate) {
             </label>
             <select 
               id="select-country-compare" 
-              onchange="onCompareCountryChange()" 
+              data-vibe-onchange="onCompareCountryChange" 
               class="w-full px-4 py-2.5 rounded-lg bg-white border border-blue-200 text-sm text-mistral-ink font-semibold focus:outline-none focus:border-blue-600 transition">
               <option value="DEU">🇩🇪 Almanya (DEU)</option>
             </select>
@@ -85,22 +85,22 @@ module.exports = function(pageTemplate) {
 
       <!-- KATEGORİ & TEMA SEÇİCİ SEKMELER -->
       <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 text-xs select-none">
-        <button type="button" onclick="filterThemeCategory('all')" id="theme-btn-all" class="theme-tab-btn active px-3.5 py-2 rounded-xl bg-mistral-ink text-white font-semibold transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:YWxs" id="theme-btn-all" class="theme-tab-btn active px-3.5 py-2 rounded-xl bg-mistral-ink text-white font-semibold transition cursor-pointer shrink-0">
           Tüm Göstergeler (10 Metrik)
         </button>
-        <button type="button" onclick="filterThemeCategory('life')" id="theme-btn-life" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:bGlmZQ==" id="theme-btn-life" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
           Yaşam Süresi & Çocuk
         </button>
-        <button type="button" onclick="filterThemeCategory('system')" id="theme-btn-system" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:c3lzdGVt" id="theme-btn-system" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
           Sağlık Sistemi & Doktorlar
         </button>
-        <button type="button" onclick="filterThemeCategory('lifestyle')" id="theme-btn-lifestyle" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:bGlmZXN0eWxl" id="theme-btn-lifestyle" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
           Obezite & Alkol Tüketimi
         </button>
-        <button type="button" onclick="filterThemeCategory('mental')" id="theme-btn-mental" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:bWVudGFs" id="theme-btn-mental" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
           Ruh Sağlığı & İntihar
         </button>
-        <button type="button" onclick="filterThemeCategory('environment')" id="theme-btn-environment" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
+        <button type="button" data-vibe-onclick="filterThemeCategory|s:ZW52aXJvbm1lbnQ=" id="theme-btn-environment" class="theme-tab-btn px-3.5 py-2 rounded-xl bg-white hover:bg-mistral-cream text-mistral-ink font-semibold border border-mistral-hairline transition cursor-pointer shrink-0">
           Temiz Su & Aşılama
         </button>
       </div>
@@ -227,35 +227,35 @@ module.exports = function(pageTemplate) {
           <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-stone-100 border border-stone-200 text-xs">
             <button 
               type="button" 
-              onclick="switchChartMetric('lifeExpectancy')" 
+              data-vibe-onclick="switchChartMetric|s:bGlmZUV4cGVjdGFuY3k=" 
               id="btn-chart-lifeExpectancy"
               class="metric-chart-btn active px-2.5 py-1.5 rounded-md font-semibold bg-mistral-ink text-white transition cursor-pointer">
               Yaşam Süresi
             </button>
             <button 
               type="button" 
-              onclick="switchChartMetric('obesity')" 
+              data-vibe-onclick="switchChartMetric|s:b2Jlc2l0eQ==" 
               id="btn-chart-obesity"
               class="metric-chart-btn px-2.5 py-1.5 rounded-md font-semibold bg-white text-mistral-ink hover:bg-stone-200 transition cursor-pointer">
               Obezite (%)
             </button>
             <button 
               type="button" 
-              onclick="switchChartMetric('doctors')" 
+              data-vibe-onclick="switchChartMetric|s:ZG9jdG9ycw==" 
               id="btn-chart-doctors"
               class="metric-chart-btn px-2.5 py-1.5 rounded-md font-semibold bg-white text-mistral-ink hover:bg-stone-200 transition cursor-pointer">
               ‍Doktorlar
             </button>
             <button 
               type="button" 
-              onclick="switchChartMetric('suicide')" 
+              data-vibe-onclick="switchChartMetric|s:c3VpY2lkZQ==" 
               id="btn-chart-suicide"
               class="metric-chart-btn px-2.5 py-1.5 rounded-md font-semibold bg-white text-mistral-ink hover:bg-stone-200 transition cursor-pointer">
               İntihar (/100k)
             </button>
             <button 
               type="button" 
-              onclick="switchChartMetric('vaccine')" 
+              data-vibe-onclick="switchChartMetric|s:dmFjY2luZQ==" 
               id="btn-chart-vaccine"
               class="metric-chart-btn px-2.5 py-1.5 rounded-md font-semibold bg-white text-mistral-ink hover:bg-stone-200 transition cursor-pointer">
               Aşılama (%)

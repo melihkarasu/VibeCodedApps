@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     const extraHead = `
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-      <script src="/static/apps/unesco/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/unesco/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -35,12 +35,12 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="unesco-search" 
               placeholder="Miras alanı veya ülke ara (örn: Göbeklitepe, Efes, Petra, İtalya, Mısır)..." 
-              oninput="filterSites()"
+              data-vibe-oninput="filterSites"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <div class="sm:col-span-4">
-            <select id="unesco-category-select" onchange="filterSites()" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
+            <select id="unesco-category-select" data-vibe-onchange="filterSites" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
               <option value="all" selected>Tüm Kategoriler</option>
               <option value="Kültürel">Kültürel Miras</option>
               <option value="Karma">Doğal & Karma Miras</option>
@@ -51,11 +51,11 @@ module.exports = function(pageTemplate) {
         <!-- Hızlı Ülke ve Bölge Filtreleri -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Öne Çıkanlar:</span>
-          <button onclick="quickFilter('Türkiye')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Türkiye Mirasları</button>
-          <button onclick="quickFilter('İtalya')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇮🇹 İtalya</button>
-          <button onclick="quickFilter('Mısır')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇪🇬 Mısır</button>
-          <button onclick="quickFilter('Peru')" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇵🇪 Peru</button>
-          <button onclick="quickFilter('')" class="px-2.5 py-1 rounded-md bg-white hover:bg-mistral-cream text-mistral-stone border border-mistral-hairline transition">Tümünü Göster</button>
+          <button data-vibe-onclick="quickFilter|s:VMO8cmtpeWU=" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Türkiye Mirasları</button>
+          <button data-vibe-onclick="quickFilter|s:xLB0YWx5YQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇮🇹 İtalya</button>
+          <button data-vibe-onclick="quickFilter|s:TcSxc8Sxcg==" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇪🇬 Mısır</button>
+          <button data-vibe-onclick="quickFilter|s:UGVydQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-bold bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇵🇪 Peru</button>
+          <button data-vibe-onclick="quickFilter|s:" class="px-2.5 py-1 rounded-md bg-white hover:bg-mistral-cream text-mistral-stone border border-mistral-hairline transition">Tümünü Göster</button>
         </div>
       </div>
 

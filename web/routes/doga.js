@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/doga/app.css?v=20261202a">
-      <script src="/static/apps/doga/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/doga/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -44,7 +44,7 @@ module.exports = function(pageTemplate) {
 
           <!-- Oynatıcı Kontrolleri -->
           <div class="flex items-center gap-3 shrink-0">
-            <button onclick="toggleAudioPlay()" id="btn-master-play" class="w-12 h-12 rounded-2xl bg-white from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black flex items-center justify-center text-lg transition shadow-lg shadow-emerald-500/20">
+            <button data-vibe-onclick="toggleAudioPlay" id="btn-master-play" class="w-12 h-12 rounded-2xl bg-white from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black flex items-center justify-center text-lg transition shadow-lg shadow-emerald-500/20">
               ▶
             </button>
             <div class="text-xs font-mono text-mistral-slate">
@@ -72,10 +72,10 @@ module.exports = function(pageTemplate) {
           </label>
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
-              <input type="text" id="input-bird-search" placeholder="Örn: Bülbül, Baykuş, Saka Kuşu, Robin, Eagle, Alcedo atthis..." onkeyup="if(event.key==='Enter') executeBirdSearch()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
+              <input type="text" id="input-bird-search" placeholder="Örn: Bülbül, Baykuş, Saka Kuşu, Robin, Eagle, Alcedo atthis..." data-vibe-onkeydown="enter|executeBirdSearch" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
               <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             </div>
-            <button onclick="executeBirdSearch()" class="px-6 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition shrink-0">
+            <button data-vibe-onclick="executeBirdSearch" class="px-6 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition shrink-0">
               Kuş Ara
             </button>
           </div>
@@ -84,13 +84,13 @@ module.exports = function(pageTemplate) {
         <!-- Hızlı Popüler Türler -->
         <div class="flex flex-wrap items-center gap-1.5 text-xs pt-1">
           <span class="text-mistral-stone text-[11px] mr-1">Popüler Kuşlar:</span>
-          <button onclick="quickSearchBird('Bülbül', 'Luscinia megarhynchos')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Bülbül</button>
-          <button onclick="quickSearchBird('Peçeli Baykuş', 'Tyto alba')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Peçeli Baykuş</button>
-          <button onclick="quickSearchBird('Saka Kuşu', 'Carduelis carduelis')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Saka Kuşu</button>
-          <button onclick="quickSearchBird('Kızılgerdan', 'Erithacus rubecula')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Kızılgerdan</button>
-          <button onclick="quickSearchBird('Gökdoğan', 'Falco peregrinus')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Gökdoğan</button>
-          <button onclick="quickSearchBird('Orman Alaca Ağaçkakanı', 'Dendrocopos major')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Ağaçkakan</button>
-          <button onclick="quickSearchBird('Flamingo', 'Phoenicopterus roseus')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Flamingo</button>
+          <button data-vibe-onclick="quickSearchBird|s:QsO8bGLDvGw=|s:THVzY2luaWEgbWVnYXJoeW5jaG9z" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Bülbül</button>
+          <button data-vibe-onclick="quickSearchBird|s:UGXDp2VsaSBCYXlrdcWf|s:VHl0byBhbGJh" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Peçeli Baykuş</button>
+          <button data-vibe-onclick="quickSearchBird|s:U2FrYSBLdcWfdQ==|s:Q2FyZHVlbGlzIGNhcmR1ZWxpcw==" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Saka Kuşu</button>
+          <button data-vibe-onclick="quickSearchBird|s:S8SxesSxbGdlcmRhbg==|s:RXJpdGhhY3VzIHJ1YmVjdWxh" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Kızılgerdan</button>
+          <button data-vibe-onclick="quickSearchBird|s:R8O2a2RvxJ9hbg==|s:RmFsY28gcGVyZWdyaW51cw==" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Gökdoğan</button>
+          <button data-vibe-onclick="quickSearchBird|s:T3JtYW4gQWxhY2EgQcSfYcOna2FrYW7EsQ==|s:RGVuZHJvY29wb3MgbWFqb3I=" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Ağaçkakan</button>
+          <button data-vibe-onclick="quickSearchBird|s:RmxhbWluZ28=|s:UGhvZW5pY29wdGVydXMgcm9zZXVz" class="px-2.5 py-1 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-slate transition">Flamingo</button>
         </div>
       </div>
 
@@ -121,14 +121,14 @@ module.exports = function(pageTemplate) {
             </div>
             <p class="text-mistral-slate text-xs">Aşağıdaki sesi dinleyin ve 4 seçenek arasından hangi kuşa ait olduğunu tahmin edin:</p>
           </div>
-          <button onclick="startBirdQuiz()" class="px-4 py-2 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-bold text-mistral-ink transition">
+          <button data-vibe-onclick="startBirdQuiz" class="px-4 py-2 rounded-xl bg-white hover:bg-mistral-cream border border-mistral-hairline text-xs font-bold text-mistral-ink transition">
             Yeni Soru Getir
           </button>
         </div>
 
         <div class="p-4 rounded-2xl bg-white border border-mistral-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <button onclick="playQuizAudio()" id="btn-quiz-play" class="w-10 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center font-black text-sm transition shadow">
+            <button data-vibe-onclick="playQuizAudio" id="btn-quiz-play" class="w-10 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center font-black text-sm transition shadow">
               ▶
             </button>
             <span class="text-xs font-mono text-mistral-slate">Sesi Dinle ve Tahmin Et</span>
@@ -150,7 +150,7 @@ module.exports = function(pageTemplate) {
             </h3>
             <p class="text-mistral-slate text-xs">Beğendiğiniz kuş seslerini kaydedin, dilediğiniz an dinleyin.</p>
           </div>
-          <button onclick="clearSavedNature()" class="text-xs text-rose-400 hover:underline">Defteri Temizle</button>
+          <button data-vibe-onclick="clearSavedNature" class="text-xs text-rose-400 hover:underline">Defteri Temizle</button>
         </div>
 
         <div id="nature-shelf-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">

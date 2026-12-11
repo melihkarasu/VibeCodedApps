@@ -89,10 +89,10 @@ function renderGrid() {
       ? 'https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg'
       : 'https://cdn2.thedogapi.com/images/BJa4kxc4X.jpg';
     return `
-      <div onclick="openPetModal('${b.id}')" class="rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 overflow-hidden flex flex-col justify-between group cursor-pointer">
+      <div data-vibe-onclick="openPetModal|t:${b.id} class="rounded-xl bg-white border border-mistral-hairline hover:border-mistral-orange/40 hover:shadow-md transition duration-200 overflow-hidden flex flex-col justify-between group cursor-pointer">
         <div>
           <div class="relative overflow-hidden aspect-video bg-mistral-cream">
-            <img src="${b.image}" alt="${b.name}" loading="lazy" onerror="if(this.src.endsWith('.jpg')&&!this.dataset.pngTried){this.dataset.pngTried='1';this.src=this.src.slice(0,-4)+'.png';}else{this.src='${fallbackImg}';}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <img src="${b.image}" alt="${b.name}" loading="lazy" data-vibe-img-fallback="jpgpng|${fallbackImg}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
             <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-bold bg-white/90 backdrop-blur text-mistral-ink border border-mistral-hairline shadow-2xs">
               ${b.petType === 'cat' ? 'Kedi' : 'Köpek'}
             </span>
@@ -135,7 +135,7 @@ function renderGrid() {
       const pageBtns = pages.map(p => {
         if (p === '...') return '<span class="px-2 text-xs text-mistral-stone">...</span>';
         const active = p === currentPetPage;
-        return `<button type="button" onclick="goToPetPage(${p})" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
+        return `<button type="button" data-vibe-onclick="goToPetPage|t:p" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
       }).join('');
 
       pager.innerHTML = `
@@ -143,9 +143,9 @@ function renderGrid() {
           Toplam <strong class="text-mistral-ink">${filteredBreeds.length}</strong> ırktan <strong class="text-mistral-ink">${startIdx + 1}–${endIdx}</strong> arası gösteriliyor (Sayfa ${currentPetPage} / ${totalPages})
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="goToPetPage(${currentPetPage - 1})" ${currentPetPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
+          <button type="button" data-vibe-onclick="goToPetPage|t:currentPetPage - 1" ${currentPetPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
           ${pageBtns}
-          <button type="button" onclick="goToPetPage(${currentPetPage + 1})" ${currentPetPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
+          <button type="button" data-vibe-onclick="goToPetPage|t:currentPetPage + 1" ${currentPetPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
         </div>
       `;
     }
@@ -196,3 +196,5 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('DOMContentLoaded', loadBreeds);
+window.goToPetPage = goToPetPage;
+window.openPetModal = openPetModal;

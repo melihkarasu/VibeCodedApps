@@ -244,7 +244,7 @@
     }
     box.innerHTML = savedProfiles.map((p) =>
       '<div class="flex items-center justify-between p-2.5 rounded-xl bg-mistral-cream-light border border-mistral-hairline text-xs">' +
-      '<button type="button" onclick="window.applyConvProfile(\'' + escapeHtml(p.src) + '\', \'' + escapeHtml(p.dst) + '\')" class="font-semibold text-mistral-ink hover:text-mistral-orange cursor-pointer">' + escapeHtml(p.label) + '</button>' +
+      '<button type="button" data-vibe-onclick="applyConvProfile|s:' + btoa(unescape(encodeURIComponent(String(escapeHtml(p.src))))) + '|s:' + btoa(unescape(encodeURIComponent(String(escapeHtml(p.dst))))) + '" class="font-semibold text-mistral-ink hover:text-mistral-orange cursor-pointer">' + escapeHtml(p.label) + '</button>' +
       '</div>'
     ).join('');
   }

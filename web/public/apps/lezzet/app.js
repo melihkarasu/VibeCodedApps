@@ -196,7 +196,7 @@ function escapeHtml(str) {
           container.innerHTML = activeIngredients.map((item, idx) => `
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-medium">
               <span>${item.raw}</span>
-              <button onclick="removeActiveIngredient(${idx})" class="hover:text-mistral-ink text-rose-400 font-bold ml-0.5 text-xs" title="Kaldır"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="removeActiveIngredient|t:idx" class="hover:text-mistral-ink text-rose-400 font-bold ml-0.5 text-xs" title="Kaldır"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </span>
           `).join('');
         }
@@ -321,7 +321,7 @@ function escapeHtml(str) {
           const container = document.getElementById('pantry-tags-container');
           const items = PANTRY_ITEMS[currentMode];
           container.innerHTML = items.map(item => `
-            <button onclick="addCustomIngredient('${item.name}')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-rose-400 text-xs text-mistral-slate hover:text-mistral-ink transition flex items-center gap-1.5">
+            <button data-vibe-onclick="addCustomIngredient|t:${item.name} class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-rose-400 text-xs text-mistral-slate hover:text-mistral-ink transition flex items-center gap-1.5">
               <span>+</span> ${item.name}
             </button>
           `).join('');
@@ -331,7 +331,7 @@ function escapeHtml(str) {
           const container = document.getElementById('filter-buttons-container');
           const filters = FILTERS[currentMode];
           container.innerHTML = filters.map(f => `
-            <button onclick="handleFilterClick('${f.type}', '${f.val}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream-light border border-mistral-hairline text-xs font-semibold text-mistral-slate hover:text-mistral-ink font-bold transition">
+            <button data-vibe-onclick="handleFilterClick|t:${f.type}|t:${f.val} class="px-3 py-1.5 rounded-xl bg-white hover:bg-mistral-cream-light border border-mistral-hairline text-xs font-semibold text-mistral-slate hover:text-mistral-ink font-bold transition">
               ${f.label}
             </button>
           `).join('');
@@ -573,9 +573,9 @@ function escapeHtml(str) {
 
             return `
               <div class="recipe-card p-4 rounded-2xl bg-white border border-mistral-hairline hover:border-rose-500/50 transition-all duration-300 shadow-lg flex flex-col justify-between group">
-                <div class="cursor-pointer" onclick="openRecipeModal('${id}', '${type}', '${source}')">
+                <div class="cursor-pointer" data-vibe-onclick="openRecipeModal|t:${id}|t:${type}|t:${source}>
                   <div class="w-full h-48 rounded-xl overflow-hidden mb-3 bg-white relative">
-                    <img src="${thumb}" alt="${name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=600&q=80'">
+                    <img src="${thumb}" alt="${name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500" data-vibe-fallback-src="aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE0OTU1MjE4MjE3NTctYTFlZmI2NzI5MzUyP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9NjAwJnE9ODA=">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition"></div>
                     <div class="absolute top-2 left-2">
                       ${sourceBadge}
@@ -584,10 +584,10 @@ function escapeHtml(str) {
                   <h3 class="font-bold text-sm text-mistral-ink group-hover:text-rose-400 transition line-clamp-1 mb-1">${name}</h3>
                 </div>
                 <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between">
-                  <button onclick="openRecipeModal('${id}', '${type}', '${source}')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold transition">
+                  <button data-vibe-onclick="openRecipeModal|t:${id}|t:${type}|t:${source} class="text-xs text-rose-400 hover:text-rose-300 font-semibold transition">
                     Tarifi İncele &rarr;
                   </button>
-                  <button onclick="quickSaveRecipeByRenderedIdx(${idx})" class="text-xs text-mistral-slate hover:text-amber-600 transition p-1" title="Deftere Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                  <button data-vibe-onclick="quickSaveRecipeByRenderedIdx|t:idx" class="text-xs text-mistral-slate hover:text-amber-600 transition p-1" title="Deftere Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
                 </div>
               </div>
             `;
@@ -829,9 +829,9 @@ function escapeHtml(str) {
           empty.classList.add('hidden');
           grid.innerHTML = list.map(item => `
             <div class="p-3.5 rounded-2xl bg-white border border-mistral-hairline hover:border-rose-500/50 transition flex flex-col justify-between shadow">
-              <div class="cursor-pointer" onclick="openRecipeModal('${item.id}', '${item.type}', '${item.source || ''}')">
+              <div class="cursor-pointer" data-vibe-onclick="openRecipeModal|t:${item.id}|t:${item.type}|t:${item.source || ''}">
                 <div class="w-full h-32 rounded-xl overflow-hidden mb-2.5 bg-white">
-                  <img src="${item.thumb}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=600&q=80'">
+                  <img src="${item.thumb}" alt="${item.title}" class="w-full h-full object-cover" data-vibe-fallback-src="aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE0OTU1MjE4MjE3NTctYTFlZmI2NzI5MzUyP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9NjAwJnE9ODA=">
                 </div>
                 <h4 class="font-bold text-xs text-mistral-ink line-clamp-1 mb-1">${item.title}</h4>
                 <div class="flex items-center gap-1.5 text-[10px] text-mistral-slate">
@@ -841,10 +841,10 @@ function escapeHtml(str) {
                 </div>
               </div>
               <div class="pt-2 mt-2 border-t border-mistral-hairline flex items-center justify-between">
-                <button onclick="openRecipeModal('${item.id}', '${item.type}', '${item.source || ''}')" class="text-[11px] text-rose-400 hover:underline">
+                <button data-vibe-onclick="openRecipeModal|t:${item.id}|t:${item.type}|t:${item.source || ''}" class="text-[11px] text-rose-400 hover:underline">
                   Görüntüle
                 </button>
-                <button onclick="removeSavedRecipe('${item.id}')" class="text-[11px] text-mistral-slate hover:text-red-400 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                <button data-vibe-onclick="removeSavedRecipe|t:${item.id} class="text-[11px] text-mistral-slate hover:text-red-400 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
               </div>
             </div>
           `).join('');
@@ -863,3 +863,9 @@ function escapeHtml(str) {
         renderFilterButtons();
         fetchByArea('Turkish');
         renderSavedRecipes();
+window.addCustomIngredient = addCustomIngredient;
+window.handleFilterClick = handleFilterClick;
+window.openRecipeModal = openRecipeModal;
+window.quickSaveRecipeByRenderedIdx = quickSaveRecipeByRenderedIdx;
+window.removeActiveIngredient = removeActiveIngredient;
+window.removeSavedRecipe = removeSavedRecipe;

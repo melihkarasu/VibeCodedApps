@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     const extraHead = `
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-      <script src="/static/apps/bisiklet/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/bisiklet/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -31,7 +31,7 @@ module.exports = function(pageTemplate) {
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <!-- Şehir Arama / Seçme -->
           <div class="sm:col-span-8 relative">
-            <select id="select-network" onchange="onNetworkChange()" class="w-full px-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
+            <select id="select-network" data-vibe-onchange="onNetworkChange" class="w-full px-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
               <option value="">Metropol / Bisiklet Ağı Yükleniyor...</option>
             </select>
           </div>
@@ -40,7 +40,7 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="filter-station-input" 
               placeholder="İstasyon adı ara..." 
-              oninput="filterStationList()"
+              data-vibe-oninput="filterStationList"
               class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
           </div>
         </div>
@@ -48,11 +48,11 @@ module.exports = function(pageTemplate) {
         <!-- Hızlı Popüler Metropoller -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Popüler Şehirler:</span>
-          <button onclick="selectCityById('baksi-antalya')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Antalya (Baksi)</button>
-          <button onclick="selectCityById('velib-metropole')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇫🇷 Paris (Vélib')</button>
-          <button onclick="selectCityById('santander-cycles')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇬🇧 Londra (Santander)</button>
-          <button onclick="selectCityById('citi-bike-nyc')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇺🇸 New York (Citi Bike)</button>
-          <button onclick="selectCityById('bicing')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇪🇸 Barselona (Bicing)</button>
+          <button data-vibe-onclick="selectCityById|s:YmFrc2ktYW50YWx5YQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇹🇷 Antalya (Baksi)</button>
+          <button data-vibe-onclick="selectCityById|s:dmVsaWItbWV0cm9wb2xl" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇫🇷 Paris (Vélib')</button>
+          <button data-vibe-onclick="selectCityById|s:c2FudGFuZGVyLWN5Y2xlcw==" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇬🇧 Londra (Santander)</button>
+          <button data-vibe-onclick="selectCityById|s:Y2l0aS1iaWtlLW55Yw==" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇺🇸 New York (Citi Bike)</button>
+          <button data-vibe-onclick="selectCityById|s:YmljaW5n" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🇪🇸 Barselona (Bicing)</button>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ module.exports = function(pageTemplate) {
 
             <div class="pt-2 border-t border-mistral-hairline text-[11px] text-mistral-stone flex items-center justify-between">
               <span>Durum: <strong class="text-mistral-ink" id="sel-status">Aktif</strong></span>
-              <button onclick="centerOnSelectedStation()" class="text-mistral-orange hover:underline font-bold">Haritada Gör &rarr;</button>
+              <button data-vibe-onclick="centerOnSelectedStation" class="text-mistral-orange hover:underline font-bold">Haritada Gör &rarr;</button>
             </div>
           </div>
 

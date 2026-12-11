@@ -124,7 +124,7 @@ function escapeHtml(str) {
               <div>
                 <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-3 bg-white shadow">
                   <img src="${b.photo}" alt="${b.commonName}" loading="lazy" class="bird-img w-full h-full object-cover transition-transform duration-500">
-                  <button onclick="playBirdSound('${b.soundUrl}', '${b.commonName.replace(/'/g, "\\\\'")}', '${b.sciName.replace(/'/g, "\\\\'")}', '${b.place.replace(/'/g, "\\\\'")}', '${b.photo}')" class="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center transition">
+                  <button data-vibe-onclick="playBirdSound|t:${b.soundUrl}|t:${b.commonName}|t:${b.sciName}|t:${b.place}|t:${b.photo}" class="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center transition">
                     <span class="w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center font-black text-lg shadow-xl transform group-hover:scale-110 transition">
                       ▶
                     </span>
@@ -137,10 +137,10 @@ function escapeHtml(str) {
               </div>
 
               <div class="pt-3 border-t border-mistral-hairline flex items-center justify-between mt-3 text-xs">
-                <button onclick="playBirdSound('${b.soundUrl}', '${b.commonName.replace(/'/g, "\\\\'")}', '${b.sciName.replace(/'/g, "\\\\'")}', '${b.place.replace(/'/g, "\\\\'")}', '${b.photo}')" class="text-emerald-700 hover:underline font-bold">
+                <button data-vibe-onclick="playBirdSound|t:${b.soundUrl}|t:${b.commonName}|t:${b.sciName}|t:${b.place}|t:${b.photo}" class="text-emerald-700 hover:underline font-bold">
                   Sesi Çal &rarr;
                 </button>
-                <button onclick="saveToNatureShelf('${b.commonName.replace(/'/g, "\\\\'")}', '${b.sciName.replace(/'/g, "\\\\'")}', '${b.place.replace(/'/g, "\\\\'")}', '${b.photo}', '${b.soundUrl}')" class="p-1.5 text-mistral-slate hover:text-amber-400 transition" title="Doğa Defterime Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+                <button data-vibe-onclick="saveToNatureShelf|t:${b.commonName}|t:${b.sciName}|t:${b.place}|t:${b.photo}|t:${b.soundUrl}" class="p-1.5 text-mistral-slate hover:text-amber-400 transition" title="Doğa Defterime Kaydet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
               </div>
             </div>
           `).join('');
@@ -302,7 +302,7 @@ function escapeHtml(str) {
           const container = document.getElementById('quiz-options-container');
 
           container.innerHTML = options.map(opt => `
-            <button onclick="handleQuizAnswer('${opt.id}')" id="q-opt-${opt.id}" class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-400 text-xs font-bold text-white transition text-center">
+            <button data-vibe-onclick="handleQuizAnswer|t:${opt.id} id="q-opt-${opt.id}" class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-400 text-xs font-bold text-white transition text-center">
               ${opt.commonName}
             </button>
           `).join('');
@@ -401,13 +401,13 @@ function escapeHtml(str) {
           empty.classList.add('hidden');
           grid.innerHTML = shelf.map(b => `
             <div class="p-3 rounded-2xl bg-white border border-mistral-hairline hover:border-emerald-500/40 transition flex items-center gap-3">
-              <img src="${b.photo}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer shadow" onclick="playBirdSound('${b.soundUrl}', '${b.commonName}', '${b.sciName}', '${b.place}', '${b.photo}')">
+              <img src="${b.photo}" class="w-12 h-12 rounded-xl object-cover shrink-0 cursor-pointer shadow" data-vibe-onclick="playBirdSound|t:${b.soundUrl}|t:${b.commonName}|t:${b.sciName}|t:${b.place}|t:${b.photo}>
               <div class="flex-1 min-w-0">
-                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-700" onclick="playBirdSound('${b.soundUrl}', '${b.commonName}', '${b.sciName}', '${b.place}', '${b.photo}')">${b.commonName}</h4>
+                <h4 class="font-bold text-xs text-mistral-ink truncate cursor-pointer hover:text-emerald-700" data-vibe-onclick="playBirdSound|t:${b.soundUrl}|t:${b.commonName}|t:${b.sciName}|t:${b.place}|t:${b.photo}>${b.commonName}</h4>
                 <p class="text-[10px] text-emerald-700 font-mono italic truncate">${b.sciName}</p>
                 <span class="text-[9px] text-mistral-stone">${b.date}</span>
               </div>
-              <button onclick="removeFromNatureShelf('${b.id}')" class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="removeFromNatureShelf|t:${b.id} class="text-xs text-mistral-stone hover:text-rose-400 p-1 transition" title="Sil"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
           `).join('');
         }
@@ -437,3 +437,7 @@ function escapeHtml(str) {
           renderNatureShelf();
           startBirdQuiz();
         });
+window.handleQuizAnswer = handleQuizAnswer;
+window.playBirdSound = playBirdSound;
+window.removeFromNatureShelf = removeFromNatureShelf;
+window.saveToNatureShelf = saveToNatureShelf;

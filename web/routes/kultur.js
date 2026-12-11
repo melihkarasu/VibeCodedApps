@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/kultur/app.css?v=20261202a">
-      <script src="/static/apps/kultur/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/kultur/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -42,19 +42,19 @@ module.exports = function(pageTemplate) {
 
       <!-- ANA SEKMELER (TABS) -->
       <div class="flex flex-wrap gap-2 mb-8 border-b border-mistral-hairline pb-3">
-        <button onclick="switchArenaTab('solo')" id="tab-btn-solo" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold bg-yellow-500 text-slate-950 transition flex items-center gap-2 shadow">
+        <button data-vibe-onclick="switchArenaTab|s:c29sbw==" id="tab-btn-solo" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold bg-yellow-500 text-slate-950 transition flex items-center gap-2 shadow">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Tek Başına Oyna
         </button>
-        <button onclick="switchArenaTab('duel')" id="tab-btn-duel" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
+        <button data-vibe-onclick="switchArenaTab|s:ZHVlbA==" id="tab-btn-duel" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg></span> 1v1 Düello Arenası
         </button>
-        <button onclick="switchArenaTab('history')" id="tab-btn-history" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
+        <button data-vibe-onclick="switchArenaTab|s:aGlzdG9yeQ==" id="tab-btn-history" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span> Karşılaşma Geçmişi
         </button>
-        <button onclick="switchArenaTab('stats')" id="tab-btn-stats" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
+        <button data-vibe-onclick="switchArenaTab|s:c3RhdHM=" id="tab-btn-stats" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> İstatistik & Başarımlar
         </button>
-        <button onclick="switchArenaTab('leaderboard')" id="tab-btn-leaderboard" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
+        <button data-vibe-onclick="switchArenaTab|s:bGVhZGVyYm9hcmQ=" id="tab-btn-leaderboard" class="tab-arena-btn px-4 py-2 rounded-xl text-xs font-bold text-mistral-slate hover:text-mistral-ink hover:bg-mistral-cream transition flex items-center gap-2">
           <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span> Liderlik Tablosu
         </button>
       </div>
@@ -95,7 +95,7 @@ module.exports = function(pageTemplate) {
           </div>
 
           <div class="pt-2">
-            <button onclick="startSoloGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-base shadow-xl shadow-yellow-500/20 transition transform hover:scale-105">
+            <button data-vibe-onclick="startSoloGame" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-base shadow-xl shadow-yellow-500/20 transition transform hover:scale-105">
               Yarışmayı Başlat (10 Soru)
             </button>
           </div>
@@ -164,10 +164,10 @@ module.exports = function(pageTemplate) {
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-mistral-hairline">
-            <button onclick="startSoloGame()" class="px-6 py-3 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold text-sm transition">
+            <button data-vibe-onclick="startSoloGame" class="px-6 py-3 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold text-sm transition">
               Tekrar Oyna
             </button>
-            <button onclick="switchArenaTab('duel')" class="px-6 py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-sm transition">
+            <button data-vibe-onclick="switchArenaTab|s:ZHVlbA==" class="px-6 py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-sm transition">
               Arkadaşına Meydan Oku (Düello)
             </button>
           </div>
@@ -212,7 +212,7 @@ module.exports = function(pageTemplate) {
                 </select>
               </div>
 
-              <button onclick="createDuelRoom()" class="w-full py-3 rounded-xl bg-white from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-bold text-xs transition shadow-lg shadow-rose-500/20">
+              <button data-vibe-onclick="createDuelRoom" class="w-full py-3 rounded-xl bg-white from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-bold text-xs transition shadow-lg shadow-rose-500/20">
                 Oda Oluştur ve Başla &rarr;
               </button>
             </div>
@@ -222,7 +222,7 @@ module.exports = function(pageTemplate) {
               <span class="text-xs text-mistral-slate uppercase font-semibold">Oda Kodunuz:</span>
               <div id="display-room-code" class="text-2xl font-black text-yellow-400 font-mono tracking-wider">ARENA-0000</div>
               <p class="text-[11px] text-mistral-slate">Arkadaşınız bu kodu girerek aynı sorularla yarışabilir.</p>
-              <button onclick="copyRoomLink()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-mistral-cream text-xs text-mistral-ink transition">
+              <button data-vibe-onclick="copyRoomLink" class="px-3 py-1.5 rounded-lg bg-white hover:bg-mistral-cream text-xs text-mistral-ink transition">
                 Oda Bağlantısını Kopyala
               </button>
             </div>
@@ -247,7 +247,7 @@ module.exports = function(pageTemplate) {
               </div>
             </div>
 
-            <button onclick="joinDuelRoom()" class="w-full py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition">
+            <button data-vibe-onclick="joinDuelRoom" class="w-full py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition">
               Odaya Katıl ve Yarış &rarr;
             </button>
           </div>
@@ -284,7 +284,7 @@ module.exports = function(pageTemplate) {
             </div>
           </div>
 
-          <button onclick="switchArenaTab('history')" class="px-6 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition">
+          <button data-vibe-onclick="switchArenaTab|s:aGlzdG9yeQ==" class="px-6 py-2.5 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-semibold text-xs transition">
             Maç Geçmişine Git &rarr;
           </button>
         </div>
@@ -301,7 +301,7 @@ module.exports = function(pageTemplate) {
             </h3>
             <p class="text-xs text-mistral-slate">Arkadaşlarınızla ve rakiplerinizle yaptığınız 1v1 düelloların sonuçları.</p>
           </div>
-          <button onclick="clearMatchHistory()" class="text-xs text-rose-400 hover:underline">Geçmişi Temizle</button>
+          <button data-vibe-onclick="clearMatchHistory" class="text-xs text-rose-400 hover:underline">Geçmişi Temizle</button>
         </div>
 
         <div id="history-container" class="space-y-3">

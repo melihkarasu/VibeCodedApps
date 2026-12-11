@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-      <script src="/static/apps/doviz/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/doviz/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -22,10 +22,10 @@ module.exports = function(pageTemplate) {
         <!-- Kaynak Seçici (TCMB vs ECB) & Bülten Rozeti -->
         <div class="flex flex-col sm:flex-row items-end sm:items-center gap-3">
           <div class="flex p-1 rounded-xl bg-white border border-mistral-hairline">
-            <button onclick="setDataSource('tcmb')" id="btn-src-tcmb" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5 shadow">
+            <button data-vibe-onclick="setDataSource|s:dGNtYg==" id="btn-src-tcmb" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition flex items-center gap-1.5 shadow">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span> TCMB Kurları
             </button>
-            <button onclick="setDataSource('ecb')" id="btn-src-ecb" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition flex items-center gap-1.5">
+            <button data-vibe-onclick="setDataSource|s:ZWNi" id="btn-src-ecb" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition flex items-center gap-1.5">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> ECB Kurları
             </button>
           </div>
@@ -54,13 +54,13 @@ module.exports = function(pageTemplate) {
 
               <!-- TCMB Kur Türü Seçici (Alış / Satış / Efektif) -->
               <div id="tcmb-rate-type-container" class="flex gap-1 p-0.5 rounded-lg bg-white border border-mistral-hairline text-[11px]">
-                <button onclick="setTcmbRateType('forexSelling')" id="btn-type-forexSelling" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 font-semibold transition">Döviz Satış</button>
-                <button onclick="setTcmbRateType('forexBuying')" id="btn-type-forexBuying" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Döviz Alış</button>
-                <button onclick="setTcmbRateType('banknoteSelling')" id="btn-type-banknoteSelling" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Efektif Satış</button>
-                <button onclick="setTcmbRateType('banknoteBuying')" id="btn-type-banknoteBuying" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Efektif Alış</button>
+                <button data-vibe-onclick="setTcmbRateType|s:Zm9yZXhTZWxsaW5n" id="btn-type-forexSelling" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 font-semibold transition">Döviz Satış</button>
+                <button data-vibe-onclick="setTcmbRateType|s:Zm9yZXhCdXlpbmc=" id="btn-type-forexBuying" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Döviz Alış</button>
+                <button data-vibe-onclick="setTcmbRateType|s:YmFua25vdGVTZWxsaW5n" id="btn-type-banknoteSelling" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Efektif Satış</button>
+                <button data-vibe-onclick="setTcmbRateType|s:YmFua25vdGVCdXlpbmc=" id="btn-type-banknoteBuying" class="px-2 py-1 rounded text-mistral-slate hover:text-mistral-ink transition">Efektif Alış</button>
               </div>
 
-              <button onclick="toggleFavorite()" id="btn-fav-star" class="text-xs text-mistral-slate hover:text-amber-600 transition flex items-center gap-1">
+              <button data-vibe-onclick="toggleFavorite" id="btn-fav-star" class="text-xs text-mistral-slate hover:text-amber-600 transition flex items-center gap-1">
                 <span id="star-icon"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Favorilere Ekle
               </button>
             </div>
@@ -69,7 +69,7 @@ module.exports = function(pageTemplate) {
             <div class="mb-4">
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Çevrilecek Tutar</label>
               <div class="relative">
-                <input type="number" id="input-amount" value="100" min="0.01" step="any" oninput="calculateConversion()" class="w-full pl-4 pr-16 py-3 rounded-xl bg-white border border-mistral-hairline focus:border-emerald-400 focus:outline-none text-mistral-ink font-semibold text-xl">
+                <input type="number" id="input-amount" value="100" min="0.01" step="any" data-vibe-oninput="calculateConversion" class="w-full pl-4 pr-16 py-3 rounded-xl bg-white border border-mistral-hairline focus:border-emerald-400 focus:outline-none text-mistral-ink font-semibold text-xl">
                 <span id="amount-symbol" class="absolute right-4 top-3.5 text-mistral-slate text-sm font-semibold">USD</span>
               </div>
             </div>
@@ -79,14 +79,14 @@ module.exports = function(pageTemplate) {
               <!-- Kaynak -->
               <div class="sm:col-span-5">
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Kaynak Para Birimi</label>
-                <select id="select-from" onchange="onCurrencyChange(true)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm font-medium text-mistral-ink focus:border-emerald-400 focus:outline-none">
+                <select id="select-from" data-vibe-onchange="onCurrencyChange|n:true" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm font-medium text-mistral-ink focus:border-emerald-400 focus:outline-none">
                   <!-- Para birimleri JS ile eklenecek -->
                 </select>
               </div>
 
               <!-- Swap Butonu -->
               <div class="sm:col-span-1 flex justify-center pt-4 sm:pt-4">
-                <button onclick="swapCurrencies()" title="Para Birimlerini Değiştir" class="w-10 h-10 rounded-xl bg-mistral-cream-light hover:bg-emerald-600 text-mistral-ink hover:text-mistral-ink font-bold transition flex items-center justify-center text-lg shadow">
+                <button data-vibe-onclick="swapCurrencies" title="Para Birimlerini Değiştir" class="w-10 h-10 rounded-xl bg-mistral-cream-light hover:bg-emerald-600 text-mistral-ink hover:text-mistral-ink font-bold transition flex items-center justify-center text-lg shadow">
                   ⇄
                 </button>
               </div>
@@ -94,7 +94,7 @@ module.exports = function(pageTemplate) {
               <!-- Hedef -->
               <div class="sm:col-span-5">
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Hedef Para Birimi</label>
-                <select id="select-to" onchange="onCurrencyChange(false)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm font-medium text-mistral-ink focus:border-emerald-400 focus:outline-none">
+                <select id="select-to" data-vibe-onchange="onCurrencyChange|n:false" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm font-medium text-mistral-ink focus:border-emerald-400 focus:outline-none">
                   <!-- Para birimleri JS ile eklenecek -->
                 </select>
               </div>
@@ -109,7 +109,7 @@ module.exports = function(pageTemplate) {
               <div class="mt-3 pt-3 border-t border-mistral-hairline flex flex-wrap items-center justify-between text-xs text-mistral-slate gap-2">
                 <div id="res-unit-rate">1 USD = 0.00 TRY</div>
                 <div id="res-inverse-rate">1 TRY = 0.00 USD</div>
-                <button onclick="copyRateToClipboard()" class="text-mistral-slate hover:text-emerald-700 transition flex items-center gap-1">
+                <button data-vibe-onclick="copyRateToClipboard" class="text-mistral-slate hover:text-emerald-700 transition flex items-center gap-1">
                   <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Kuru Kopyala
                 </button>
               </div>
@@ -129,10 +129,10 @@ module.exports = function(pageTemplate) {
               
               <!-- Periyot Filtreleri -->
               <div class="flex gap-1.5 p-1 rounded-xl bg-white border border-mistral-hairline">
-                <button onclick="setChartPeriod('7d')" id="btn-period-7d" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">7G</button>
-                <button onclick="setChartPeriod('1m')" id="btn-period-1m" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">1A</button>
-                <button onclick="setChartPeriod('3m')" id="btn-period-3m" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">3A</button>
-                <button onclick="setChartPeriod('1y')" id="btn-period-1y" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">1Y</button>
+                <button data-vibe-onclick="setChartPeriod|s:N2Q=" id="btn-period-7d" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">7G</button>
+                <button data-vibe-onclick="setChartPeriod|s:MW0=" id="btn-period-1m" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">1A</button>
+                <button data-vibe-onclick="setChartPeriod|s:M20=" id="btn-period-3m" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">3A</button>
+                <button data-vibe-onclick="setChartPeriod|s:MXk=" id="btn-period-1y" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-mistral-slate hover:text-mistral-ink transition">1Y</button>
               </div>
             </div>
 
@@ -174,7 +174,7 @@ module.exports = function(pageTemplate) {
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Dönem Seçimi</label>
-                <select id="sim-period" onchange="runSimulation()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
+                <select id="sim-period" data-vibe-onchange="runSimulation" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
                   <option value="1y">1 Yıl Önce</option>
                   <option value="6m">6 Ay Önce</option>
                   <option value="3m">3 Ay Önce</option>
@@ -183,11 +183,11 @@ module.exports = function(pageTemplate) {
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Yatırım Tutarı</label>
-                <input type="number" id="sim-amount" value="1000" min="1" oninput="runSimulation()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
+                <input type="number" id="sim-amount" value="1000" min="1" data-vibe-oninput="runSimulation" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Para Birimi</label>
-                <select id="sim-currency" onchange="runSimulation()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
+                <select id="sim-currency" data-vibe-onchange="runSimulation" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
                   <option value="USD">🇺🇸 USD (Amerikan Doları)</option>
                   <option value="EUR">🇪🇺 EUR (Euro)</option>
                   <option value="GBP">🇬🇧 GBP (İngiliz Sterlini)</option>
@@ -253,7 +253,7 @@ module.exports = function(pageTemplate) {
               <h3 class="text-sm font-bold text-mistral-ink flex items-center gap-1.5">
                 <span></span> Favori Paritelerim
               </h3>
-              <button onclick="clearAllFavorites()" class="text-xs text-rose-400 hover:underline">Tümünü Sil</button>
+              <button data-vibe-onclick="clearAllFavorites" class="text-xs text-rose-400 hover:underline">Tümünü Sil</button>
             </div>
             <p class="text-mistral-slate text-xs">
               Sık takip ettiğiniz döviz çiftlerini kaydedin, tek tıkla yükleyin.

@@ -4,7 +4,7 @@ module.exports = function(pageTemplate) {
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
       <link rel="stylesheet" href="/static/apps/deprem/app.css?v=20261114b" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-      <script src="/static/apps/deprem/app.js?v=20261114b" defer></script>
+      <script src="/static/apps/deprem/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -33,7 +33,7 @@ module.exports = function(pageTemplate) {
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="btn-refresh-quake" onclick="refreshQuakes()" class="vibe-btn vibe-btn-sm vibe-btn-primary cursor-pointer">
+          <button type="button" id="btn-refresh-quake" data-vibe-onclick="refreshQuakes" class="vibe-btn vibe-btn-sm vibe-btn-primary cursor-pointer">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
             <span>Verileri Yenile</span>
           </button>
@@ -49,7 +49,7 @@ module.exports = function(pageTemplate) {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           <div class="lg:col-span-3">
             <label for="filter-source" class="block text-xs font-semibold text-mistral-slate mb-1.5">Veri Kaynağı</label>
-            <select id="filter-source" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
+            <select id="filter-source" data-vibe-onchange="onFilterChange" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
               <option value="combined" selected>Kandilli + USGS (Birleşik)</option>
               <option value="kandilli">Yalnızca Kandilli Rasathanesi</option>
               <option value="usgs">Yalnızca USGS (Küresel)</option>
@@ -58,7 +58,7 @@ module.exports = function(pageTemplate) {
 
           <div class="lg:col-span-3">
             <label for="filter-region" class="block text-xs font-semibold text-mistral-slate mb-1.5">Bölge Kapsamı</label>
-            <select id="filter-region" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
+            <select id="filter-region" data-vibe-onchange="onFilterChange" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
               <option value="turkey" selected>Türkiye (Anıtkabir Merkezli)</option>
               <option value="marmara">Marmara Bölgesi</option>
               <option value="aegean">Ege &amp; Batı Anadolu</option>
@@ -70,7 +70,7 @@ module.exports = function(pageTemplate) {
 
           <div class="lg:col-span-2">
             <label for="filter-minmag" class="block text-xs font-semibold text-mistral-slate mb-1.5">Min. Büyüklük</label>
-            <select id="filter-minmag" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
+            <select id="filter-minmag" data-vibe-onchange="onFilterChange" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
               <option value="1.0" selected>Tümü (M 1.0+)</option>
               <option value="2.5">M 2.5+</option>
               <option value="4.0">M 4.0+</option>
@@ -81,7 +81,7 @@ module.exports = function(pageTemplate) {
 
           <div class="lg:col-span-2">
             <label for="filter-days" class="block text-xs font-semibold text-mistral-slate mb-1.5">Zaman Aralığı</label>
-            <select id="filter-days" onchange="onFilterChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
+            <select id="filter-days" data-vibe-onchange="onFilterChange" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange">
               <option value="1">Son 24 Saat</option>
               <option value="7" selected>Son 7 Gün</option>
               <option value="30">Son 30 Gün</option>
@@ -89,7 +89,7 @@ module.exports = function(pageTemplate) {
           </div>
 
           <div class="lg:col-span-2 flex gap-2">
-            <button type="button" onclick="focusNearMe()" class="vibe-btn vibe-btn-sm vibe-btn-secondary w-full justify-center cursor-pointer" title="Yalnızca tıkladığınızda tarayıcı konumu istenir ve sunucuya gönderilmez">
+            <button type="button" data-vibe-onclick="focusNearMe" class="vibe-btn vibe-btn-sm vibe-btn-secondary w-full justify-center cursor-pointer" title="Yalnızca tıkladığınızda tarayıcı konumu istenir ve sunucuya gönderilmez">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
               <span>Yakınımda</span>
             </button>
@@ -98,20 +98,20 @@ module.exports = function(pageTemplate) {
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
           <div class="lg:col-span-5">
-            <input type="text" id="filter-search" oninput="applyClientSearch()" placeholder="Şehir / fay / bölge ara (örn: Ankara, İzmir, Ovacık, Marmara...)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange">
+            <input type="text" id="filter-search" data-vibe-oninput="applyClientSearch" placeholder="Şehir / fay / bölge ara (örn: Ankara, İzmir, Ovacık, Marmara...)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange">
           </div>
 
           <div class="lg:col-span-7 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-mistral-stone font-medium mr-1">Hızlı Odak:</span>
-              <button type="button" onclick="focusPreset('turkey')" class="quake-preset-btn">Anıtkabir / Türkiye</button>
-              <button type="button" onclick="focusPreset('marmara')" class="quake-preset-btn">Marmara</button>
-              <button type="button" onclick="focusPreset('aegean')" class="quake-preset-btn">Ege / İzmir</button>
-              <button type="button" onclick="focusPreset('east')" class="quake-preset-btn">Doğu Anadolu</button>
-              <button type="button" onclick="focusPreset('global')" class="quake-preset-btn">Küresel M 4.0+</button>
+              <button type="button" data-vibe-onclick="focusPreset|s:dHVya2V5" class="quake-preset-btn">Anıtkabir / Türkiye</button>
+              <button type="button" data-vibe-onclick="focusPreset|s:bWFybWFyYQ==" class="quake-preset-btn">Marmara</button>
+              <button type="button" data-vibe-onclick="focusPreset|s:YWVnZWFu" class="quake-preset-btn">Ege / İzmir</button>
+              <button type="button" data-vibe-onclick="focusPreset|s:ZWFzdA==" class="quake-preset-btn">Doğu Anadolu</button>
+              <button type="button" data-vibe-onclick="focusPreset|s:Z2xvYmFs" class="quake-preset-btn">Küresel M 4.0+</button>
             </div>
 
-            <button type="button" onclick="saveCurrentWatchRegion()" class="vibe-btn vibe-btn-xs vibe-btn-secondary cursor-pointer">
+            <button type="button" data-vibe-onclick="saveCurrentWatchRegion" class="vibe-btn vibe-btn-xs vibe-btn-secondary cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <span>Bu Filtreyi Takibe Al</span>
             </button>
@@ -180,7 +180,7 @@ module.exports = function(pageTemplate) {
           <div class="vibe-panel-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-base font-bold font-editorial text-mistral-ink">Takip Ettiğim Bölgeler</h2>
-              <button type="button" onclick="clearWatchedRegions()" class="text-[11px] text-rose-600 hover:underline cursor-pointer">Temizle</button>
+              <button type="button" data-vibe-onclick="clearWatchedRegions" class="text-[11px] text-rose-600 hover:underline cursor-pointer">Temizle</button>
             </div>
             <p class="text-[11px] text-mistral-slate leading-relaxed" id="watch-storage-note">
               Seçili bölge ve büyüklük filtrelerinizi hızlı erişim için kaydedin.

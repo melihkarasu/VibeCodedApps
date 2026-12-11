@@ -345,10 +345,10 @@ module.exports = function(pageTemplate) {
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="loadSampleVulnerableProject()" class="kvkk-btn kvkk-btn-ghost text-xs" title="İhlal içeren örnek projeyi yükle ve test et">
+          <button type="button" data-vibe-onclick="loadSampleVulnerableProject" class="kvkk-btn kvkk-btn-ghost text-xs" title="İhlal içeren örnek projeyi yükle ve test et">
             <span>🧪 Örnek İhlalli Proje Yükle</span>
           </button>
-          <button type="button" onclick="openAIConfigModal()" class="kvkk-btn kvkk-btn-outline text-xs flex items-center gap-1.5" id="ai-status-btn">
+          <button type="button" data-vibe-onclick="openAIConfigModal" class="kvkk-btn kvkk-btn-outline text-xs flex items-center gap-1.5" id="ai-status-btn">
             <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
             <span id="ai-status-label">AI Ayarları</span>
           </button>
@@ -362,16 +362,16 @@ module.exports = function(pageTemplate) {
       <section class="kvkk-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-mistral-hairline pb-3">
           <div class="flex flex-wrap gap-1.5" role="tablist">
-            <button type="button" onclick="switchScanTab('folder')" id="tab-btn-folder" class="kvkk-tab active">
+            <button type="button" data-vibe-onclick="switchScanTab|s:Zm9sZGVy" id="tab-btn-folder" class="kvkk-tab active">
               📂 Proje Klasörü / Dosya Seç
             </button>
-            <button type="button" onclick="switchScanTab('github')" id="tab-btn-github" class="kvkk-tab">
+            <button type="button" data-vibe-onclick="switchScanTab|s:Z2l0aHVi" id="tab-btn-github" class="kvkk-tab">
               🐙 GitHub Repo Tarayıcı
             </button>
-            <button type="button" onclick="switchScanTab('code')" id="tab-btn-code" class="kvkk-tab">
+            <button type="button" data-vibe-onclick="switchScanTab|s:Y29kZQ==" id="tab-btn-code" class="kvkk-tab">
               💻 Kod / SQL / Form Yapıştır
             </button>
-            <button type="button" onclick="switchScanTab('url')" id="tab-btn-url" class="kvkk-tab">
+            <button type="button" data-vibe-onclick="switchScanTab|s:dXJs" id="tab-btn-url" class="kvkk-tab">
               🌐 Canlı Web Sitesi (URL) Denetimi
             </button>
           </div>
@@ -384,7 +384,7 @@ module.exports = function(pageTemplate) {
         <div id="scan-panel-folder" class="space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label class="kvkk-dropzone cursor-pointer flex flex-col items-center justify-center p-5 rounded-xl border border-dashed border-mistral-border hover:border-mistral-orange transition-colors text-center">
-              <input type="file" id="folder-input" webkitdirectory directory multiple class="hidden" onchange="handleFolderSelect(event)">
+              <input type="file" id="folder-input" webkitdirectory directory multiple class="hidden" data-vibe-onchange="handleFolderSelect|$event">
               <div class="text-2xl mb-1">📁</div>
               <div class="text-sm font-semibold text-mistral-text">Proje Klasörünü Seçin (%100 Tarayıcı İçi Analiz)</div>
               <div class="text-xs text-mistral-muted mt-1">
@@ -392,7 +392,7 @@ module.exports = function(pageTemplate) {
               </div>
             </label>
             <label class="kvkk-dropzone cursor-pointer flex flex-col items-center justify-center p-5 rounded-xl border border-dashed border-mistral-border hover:border-mistral-orange transition-colors text-center">
-              <input type="file" id="files-input" multiple class="hidden" onchange="handleFilesSelect(event)">
+              <input type="file" id="files-input" multiple class="hidden" data-vibe-onchange="handleFilesSelect|$event">
               <div class="text-2xl mb-1">📄</div>
               <div class="text-sm font-semibold text-mistral-text">Tekil Dosyalar Seçin</div>
               <div class="text-xs text-mistral-muted mt-1">
@@ -402,7 +402,7 @@ module.exports = function(pageTemplate) {
           </div>
           <div id="selected-files-summary" class="hidden kvkk-summary-bar bg-mistral-tint px-3.5 py-2.5 rounded-lg text-xs">
             <span id="selected-files-text" class="font-mono text-mistral-text">0 dosya yüklendi</span>
-            <button type="button" onclick="runProjectAudit()" class="kvkk-btn kvkk-btn-primary text-xs">
+            <button type="button" data-vibe-onclick="runProjectAudit" class="kvkk-btn kvkk-btn-primary text-xs">
               ⚖️ KVKK &amp; GDPR Uyum Denetimini Başlat
             </button>
           </div>
@@ -415,7 +415,7 @@ module.exports = function(pageTemplate) {
               class="flex-1 px-3.5 py-2.5 text-sm font-mono rounded-lg border border-mistral-border bg-white text-mistral-text focus:outline-none focus:border-mistral-orange">
             <input type="password" id="github-token-input" placeholder="Opsiyonel GitHub Token (Özel repo / Rate-limit)"
               class="sm:w-64 px-3.5 py-2.5 text-xs font-mono rounded-lg border border-mistral-border bg-white text-mistral-text focus:outline-none focus:border-mistral-orange">
-            <button type="button" onclick="scanGithubRepository()" id="btn-scan-github" class="kvkk-btn kvkk-btn-primary whitespace-nowrap">
+            <button type="button" data-vibe-onclick="scanGithubRepository" id="btn-scan-github" class="kvkk-btn kvkk-btn-primary whitespace-nowrap">
               🐙 Repoyu Analiz Et
             </button>
           </div>
@@ -433,16 +433,16 @@ module.exports = function(pageTemplate) {
                 class="px-2.5 py-1 text-xs font-mono rounded border border-mistral-border bg-white text-mistral-text">
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="loadSampleSnippet('rls')" class="kvkk-chip">Örnek: RLS Kapalı Tablo &amp; Service Key</button>
-              <button type="button" onclick="loadSampleSnippet('form')" class="kvkk-chip">Örnek: Hatalı Rıza &amp; Kayıt Formu</button>
-              <button type="button" onclick="loadSampleSnippet('email')" class="kvkk-chip">Örnek: İYS &amp; Çıkış Linki Eksik Mail</button>
-              <button type="button" onclick="loadSampleSnippet('fonts_llm')" class="kvkk-chip">Örnek: Google Fonts &amp; LLM PII Sızıntısı</button>
+              <button type="button" data-vibe-onclick="loadSampleSnippet|s:cmxz" class="kvkk-chip">Örnek: RLS Kapalı Tablo &amp; Service Key</button>
+              <button type="button" data-vibe-onclick="loadSampleSnippet|s:Zm9ybQ==" class="kvkk-chip">Örnek: Hatalı Rıza &amp; Kayıt Formu</button>
+              <button type="button" data-vibe-onclick="loadSampleSnippet|s:ZW1haWw=" class="kvkk-chip">Örnek: İYS &amp; Çıkış Linki Eksik Mail</button>
+              <button type="button" data-vibe-onclick="loadSampleSnippet|s:Zm9udHNfbGxt" class="kvkk-chip">Örnek: Google Fonts &amp; LLM PII Sızıntısı</button>
             </div>
           </div>
           <textarea id="code-paste-input" rows="10" placeholder="Denetlemek istediğiniz SQL şemasını, React/Next.js bileşenini, HTML sayfasını veya backend kodunu buraya yapıştırın..."
             class="w-full p-3.5 text-xs font-mono rounded-lg border border-mistral-border bg-white text-mistral-text focus:outline-none focus:border-mistral-orange vibe-autogrow"></textarea>
           <div class="flex justify-end gap-2">
-            <button type="button" onclick="scanPastedCode()" class="kvkk-btn kvkk-btn-primary">
+            <button type="button" data-vibe-onclick="scanPastedCode" class="kvkk-btn kvkk-btn-primary">
               🔍 Kodu KVKK &amp; GDPR Kurallarıyla Denetle
             </button>
           </div>
@@ -453,7 +453,7 @@ module.exports = function(pageTemplate) {
           <div class="flex flex-col sm:flex-row gap-2.5">
             <input type="text" id="live-url-input" placeholder="https://ornek-uygulama.com"
               class="flex-1 px-3.5 py-2.5 text-sm font-mono rounded-lg border border-mistral-border bg-white text-mistral-text focus:outline-none focus:border-mistral-orange">
-            <button type="button" onclick="scanLiveWebsite()" id="btn-scan-url" class="kvkk-btn kvkk-btn-primary whitespace-nowrap">
+            <button type="button" data-vibe-onclick="scanLiveWebsite" id="btn-scan-url" class="kvkk-btn kvkk-btn-primary whitespace-nowrap">
               🌐 Canlı Siteyi Denetle
             </button>
           </div>
@@ -506,7 +506,7 @@ module.exports = function(pageTemplate) {
               <div class="text-xs font-semibold text-mistral-text mt-0.5" id="gdpr-exposure-text">GDPR Art. 83 / Schrems II</div>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="runAILegalAudit()" id="btn-run-ai-audit" class="kvkk-btn kvkk-btn-primary text-xs w-full justify-center">
+              <button type="button" data-vibe-onclick="runAILegalAudit" id="btn-run-ai-audit" class="kvkk-btn kvkk-btn-primary text-xs w-full justify-center">
                 🤖 AI Hukukçu &amp; Kod Yaması Üret
               </button>
             </div>
@@ -520,13 +520,13 @@ module.exports = function(pageTemplate) {
               <span>📋 10 Maddelik KVKK &amp; GDPR Uyum Kontrol Matrisi</span>
             </h2>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="exportComplianceMarkdown()" class="kvkk-btn kvkk-btn-ghost text-xs">
+              <button type="button" data-vibe-onclick="exportComplianceMarkdown" class="kvkk-btn kvkk-btn-ghost text-xs">
                 📥 Markdown Rapor İndir (.md)
               </button>
-              <button type="button" onclick="exportBreachPlanTemplate()" class="kvkk-btn kvkk-btn-ghost text-xs">
+              <button type="button" data-vibe-onclick="exportBreachPlanTemplate" class="kvkk-btn kvkk-btn-ghost text-xs">
                 🚨 docs/veri-ihlali.md Taslağı İndir
               </button>
-              <button type="button" onclick="exportComplianceJSON()" class="kvkk-btn kvkk-btn-ghost text-xs">
+              <button type="button" data-vibe-onclick="exportComplianceJSON" class="kvkk-btn kvkk-btn-ghost text-xs">
                 { } JSON İndir
               </button>
             </div>
@@ -559,9 +559,9 @@ module.exports = function(pageTemplate) {
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="generateAIDocument('aydinlatma')" class="kvkk-chip">📄 Katmanlı Aydınlatma Metni Üret</button>
-              <button type="button" onclick="generateAIDocument('ihlali')" class="kvkk-chip">🚨 72 Saat İhlal Planı Üret</button>
-              <button type="button" onclick="copyAIReport()" class="kvkk-btn kvkk-btn-ghost text-xs">📋 Kopyala</button>
+              <button type="button" data-vibe-onclick="generateAIDocument|s:YXlkaW5sYXRtYQ==" class="kvkk-chip">📄 Katmanlı Aydınlatma Metni Üret</button>
+              <button type="button" data-vibe-onclick="generateAIDocument|s:aWhsYWxp" class="kvkk-chip">🚨 72 Saat İhlal Planı Üret</button>
+              <button type="button" data-vibe-onclick="copyAIReport" class="kvkk-btn kvkk-btn-ghost text-xs">📋 Kopyala</button>
             </div>
           </div>
 
@@ -578,8 +578,8 @@ module.exports = function(pageTemplate) {
             <div class="flex gap-2">
               <input type="text" id="ai-followup-input" placeholder="Örn: Bu projedeki kayıt formu için KVKK m.10 uyumlu React kodunu ve SQL consent_logs tablosunu yaz..."
                 class="flex-1 px-3 py-2 text-xs rounded-lg border border-mistral-border bg-white text-mistral-text focus:outline-none focus:border-mistral-orange"
-                onkeydown="if(event.key==='Enter') sendAIFollowup()">
-              <button type="button" onclick="sendAIFollowup()" class="kvkk-btn kvkk-btn-primary text-xs">Gönder</button>
+                data-vibe-onkeydown="enter|sendAIFollowup">
+              <button type="button" data-vibe-onclick="sendAIFollowup" class="kvkk-btn kvkk-btn-primary text-xs">Gönder</button>
             </div>
           </div>
         </div>
@@ -589,10 +589,10 @@ module.exports = function(pageTemplate) {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-sm font-semibold text-mistral-text">🔍 Detaylı Teknik Bulgular, Kanun Maddeleri ve Kod Yamaları</h2>
             <div class="flex flex-wrap gap-1.5" id="finding-filter-chips">
-              <button type="button" onclick="filterFindings('ALL')" class="kvkk-chip active">Tümü</button>
-              <button type="button" onclick="filterFindings('CRITICAL')" class="kvkk-chip">Kritik</button>
-              <button type="button" onclick="filterFindings('HIGH')" class="kvkk-chip">Yüksek</button>
-              <button type="button" onclick="filterFindings('MEDIUM')" class="kvkk-chip">Orta</button>
+              <button type="button" data-vibe-onclick="filterFindings|s:QUxM" class="kvkk-chip active">Tümü</button>
+              <button type="button" data-vibe-onclick="filterFindings|s:Q1JJVElDQUw=" class="kvkk-chip">Kritik</button>
+              <button type="button" data-vibe-onclick="filterFindings|s:SElHSA==" class="kvkk-chip">Yüksek</button>
+              <button type="button" data-vibe-onclick="filterFindings|s:TUVESVVN" class="kvkk-chip">Orta</button>
             </div>
           </div>
           <div id="findings-list-container" class="space-y-3"></div>
@@ -601,7 +601,7 @@ module.exports = function(pageTemplate) {
     </div>
 
     <!-- AI & LLM Yapılandırma Modalı -->
-    <div id="ai-config-modal" class="kvkk-modal-backdrop hidden" onclick="if(event.target===this)closeAIConfigModal()">
+    <div id="ai-config-modal" class="kvkk-modal-backdrop hidden" data-vibe-onclick="selfclose|closeAIConfigModal">
       <div class="kvkk-card max-w-xl w-full p-5 space-y-4 bg-white shadow-2xl">
         <div class="flex items-center justify-between border-b border-mistral-hairline pb-3">
           <div>
@@ -610,14 +610,14 @@ module.exports = function(pageTemplate) {
               Google Gemini API, Google Cloud Vertex AI (bölge: global), OpenAI veya Claude yapılandırması. Kimlik bilgileriniz sunucuya kaydedilmez; yalnızca kendi tarayıcınızda tutulur.
             </p>
           </div>
-          <button type="button" onclick="closeAIConfigModal()" class="text-mistral-muted hover:text-mistral-text text-lg font-bold">&times;</button>
+          <button type="button" data-vibe-onclick="closeAIConfigModal" class="text-mistral-muted hover:text-mistral-text text-lg font-bold">&times;</button>
         </div>
 
         <div class="space-y-3 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold text-mistral-text mb-1">LLM Sağlayıcısı (Provider)</label>
-              <select id="ai-provider" onchange="onAIProviderChange()" class="w-full px-3 py-2 rounded-lg border border-mistral-border bg-white text-mistral-text font-mono text-xs">
+              <select id="ai-provider" data-vibe-onchange="onAIProviderChange" class="w-full px-3 py-2 rounded-lg border border-mistral-border bg-white text-mistral-text font-mono text-xs">
                 <option value="gemini">Google Gemini API (AI Studio)</option>
                 <option value="vertex">Google Cloud Vertex AI (Bölge: global)</option>
                 <option value="openai">OpenAI Compatible (OpenAI / DeepSeek vb.)</option>
@@ -636,10 +636,10 @@ module.exports = function(pageTemplate) {
               <input type="text" id="ai-model" value="gemini-3.8-flash" placeholder="gemini-3.8-flash"
                 class="w-full px-3 py-2 font-mono rounded-lg border border-mistral-border bg-white text-mistral-text">
               <div class="flex flex-wrap gap-1 pt-1.5">
-                <button type="button" onclick="setModelPreset('gemini-3.8-flash')" class="kvkk-chip text-[10px] font-mono">gemini-3.8-flash</button>
-                <button type="button" onclick="setModelPreset('gemini-3.1-pro-preview')" class="kvkk-chip text-[10px] font-mono">gemini-3.1-pro</button>
-                <button type="button" onclick="setModelPreset('gpt-4o')" class="kvkk-chip text-[10px] font-mono">gpt-4o</button>
-                <button type="button" onclick="setModelPreset('claude-sonnet-4-5')" class="kvkk-chip text-[10px] font-mono">claude-sonnet-4-5</button>
+                <button type="button" data-vibe-onclick="setModelPreset|s:Z2VtaW5pLTMuOC1mbGFzaA==" class="kvkk-chip text-[10px] font-mono">gemini-3.8-flash</button>
+                <button type="button" data-vibe-onclick="setModelPreset|s:Z2VtaW5pLTMuMS1wcm8tcHJldmlldw==" class="kvkk-chip text-[10px] font-mono">gemini-3.1-pro</button>
+                <button type="button" data-vibe-onclick="setModelPreset|s:Z3B0LTRv" class="kvkk-chip text-[10px] font-mono">gpt-4o</button>
+                <button type="button" data-vibe-onclick="setModelPreset|s:Y2xhdWRlLXNvbm5ldC00LTU=" class="kvkk-chip text-[10px] font-mono">claude-sonnet-4-5</button>
               </div>
             </div>
           </div>
@@ -659,7 +659,7 @@ module.exports = function(pageTemplate) {
             </div>
             <div id="ai-auth-type-container">
               <label class="block font-semibold text-mistral-text mb-1">Vertex Kimlik Doğrulama</label>
-              <select id="ai-auth-type" onchange="onAuthTypeChange()" class="w-full px-3 py-2 rounded-lg border border-mistral-border bg-white text-mistral-text font-mono text-xs">
+              <select id="ai-auth-type" data-vibe-onchange="onAuthTypeChange" class="w-full px-3 py-2 rounded-lg border border-mistral-border bg-white text-mistral-text font-mono text-xs">
                 <option value="service_account">Service Account (JSON - Önerilen)</option>
                 <option value="api_key">Vertex API Key</option>
               </select>
@@ -691,18 +691,18 @@ module.exports = function(pageTemplate) {
         </div>
 
         <div class="flex items-center justify-between border-t border-mistral-hairline pt-3">
-          <button type="button" onclick="clearAIConfig()" class="kvkk-btn kvkk-btn-ghost text-xs text-red-600">
+          <button type="button" data-vibe-onclick="clearAIConfig" class="kvkk-btn kvkk-btn-ghost text-xs text-red-600">
             🗑️ Ayarları Sıfırla
           </button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeAIConfigModal()" class="kvkk-btn kvkk-btn-ghost text-xs">İptal</button>
-            <button type="button" onclick="saveAIConfig()" class="kvkk-btn kvkk-btn-primary text-xs">💾 Ayarları Kaydet</button>
+            <button type="button" data-vibe-onclick="closeAIConfigModal" class="kvkk-btn kvkk-btn-ghost text-xs">İptal</button>
+            <button type="button" data-vibe-onclick="saveAIConfig" class="kvkk-btn kvkk-btn-primary text-xs">💾 Ayarları Kaydet</button>
           </div>
         </div>
       </div>
     </div>
 
-    <script data-cfasync="false" src="/static/apps/kvkk-gdpr-scanner/app.js?v=20261111b"></script>
+    <script data-cfasync="false" src="/static/apps/kvkk-gdpr-scanner/app.js?v=20261211a"></script>
     `;
 
     res.send(pageTemplate('KVKK & GDPR Scanner — Hukuki Kod ve Uyum Denetçisi', content, extraHead));

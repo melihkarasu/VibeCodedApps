@@ -289,7 +289,7 @@ module.exports = function(pageTemplate) {
         </div>
       </div>
 
-      <script data-cfasync="false" src="/static/js/admin-panel.js?v=20261210b"></script>
+      <script data-cfasync="false" src="/static/js/admin-panel.js?v=20261211a"></script>
     `;
 
     res.send(pageTemplate('Sistem Yönetim Paneli', content, extraHead));

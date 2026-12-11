@@ -1020,7 +1020,7 @@ module.exports = function(pageTemplate) {
         </div>
       </div>
 
-      <script data-cfasync="false" src="/static/js/vitrin.js?v=20261210a" defer></script>
+      <script data-cfasync="false" src="/static/js/vitrin.js?v=20261211a" defer></script>
     `;
 
     res.send(pageTemplate('Vitrin', content, '<style>.vitrin-filtered #section-favorites, .vitrin-filtered #section-developer-recommendations { display: none !important; }</style>'));

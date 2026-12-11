@@ -2,6 +2,26 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 
+// --- Güvenlik sınırları: kullanıcı veri yüklemeleri için (exfil/abuse kilidi) ---
+// NOT: Vitrin kullanıcı verisi açık bir API'dir; payload büyüklüğü, anahtar adı ve
+// kayıt sayısı sınırlanmadan kötüye kullanım (veri sızdırma deposu) mümkündü (E1).
+const USER_DATA_MAX_KEY_LENGTH = 64;
+const USER_DATA_MAX_VALUE_BYTES = 16 * 1024;      // anahtar başına 16 KB
+const USER_DATA_MAX_KEYS_PER_REQUEST = 40;
+const USER_DATA_ALLOWED_APP_IDS = new Set([
+  'kultur-arena', 'sudoku-arena', 'oyun-arsivi', 'lezzet-atolyesi', 'dizi-rehberi',
+  'gitar-akor', 'renk-studyosu', 'qr-studio', 'barkod-studyosu', 'gorsel-boyutlandirici',
+  'dosya-donusturucu', 'dunya-radyo', 'evcil-rehber', 'klasik-kutuphane',
+  'kutuphane', 'sesli-kitap', 'siir-antolojisi', 'sanat-galerisi', 'unesco-miras',
+  'sayilar-atlasi', 'nobel-arsivi', 'molekul-studyosu', 'http-status', 'ip-konum',
+  'dns-kontrol', 'sizinti-kontrol', 'github-analitik', 'karbon-metre', 'doga-sesleri',
+  'hava-kalitesi', 'tarim-hava', 'cografya-atlasi', 'sehir-bisiklet', 'deniz-dalga',
+  'deprem-radari', 'doviz-cevirici', 'kripto-trend', 'kuresel-gostergeler', 'oyun-radar',
+  'oyun-rekorlari', 'tatil-takvimi', 'sozden-sarkiya', 'gida-alerji',
+  'ilac-rehberi', 'kas-anatomisi', 'klinik-arastirma', 'dso-saglik', 'nobetci-eczane',
+  'muzik', 'akor', 'atlas', 'iss-takip', 'akademik-radar', 'yazar-atif'
+]);
+
 const SUPABASE_URL = process.env.INTERNAL_SUPABASE_URL || process.env.SUPABASE_URL || 'http://vibe-supabase-kong:8000';
 
 function getServiceRoleKey() {
@@ -13,6 +33,24 @@ function getServiceRoleKey() {
     return h + '.' + p + '.' + s;
   }
   return process.env.SERVICE_ROLE_KEY;
+}
+
+// Token'ı Supabase Auth üzerinden doğrular; userId eşleşmezse null döner (E2).
+async function verifyTokenWithAuth(req, userId) {
+  try {
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '') || (req.headers.cookie || '').match(/vibe_token=([^;]+)/)?.[1];
+    const tokenValue = token ? decodeURIComponent(token) : null;
+    if (!tokenValue || !userId) return false;
+    const authRes = await fetch('http://vibe-supabase-auth:9999/user', {
+      headers: { Authorization: 'Bearer ' + tokenValue },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!authRes.ok) return false;
+    const authUser = await authRes.json();
+    return !!(authUser && authUser.id === userId);
+  } catch (e) {
+    return false;
+  }
 }
 
 // PostgREST Client Helper (Service Role Bypass with Strict Backend Validation)
@@ -70,9 +108,17 @@ router.get('/user-data/:appId', async (req, res) => {
     return res.status(401).json({ success: false, error: 'Oturum açmanız gerekiyor' });
   }
 
+  if (!(await verifyTokenWithAuth(req, userId))) {
+    return res.status(401).json({ success: false, error: 'Oturum doğrulanamadı' });
+  }
+
   const appId = req.params.appId;
   if (!appId) {
     return res.status(400).json({ success: false, error: 'Uygulama ID belirtilmeli' });
+  }
+  if (!USER_DATA_ALLOWED_APP_IDS.has(appId)) {
+    // Bilinen mikro uygulama kimlikleri dışında veri deposu açmayı engelle (E1: vsx exfil)
+    return res.status(400).json({ success: false, error: 'Geçersiz uygulama kimliği' });
   }
 
   try {
@@ -101,6 +147,10 @@ router.post('/user-data/:appId', async (req, res) => {
     return res.status(401).json({ success: false, error: 'Oturum açmanız gerekiyor' });
   }
 
+  if (!(await verifyTokenWithAuth(req, userId))) {
+    return res.status(401).json({ success: false, error: 'Oturum doğrulanamadı' });
+  }
+
   const appId = req.params.appId;
   const { key, value, data } = req.body;
 
@@ -110,7 +160,15 @@ router.post('/user-data/:appId', async (req, res) => {
 
   try {
     const entries = [];
+    const errors = [];
     if (key !== undefined) {
+      if (String(key).length > USER_DATA_MAX_KEY_LENGTH) {
+        return res.status(400).json({ success: false, error: 'Anahtar adı çok uzun' });
+      }
+      const valueBytes = Buffer.byteLength(JSON.stringify(value ?? null), 'utf-8');
+      if (valueBytes > USER_DATA_MAX_VALUE_BYTES) {
+        return res.status(413).json({ success: false, error: 'Değer boyutu 16 KB sınırını aşıyor' });
+      }
       entries.push({
         user_id: userId,
         app_id: appId,
@@ -119,7 +177,18 @@ router.post('/user-data/:appId', async (req, res) => {
         updated_at: new Date().toISOString()
       });
     } else if (data && typeof data === 'object') {
-      Object.keys(data).forEach(k => {
+      const dataKeys = Object.keys(data);
+      if (dataKeys.length > USER_DATA_MAX_KEYS_PER_REQUEST) {
+        return res.status(400).json({ success: false, error: 'İstek başına en fazla 40 anahtar' });
+      }
+      dataKeys.forEach(k => {
+        if (String(k).length > USER_DATA_MAX_KEY_LENGTH) {
+          errors.push('Anahtar adı çok uzun: ' + String(k).slice(0, 20));
+        }
+        const vBytes = Buffer.byteLength(JSON.stringify(data[k] ?? null), 'utf-8');
+        if (vBytes > USER_DATA_MAX_VALUE_BYTES) {
+          errors.push('Değer çok büyük: ' + String(k).slice(0, 20));
+        }
         entries.push({
           user_id: userId,
           app_id: appId,
@@ -128,6 +197,10 @@ router.post('/user-data/:appId', async (req, res) => {
           updated_at: new Date().toISOString()
         });
       });
+    }
+
+    if (errors.length > 0) {
+      return res.status(400).json({ success: false, error: errors[0] });
     }
 
     if (entries.length === 0) {
@@ -155,6 +228,10 @@ router.delete('/user-data/:appId/:key', async (req, res) => {
   const userId = getUserIdFromReq(req);
   if (!userId) {
     return res.status(401).json({ success: false, error: 'Oturum açmanız gerekiyor' });
+  }
+
+  if (!(await verifyTokenWithAuth(req, userId))) {
+    return res.status(401).json({ success: false, error: 'Oturum doğrulanamadı' });
   }
 
   const { appId, key } = req.params;

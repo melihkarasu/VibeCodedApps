@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = [
       '<link rel="stylesheet" href="/static/apps/barkod/app.css?v=20261115c" />',
-      '<script src="/static/apps/barkod/app.js?v=20261115c" defer></script>'
+      '<script src="/static/apps/barkod/app.js?v=20261211a" defer></script>'
     ].join('\n');
 
     const content = [
@@ -32,7 +32,7 @@ module.exports = function(pageTemplate) {
       '      <h2 class="text-sm font-bold uppercase tracking-wider text-mistral-slate">1. Barkod Parametreleri</h2>',
       '      <div>',
       '        <label for="barcode-type" class="block text-xs font-semibold text-mistral-slate mb-1">Barkod Standardı</label>',
-      '        <select id="barcode-type" onchange="onBarcodeTypeChange()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-xs font-bold text-mistral-ink">',
+      '        <select id="barcode-type" data-vibe-onchange="onBarcodeTypeChange" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-xs font-bold text-mistral-ink">',
       '          <option value="code128" selected>Code 128 (Lojistik &amp; Seri No Standardı)</option>',
       '          <option value="ean13">EAN-13 (12/13 Haneli Perakende Ürün Barkodu)</option>',
       '          <option value="upca">UPC-A (11/12 Haneli Kuzey Amerika Ürün Kodu)</option>',
@@ -43,22 +43,22 @@ module.exports = function(pageTemplate) {
       '      </div>',
       '      <div>',
       '        <label for="barcode-data" class="block text-xs font-semibold text-mistral-slate mb-1">Barkod Değeri (Veri)</label>',
-      '        <input type="text" id="barcode-data" value="VIBE-2026-TR" oninput="generateBarcode()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-mistral-hairline font-mono text-sm font-bold text-mistral-ink focus:outline-none focus:border-mistral-orange" />',
+      '        <input type="text" id="barcode-data" value="VIBE-2026-TR" data-vibe-oninput="generateBarcode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-mistral-hairline font-mono text-sm font-bold text-mistral-ink focus:outline-none focus:border-mistral-orange" />',
       '      </div>',
       '      <div>',
       '        <label for="barcode-text" class="block text-xs font-semibold text-mistral-slate mb-1">Alt Etiket Metni (İsteğe Bağlı)</label>',
-      '        <input type="text" id="barcode-text" value="MK Studio Ürün Etiketi" oninput="generateBarcode()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink focus:outline-none focus:border-mistral-orange" />',
+      '        <input type="text" id="barcode-text" value="MK Studio Ürün Etiketi" data-vibe-oninput="generateBarcode" class="w-full px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink focus:outline-none focus:border-mistral-orange" />',
       '      </div>',
       '      <div class="flex gap-2 pt-1">',
-      '        <button type="button" onclick="generateBarcode()" class="vibe-btn vibe-btn-sm vibe-btn-primary flex-1 justify-center cursor-pointer">Barkod Üret</button>',
-      '        <button type="button" onclick="saveCurrentBarcode()" class="vibe-btn vibe-btn-sm vibe-btn-secondary justify-center cursor-pointer">Koleksiyona Ekle</button>',
+      '        <button type="button" data-vibe-onclick="generateBarcode" class="vibe-btn vibe-btn-sm vibe-btn-primary flex-1 justify-center cursor-pointer">Barkod Üret</button>',
+      '        <button type="button" data-vibe-onclick="saveCurrentBarcode" class="vibe-btn vibe-btn-sm vibe-btn-secondary justify-center cursor-pointer">Koleksiyona Ekle</button>',
       '      </div>',
       '    </section>',
 
       '    <section class="vibe-panel-card p-5 space-y-3">',
       '      <div class="flex items-center justify-between">',
       '        <h2 class="text-sm font-bold font-editorial text-mistral-ink">Barkod Koleksiyonum</h2>',
-      '        <button type="button" onclick="clearSavedBarcodes()" class="text-[11px] text-rose-600 hover:underline cursor-pointer">Temizle</button>',
+      '        <button type="button" data-vibe-onclick="clearSavedBarcodes" class="text-[11px] text-rose-600 hover:underline cursor-pointer">Temizle</button>',
       '      </div>',
       '      <div id="saved-barcodes-list" class="space-y-2">',
       '        <div class="text-xs text-mistral-stone py-2 text-center">Henüz kayıtlı barkod yok.</div>',
@@ -77,7 +77,7 @@ module.exports = function(pageTemplate) {
       '        <img id="barcode-preview-img" alt="Barkod Önizlemesi" class="max-w-full max-h-[190px] object-contain" />',
       '      </div>',
       '      <div class="pt-1 flex justify-center">',
-      '        <button type="button" onclick="downloadBarcodeSvg()" class="vibe-btn vibe-btn-sm vibe-btn-primary w-full sm:w-auto px-6 justify-center cursor-pointer">',
+      '        <button type="button" data-vibe-onclick="downloadBarcodeSvg" class="vibe-btn vibe-btn-sm vibe-btn-primary w-full sm:w-auto px-6 justify-center cursor-pointer">',
       '          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
       '          <span>SVG İndir</span>',
       '        </button>',

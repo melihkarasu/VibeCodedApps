@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
     const extraHead = `
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-      <script src="/static/apps/iss/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/iss/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -94,7 +94,7 @@ module.exports = function(pageTemplate) {
             </div>
 
             <div class="pt-2">
-              <button onclick="centerOnIss()" class="w-full py-3 px-4 rounded-lg bg-mistral-orange hover:bg-mistral-orange-deep text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+              <button data-vibe-onclick="centerOnIss" class="w-full py-3 px-4 rounded-lg bg-mistral-orange hover:bg-mistral-orange-deep text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
                 <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> ISS'in Anlık Konumunu Haritada Ortala
               </button>
             </div>

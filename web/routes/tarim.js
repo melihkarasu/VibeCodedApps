@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
         const extraHead = `
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
       <link rel="stylesheet" href="/static/apps/tarim/app.css?v=20261202a">
-      <script src="/static/apps/tarim/app.js?v=20261202a" defer></script>
+      <script src="/static/apps/tarim/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -38,9 +38,9 @@ module.exports = function(pageTemplate) {
               <span class="text-[10px] text-teal-400 lowercase font-normal">tüm türkiye & serbest arama</span>
             </label>
             <div class="relative">
-              <input type="text" id="input-region-search" placeholder="Örn: Polatlı, Söke, Ceyhan, Kumluca, Bafra, Akhisar, İpsala..." oninput="handleSearchInput(event)" onfocus="handleSearchFocus()" onkeydown="handleSearchKeydown(event)" autocomplete="off" class="w-full pl-10 pr-8 py-3 rounded-xl bg-white border border-mistral-hairline text-sm font-semibold text-mistral-ink placeholder-slate-500 focus:border-teal-400 focus:outline-none">
+              <input type="text" id="input-region-search" placeholder="Örn: Polatlı, Söke, Ceyhan, Kumluca, Bafra, Akhisar, İpsala..." data-vibe-oninput="handleSearchInput|$event" data-vibe-onfocus="handleSearchFocus" data-vibe-onkeydown="handleSearchKeydown|$event" autocomplete="off" class="w-full pl-10 pr-8 py-3 rounded-xl bg-white border border-mistral-hairline text-sm font-semibold text-mistral-ink placeholder-slate-500 focus:border-teal-400 focus:outline-none">
               <span class="absolute left-3.5 top-3.5 text-mistral-stone text-base"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-              <button onclick="clearSearchInput()" id="btn-clear-search" class="hidden absolute right-3 top-3 text-mistral-stone hover:text-mistral-slate text-sm"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+              <button data-vibe-onclick="clearSearchInput" id="btn-clear-search" class="hidden absolute right-3 top-3 text-mistral-stone hover:text-mistral-slate text-sm"><svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
 
             <!-- Otomatik Tamamlama Açılır Kutusu (Autocomplete Dropdown) -->
@@ -52,7 +52,7 @@ module.exports = function(pageTemplate) {
           <!-- Ekin / Ürün Türü Seçici -->
           <div class="sm:col-span-3">
             <label class="block text-xs font-semibold uppercase tracking-wider text-mistral-slate mb-1.5">Ekin / Ürün Türü</label>
-            <select id="select-crop" onchange="updateCropRecommendations()" class="w-full px-3 py-3 rounded-xl bg-white border border-mistral-hairline text-sm font-semibold text-mistral-ink focus:border-teal-400 focus:outline-none">
+            <select id="select-crop" data-vibe-onchange="updateCropRecommendations" class="w-full px-3 py-3 rounded-xl bg-white border border-mistral-hairline text-sm font-semibold text-mistral-ink focus:border-teal-400 focus:outline-none">
               <option value="wheat">Buğday / Arpa (Tahıllar)</option>
               <option value="corn">Mısır</option>
               <option value="cotton">Pamuk</option>
@@ -65,7 +65,7 @@ module.exports = function(pageTemplate) {
 
           <!-- Konumumu Al Butonu -->
           <div class="sm:col-span-3">
-            <button onclick="getGPSLocation()" id="btn-gps" class="w-full py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
+            <button data-vibe-onclick="getGPSLocation" id="btn-gps" class="w-full py-3 rounded-xl text-mistral-ink font-boldbg-mistral-cream-light hover:bg-mistral-cream-deeper text-mistral-ink font-bold font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Tarlamın Konumunu Al
             </button>
           </div>
@@ -78,34 +78,34 @@ module.exports = function(pageTemplate) {
             <span class="text-[11px] text-mistral-stone">tıklayarak doğrudan seçin</span>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs">
-            <button onclick="selectQuickRegion(37.87, 32.49, 'Konya Ovası', 'Tahıl & Bakliyat Havzası')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:37.87|n:32.49|s:S29ueWEgT3Zhc8Sx|s:VGFoxLFsICYgQmFrbGl5YXQgSGF2emFzxLE=" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Konya Ovası
             </button>
-            <button onclick="selectQuickRegion(39.58, 32.14, 'Polatlı (Ankara)', 'Tahıl Ambarı')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:39.58|n:32.14|s:UG9sYXRsxLEgKEFua2FyYSk=|s:VGFoxLFsIEFtYmFyxLE=" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Polatlı
             </button>
-            <button onclick="selectQuickRegion(36.99, 35.32, 'Adana / Çukurova', 'Narenciye, Pamuk & Mısır')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:36.99|n:35.32|s:QWRhbmEgLyDDh3VrdXJvdmE=|s:TmFyZW5jaXllLCBQYW11ayAmIE3EsXPEsXI=" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Çukurova
             </button>
-            <button onclick="selectQuickRegion(36.88, 30.70, 'Antalya (Kumluca & Serik)', 'Örtüaltı Seracılık')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:36.88|n:30.70|s:QW50YWx5YSAoS3VtbHVjYSAmIFNlcmlrKQ==|s:w5ZydMO8YWx0xLEgU2VyYWPEsWzEsWs=" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Antalya Seracılık
             </button>
-            <button onclick="selectQuickRegion(37.75, 27.40, 'Söke Ovası (Aydın)', 'Pamuk & Zeytin Havzası')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:37.75|n:27.40|s:U8O2a2UgT3Zhc8SxIChBeWTEsW4p|s:UGFtdWsgJiBaZXl0aW4gSGF2emFzxLE=" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Söke Ovası
             </button>
-            <button onclick="selectQuickRegion(38.61, 27.42, 'Manisa (Gediz Havzası)', 'Bağcılık & Çekirdeksiz Üzüm')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:38.61|n:27.42|s:TWFuaXNhIChHZWRpeiBIYXZ6YXPEsSk=|s:QmHEn2PEsWzEsWsgJiDDh2VraXJkZWtzaXogw5x6w7xt" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Gediz Havzası
             </button>
-            <button onclick="selectQuickRegion(37.16, 38.79, 'Harran Ovası (Şanlıurfa)', 'GAP Pamuk & Hububat')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:37.16|n:38.79|s:SGFycmFuIE92YXPEsSAoxZ5hbmzEsXVyZmEp|s:R0FQIFBhbXVrICYgSHVidWJhdA==" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Harran Ovası
             </button>
-            <button onclick="selectQuickRegion(41.28, 36.33, 'Çarşamba & Bafra Ovaları (Samsun)', 'Sebze & Çeltik')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:41.28|n:36.33|s:w4dhcsWfYW1iYSAmIEJhZnJhIE92YWxhcsSxIChTYW1zdW4p|s:U2ViemUgJiDDh2VsdGlr" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Çarşamba / Bafra
             </button>
-            <button onclick="selectQuickRegion(40.97, 27.51, 'Trakya (Tekirdağ & Edirne)', 'Ayçiçeği & Buğday')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:40.97|n:27.51|s:VHJha3lhIChUZWtpcmRhxJ8gJiBFZGlybmUp|s:QXnDp2nDp2XEn2kgJiBCdcSfZGF5" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Trakya Havzası
             </button>
-            <button onclick="selectQuickRegion(38.35, 38.31, 'Malatya Ovası', 'Dünya Kayısı Başkenti')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
+            <button data-vibe-onclick="selectQuickRegion|n:38.35|n:38.31|s:TWFsYXR5YSBPdmFzxLE=|s:RMO8bnlhIEthecSxc8SxIEJhxZ9rZW50aQ==" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-mistral-cream border border-mistral-hairline text-mistral-ink hover:border-teal-400 transition flex items-center gap-1">
               Malatya Ovası
             </button>
           </div>
@@ -118,7 +118,7 @@ module.exports = function(pageTemplate) {
             <span id="label-active-region-name" class="font-bold text-mistral-ink bg-white px-3 py-1 rounded-lg border border-mistral-hairline">Konya Ovası</span>
             <span id="label-active-coords" class="font-mono text-teal-400 font-bold">37.87° N, 32.49° E</span>
           </div>
-          <button onclick="saveCurrentField()" class="text-xs px-3.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 font-medium transition flex items-center gap-1 border border-teal-500/40">
+          <button data-vibe-onclick="saveCurrentField" class="text-xs px-3.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 font-medium transition flex items-center gap-1 border border-teal-500/40">
             <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Bu Parseli Kaydet
           </button>
         </div>
@@ -325,7 +325,7 @@ module.exports = function(pageTemplate) {
             </h3>
             <p class="text-mistral-slate text-xs">Sık takip ettiğiniz tarla koordinatlarını ve ekin türlerini kaydedin.</p>
           </div>
-          <button onclick="clearSavedFields()" class="text-xs text-rose-400 hover:underline">Tümünü Sil</button>
+          <button data-vibe-onclick="clearSavedFields" class="text-xs text-rose-400 hover:underline">Tümünü Sil</button>
         </div>
 
         <div id="saved-fields-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">

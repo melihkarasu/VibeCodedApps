@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/akademik/app.css?v=20261118a" />
-      <script src="/static/apps/akademik/app.js?v=20261118a" defer></script>
+      <script src="/static/apps/akademik/app.js?v=20261211a" defer></script>
     `;
 
     const content = `

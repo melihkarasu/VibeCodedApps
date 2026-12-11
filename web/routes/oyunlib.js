@@ -1,7 +1,7 @@
 module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
-      <script src="/static/apps/oyunlib/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/oyunlib/app.js?v=20261211a" defer></script>
     `;
 
     const content = `
@@ -33,12 +33,12 @@ module.exports = function(pageTemplate) {
               type="text" 
               id="game-search" 
               placeholder="Oyun adı veya açıklama ara (örn: Overwatch, Tarisland, Genshin, PUBG)..." 
-              onkeydown="if(event.key==='Enter') loadGames()"
+              data-vibe-onkeydown="enter|loadGames"
               class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
             <span class="absolute left-3.5 top-3 text-mistral-stone text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           </div>
           <div class="sm:col-span-4 flex gap-2">
-            <select id="game-genre" onchange="loadGames()" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
+            <select id="game-genre" data-vibe-onchange="loadGames" class="w-full px-3 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink focus:outline-none focus:border-mistral-orange transition">
               <option value="all">Tüm Türler</option>
               <option value="mmorpg">MMORPG</option>
               <option value="shooter">Nişancı (Shooter / FPS)</option>
@@ -50,7 +50,7 @@ module.exports = function(pageTemplate) {
               <option value="racing">Yarış</option>
             </select>
             <button 
-              onclick="loadGames()" 
+              data-vibe-onclick="loadGames" 
               class="px-4 py-2.5 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white text-xs font-medium transition shadow-xs shrink-0 flex items-center justify-center">
               Filtrele
             </button>

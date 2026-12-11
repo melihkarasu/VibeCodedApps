@@ -115,7 +115,7 @@ function renderGamesGrid() {
       const pageBtns = pages.map(p => {
         if (p === '...') return '<span class="px-2 text-xs text-mistral-stone">...</span>';
         const active = p === currentGamePage;
-        return `<button type="button" onclick="goToGamePage(${p})" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
+        return `<button type="button" data-vibe-onclick="goToGamePage|t:p" class="w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-mistral-orange text-white shadow-xs' : 'bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep'}">${p}</button>`;
       }).join('');
 
       pager.innerHTML = `
@@ -123,9 +123,9 @@ function renderGamesGrid() {
           Toplam <strong class="text-mistral-ink">${allGamesList.length}</strong> oyundan <strong class="text-mistral-ink">${startIdx + 1}–${endIdx}</strong> arası gösteriliyor (Sayfa ${currentGamePage} / ${totalPages})
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="goToGamePage(${currentGamePage - 1})" ${currentGamePage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
+          <button type="button" data-vibe-onclick="goToGamePage|t:currentGamePage - 1" ${currentGamePage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">&larr; Önceki</button>
           ${pageBtns}
-          <button type="button" onclick="goToGamePage(${currentGamePage + 1})" ${currentGamePage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
+          <button type="button" data-vibe-onclick="goToGamePage|t:currentGamePage + 1" ${currentGamePage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-ink disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">Sonraki &rarr;</button>
         </div>
       `;
     }
@@ -133,3 +133,4 @@ function renderGamesGrid() {
 }
 
 document.addEventListener('DOMContentLoaded', loadGames);
+window.goToGamePage = goToGamePage;

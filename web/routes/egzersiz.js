@@ -2,7 +2,7 @@ module.exports = function(pageTemplate) {
   return function(req, res) {
     const extraHead = `
       <link rel="stylesheet" href="/static/apps/egzersiz/app.css?v=20261023a.0" />
-      <script src="/static/apps/egzersiz/app.js?v=20261023a.0" defer></script>
+      <script src="/static/apps/egzersiz/app.js?v=20261211a.0" defer></script>
     `;
 
     const content = `
@@ -37,14 +37,14 @@ module.exports = function(pageTemplate) {
               <div class="flex items-center gap-1 p-1 rounded-lg bg-stone-100 border border-stone-200 text-xs">
                 <button 
                   type="button" 
-                  onclick="switchBodyView('front')" 
+                  data-vibe-onclick="switchBodyView|s:ZnJvbnQ=" 
                   id="btn-view-front" 
                   class="px-3 py-1 rounded-md font-semibold bg-mistral-ink text-white transition cursor-pointer">
                   Ön Anatomi
                 </button>
                 <button 
                   type="button" 
-                  onclick="switchBodyView('back')" 
+                  data-vibe-onclick="switchBodyView|s:YmFjaw==" 
                   id="btn-view-back" 
                   class="px-3 py-1 rounded-md font-semibold bg-white text-mistral-ink hover:bg-stone-200 transition cursor-pointer">
                   Arka Anatomi
@@ -62,47 +62,47 @@ module.exports = function(pageTemplate) {
                 <rect x="94" y="48" width="12" height="12" fill="#e5e7eb" />
                 
                 <!-- Omuzlar (Deltoid - Sağ/Sol) -->
-                <path d="M68,60 C58,62 50,75 52,90 C56,92 68,85 70,72 Z" data-muscle="shoulders" class="muscle-group-shape" onclick="selectMuscle('shoulders')">
+                <path d="M68,60 C58,62 50,75 52,90 C56,92 68,85 70,72 Z" data-muscle="shoulders" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:c2hvdWxkZXJz">
                   <title>Omuzlar (Deltoid)</title>
                 </path>
-                <path d="M132,60 C142,62 150,75 148,90 C144,92 132,85 130,72 Z" data-muscle="shoulders" class="muscle-group-shape" onclick="selectMuscle('shoulders')">
+                <path d="M132,60 C142,62 150,75 148,90 C144,92 132,85 130,72 Z" data-muscle="shoulders" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:c2hvdWxkZXJz">
                   <title>Omuzlar (Deltoid)</title>
                 </path>
                 
                 <!-- Göğüs (Pektoral - Sağ/Sol) -->
-                <path d="M72,64 C86,64 98,72 98,90 C85,92 72,86 70,75 Z" data-muscle="chest" class="muscle-group-shape" onclick="selectMuscle('chest')">
+                <path d="M72,64 C86,64 98,72 98,90 C85,92 72,86 70,75 Z" data-muscle="chest" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2hlc3Q=">
                   <title>Göğüs (Pektoral)</title>
                 </path>
-                <path d="M128,64 C114,64 102,72 102,90 C115,92 128,86 130,75 Z" data-muscle="chest" class="muscle-group-shape" onclick="selectMuscle('chest')">
+                <path d="M128,64 C114,64 102,72 102,90 C115,92 128,86 130,75 Z" data-muscle="chest" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2hlc3Q=">
                   <title>Göğüs (Pektoral)</title>
                 </path>
 
                 <!-- Pazı (Biceps - Sağ/Sol) -->
-                <rect x="46" y="92" width="14" height="32" rx="7" data-muscle="biceps" class="muscle-group-shape" onclick="selectMuscle('biceps')">
+                <rect x="46" y="92" width="14" height="32" rx="7" data-muscle="biceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:YmljZXBz">
                   <title>Pazı (Biceps)</title>
                 </rect>
-                <rect x="140" y="92" width="14" height="32" rx="7" data-muscle="biceps" class="muscle-group-shape" onclick="selectMuscle('biceps')">
+                <rect x="140" y="92" width="14" height="32" rx="7" data-muscle="biceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:YmljZXBz">
                   <title>Pazı (Biceps)</title>
                 </rect>
 
                 <!-- Karın & Merkez (Abs/Core) -->
-                <path d="M82,96 L118,96 L114,142 L86,142 Z" data-muscle="abs" class="muscle-group-shape" onclick="selectMuscle('abs')">
+                <path d="M82,96 L118,96 L114,142 L86,142 Z" data-muscle="abs" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:YWJz">
                   <title>Karın & Core (Abs)</title>
                 </path>
 
                 <!-- Ön Bacaklar (Quadriceps - Sağ/Sol) -->
-                <path d="M76,148 L96,148 L92,225 L74,220 Z" data-muscle="quadriceps" class="muscle-group-shape" onclick="selectMuscle('quadriceps')">
+                <path d="M76,148 L96,148 L92,225 L74,220 Z" data-muscle="quadriceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:cXVhZHJpY2Vwcw==">
                   <title>Ön Bacak (Quadriceps)</title>
                 </path>
-                <path d="M104,148 L124,148 L126,220 L108,225 Z" data-muscle="quadriceps" class="muscle-group-shape" onclick="selectMuscle('quadriceps')">
+                <path d="M104,148 L124,148 L126,220 L108,225 Z" data-muscle="quadriceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:cXVhZHJpY2Vwcw==">
                   <title>Ön Bacak (Quadriceps)</title>
                 </path>
 
                 <!-- Kalf / Ön Kaval -->
-                <rect x="74" y="235" width="14" height="50" rx="6" data-muscle="calves" class="muscle-group-shape" onclick="selectMuscle('calves')">
+                <rect x="74" y="235" width="14" height="50" rx="6" data-muscle="calves" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2FsdmVz">
                   <title>Kalf / Baldır</title>
                 </rect>
-                <rect x="112" y="235" width="14" height="50" rx="6" data-muscle="calves" class="muscle-group-shape" onclick="selectMuscle('calves')">
+                <rect x="112" y="235" width="14" height="50" rx="6" data-muscle="calves" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2FsdmVz">
                   <title>Kalf / Baldır</title>
                 </rect>
               </svg>
@@ -114,52 +114,52 @@ module.exports = function(pageTemplate) {
                 <rect x="94" y="48" width="12" height="12" fill="#e5e7eb" />
 
                 <!-- Omuz Arka (Rear Delts) -->
-                <path d="M68,60 C58,62 50,75 52,90 C56,92 68,85 70,72 Z" data-muscle="shoulders" class="muscle-group-shape" onclick="selectMuscle('shoulders')">
+                <path d="M68,60 C58,62 50,75 52,90 C56,92 68,85 70,72 Z" data-muscle="shoulders" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:c2hvdWxkZXJz">
                   <title>Omuz Arka Baş (Rear Delts)</title>
                 </path>
-                <path d="M132,60 C142,62 150,75 148,90 C144,92 132,85 130,72 Z" data-muscle="shoulders" class="muscle-group-shape" onclick="selectMuscle('shoulders')">
+                <path d="M132,60 C142,62 150,75 148,90 C144,92 132,85 130,72 Z" data-muscle="shoulders" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:c2hvdWxkZXJz">
                   <title>Omuz Arka Baş (Rear Delts)</title>
                 </path>
 
                 <!-- Sırt & Kanat (Lats/Traps) -->
-                <path d="M72,62 L128,62 L116,118 L84,118 Z" data-muscle="back" class="muscle-group-shape" onclick="selectMuscle('back')">
+                <path d="M72,62 L128,62 L116,118 L84,118 Z" data-muscle="back" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:YmFjaw==">
                   <title>Sırt & Kanat (Lats/Traps)</title>
                 </path>
 
                 <!-- Arka Kol (Triceps - Sağ/Sol) -->
-                <rect x="46" y="92" width="14" height="32" rx="7" data-muscle="triceps" class="muscle-group-shape" onclick="selectMuscle('triceps')">
+                <rect x="46" y="92" width="14" height="32" rx="7" data-muscle="triceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:dHJpY2Vwcw==">
                   <title>Arka Kol (Triceps)</title>
                 </rect>
-                <rect x="140" y="92" width="14" height="32" rx="7" data-muscle="triceps" class="muscle-group-shape" onclick="selectMuscle('triceps')">
+                <rect x="140" y="92" width="14" height="32" rx="7" data-muscle="triceps" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:dHJpY2Vwcw==">
                   <title>Arka Kol (Triceps)</title>
                 </rect>
 
                 <!-- Bel (Lower Back / Lumbar) -->
-                <rect x="85" y="122" width="30" height="22" rx="4" data-muscle="lower_back" class="muscle-group-shape" onclick="selectMuscle('lower_back')">
+                <rect x="85" y="122" width="30" height="22" rx="4" data-muscle="lower_back" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:bG93ZXJfYmFjaw==">
                   <title>Bel (Lower Back / Lumbar)</title>
                 </rect>
 
                 <!-- Kalça (Glutes - Sağ/Sol) -->
-                <path d="M75,148 C75,148 97,148 98,178 C80,180 72,168 75,148 Z" data-muscle="glutes" class="muscle-group-shape" onclick="selectMuscle('glutes')">
+                <path d="M75,148 C75,148 97,148 98,178 C80,180 72,168 75,148 Z" data-muscle="glutes" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Z2x1dGVz">
                   <title>Kalça (Glutes)</title>
                 </path>
-                <path d="M125,148 C125,148 103,148 102,178 C120,180 128,168 125,148 Z" data-muscle="glutes" class="muscle-group-shape" onclick="selectMuscle('glutes')">
+                <path d="M125,148 C125,148 103,148 102,178 C120,180 128,168 125,148 Z" data-muscle="glutes" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Z2x1dGVz">
                   <title>Kalça (Glutes)</title>
                 </path>
 
                 <!-- Arka Bacak (Hamstrings - Sağ/Sol) -->
-                <path d="M76,182 L96,182 L92,225 L74,220 Z" data-muscle="hamstrings" class="muscle-group-shape" onclick="selectMuscle('hamstrings')">
+                <path d="M76,182 L96,182 L92,225 L74,220 Z" data-muscle="hamstrings" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:aGFtc3RyaW5ncw==">
                   <title>Arka Bacak (Hamstrings)</title>
                 </path>
-                <path d="M104,182 L124,182 L126,220 L108,225 Z" data-muscle="hamstrings" class="muscle-group-shape" onclick="selectMuscle('hamstrings')">
+                <path d="M104,182 L124,182 L126,220 L108,225 Z" data-muscle="hamstrings" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:aGFtc3RyaW5ncw==">
                   <title>Arka Bacak (Hamstrings)</title>
                 </path>
 
                 <!-- Kalf / Baldır Arka (Gastrocnemius) -->
-                <rect x="74" y="235" width="15" height="52" rx="6" data-muscle="calves" class="muscle-group-shape" onclick="selectMuscle('calves')">
+                <rect x="74" y="235" width="15" height="52" rx="6" data-muscle="calves" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2FsdmVz">
                   <title>Kalf / Baldır (Calves)</title>
                 </rect>
-                <rect x="111" y="235" width="15" height="52" rx="6" data-muscle="calves" class="muscle-group-shape" onclick="selectMuscle('calves')">
+                <rect x="111" y="235" width="15" height="52" rx="6" data-muscle="calves" class="muscle-group-shape" data-vibe-onclick="selectMuscle|s:Y2FsdmVz">
                   <title>Kalf / Baldır (Calves)</title>
                 </rect>
               </svg>
@@ -205,11 +205,11 @@ module.exports = function(pageTemplate) {
             <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-1.5 text-xs">
                 <span class="text-mistral-stone font-medium mr-1">Ekipman:</span>
-                <button type="button" onclick="filterByEquipment('all')" id="equip-all" class="equipment-filter-btn active px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer font-bold text-mistral-orange border-mistral-orange">Tümü</button>
-                <button type="button" onclick="filterByEquipment('bodyweight')" id="equip-bodyweight" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Vücut Ağırlığı</button>
-                <button type="button" onclick="filterByEquipment('dumbbell')" id="equip-dumbbell" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Dambıl</button>
-                <button type="button" onclick="filterByEquipment('barbell')" id="equip-barbell" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Halter</button>
-                <button type="button" onclick="filterByEquipment('cable')" id="equip-cable" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Kablo / Makara</button>
+                <button type="button" data-vibe-onclick="filterByEquipment|s:YWxs" id="equip-all" class="equipment-filter-btn active px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer font-bold text-mistral-orange border-mistral-orange">Tümü</button>
+                <button type="button" data-vibe-onclick="filterByEquipment|s:Ym9keXdlaWdodA==" id="equip-bodyweight" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Vücut Ağırlığı</button>
+                <button type="button" data-vibe-onclick="filterByEquipment|s:ZHVtYmJlbGw=" id="equip-dumbbell" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Dambıl</button>
+                <button type="button" data-vibe-onclick="filterByEquipment|s:YmFyYmVsbA==" id="equip-barbell" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Halter</button>
+                <button type="button" data-vibe-onclick="filterByEquipment|s:Y2FibGU=" id="equip-cable" class="equipment-filter-btn px-3 py-1.5 rounded-lg border border-mistral-hairline text-xs transition cursor-pointer text-mistral-slate hover:bg-stone-50">Kablo / Makara</button>
               </div>
 
               <!-- Anlık İsimle Filtreleme -->
@@ -217,7 +217,7 @@ module.exports = function(pageTemplate) {
                 <input 
                   type="text" 
                   id="exercise-search-input" 
-                  oninput="onExerciseSearch()" 
+                  data-vibe-oninput="onExerciseSearch" 
                   placeholder="Hareket ara (Squat, Plank)..." 
                   class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-mistral-hairline text-xs text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange transition">
                 <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-mistral-stone text-xs"></i>
@@ -249,7 +249,7 @@ module.exports = function(pageTemplate) {
           <div class="flex flex-wrap items-center gap-2">
             <button 
               type="button" 
-              onclick="exportRoutine('print')" 
+              data-vibe-onclick="exportRoutine|s:cHJpbnQ=" 
               title="Yazdır veya PDF Kaydet"
               class="px-3 py-1.5 rounded-lg bg-white border border-mistral-hairline hover:bg-mistral-cream text-mistral-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <i class="fa-solid fa-print text-mistral-stone"></i>
@@ -257,7 +257,7 @@ module.exports = function(pageTemplate) {
             </button>
             <button 
               type="button" 
-              onclick="exportRoutine('markdown')" 
+              data-vibe-onclick="exportRoutine|s:bWFya2Rvd24=" 
               title="Markdown / Metin Kopyala"
               class="px-3 py-1.5 rounded-lg bg-white border border-mistral-hairline hover:bg-mistral-cream text-mistral-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <i class="fa-brands fa-markdown text-mistral-stone"></i>
@@ -265,7 +265,7 @@ module.exports = function(pageTemplate) {
             </button>
             <button 
               type="button" 
-              onclick="exportRoutine('csv')" 
+              data-vibe-onclick="exportRoutine|s:Y3N2" 
               title="Excel / CSV Dosyası İndir"
               class="px-3 py-1.5 rounded-lg bg-white border border-mistral-hairline hover:bg-mistral-cream text-mistral-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <i class="fa-solid fa-file-csv text-emerald-600"></i>
@@ -273,7 +273,7 @@ module.exports = function(pageTemplate) {
             </button>
             <button 
               type="button" 
-              onclick="exportRoutine('json')" 
+              data-vibe-onclick="exportRoutine|s:anNvbg==" 
               title="JSON Dosyası İndir"
               class="px-3 py-1.5 rounded-lg bg-white border border-mistral-hairline hover:bg-mistral-cream text-mistral-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <i class="fa-solid fa-code text-blue-600"></i>
@@ -281,7 +281,7 @@ module.exports = function(pageTemplate) {
             </button>
             <button 
               type="button" 
-              onclick="clearRoutine()" 
+              data-vibe-onclick="clearRoutine" 
               title="Listeyi Temizle"
               class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition cursor-pointer">
               <i class="fa-solid fa-trash-can"></i>

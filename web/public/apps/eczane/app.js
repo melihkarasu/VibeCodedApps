@@ -554,7 +554,7 @@ async function fetchDutyPharmacies(autoFit = false) {
           Seçilen il veya ilçe için nöbetçi eczane kayıtları henüz yayınlanmamış veya API kotasında anlık bir gecikme yaşanıyor olabilir.
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
-          <button type="button" onclick="fetchDutyPharmacies()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <button type="button" data-vibe-onclick="fetchDutyPharmacies" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs">
             <i class="fa-solid fa-arrows-rotate"></i>
             <span>Yeniden Dene</span>
           </button>
@@ -696,7 +696,7 @@ function renderTop5List(top5) {
           <div class="flex items-center gap-1.5">
             <button 
               type="button" 
-              onclick="focusPharmacyOnMap(${item.latitude}, ${item.longitude}, '${escapeHtml(item.name)}')" 
+              data-vibe-onclick="focusPharmacyOnMap|t:item.latitude|t:item.longitude|t:${escapeHtml(item.name)} 
               class="px-2.5 py-1 rounded-md bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep font-medium transition cursor-pointer">
               <i class="fa-solid fa-eye text-[10px]"></i> Harita
             </button>
@@ -745,7 +745,7 @@ function renderAllPharmaciesList(filteredList) {
           <span class="text-[11px] font-bold text-mistral-orange">${dist}</span>
           <button 
             type="button" 
-            onclick="focusPharmacyOnMap(${item.latitude}, ${item.longitude}, '${escapeHtml(item.name)}')" 
+            data-vibe-onclick="focusPharmacyOnMap|t:item.latitude|t:item.longitude|t:${escapeHtml(item.name)} 
             class="text-mistral-slate hover:text-mistral-orange p-1 cursor-pointer" title="Haritada Odaklan">
             <i class="fa-solid fa-location-crosshairs"></i>
           </button>
@@ -992,3 +992,4 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   window.addEventListener('resize', syncListsHeight);
 });
+window.fetchDutyPharmacies = fetchDutyPharmacies;

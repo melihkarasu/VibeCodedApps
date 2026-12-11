@@ -100,7 +100,7 @@ module.exports = function(pageTemplate) {
         }
       </style>
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-      <script src="/static/apps/eczane/app.js?v=20261023a.0" defer></script>
+      <script src="/static/apps/eczane/app.js?v=20261211a.0" defer></script>
     `;
 
     const content = `
@@ -134,7 +134,7 @@ module.exports = function(pageTemplate) {
         <button 
           type="button" 
           id="btn-banner-gps" 
-          onclick="handleMyLocationClick()" 
+          data-vibe-onclick="handleMyLocationClick" 
           class="shrink-0 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer">
           <i class="fa-solid fa-location-crosshairs"></i>
           <span>Konumumu Tespit Et</span>
@@ -151,7 +151,7 @@ module.exports = function(pageTemplate) {
           <div class="sm:col-span-2 lg:col-span-4">
             <button 
               type="button" 
-              onclick="handleMyLocationClick()" 
+              data-vibe-onclick="handleMyLocationClick" 
               id="btn-get-gps" 
               class="w-full h-11 px-4 rounded-xl bg-mistral-orange hover:bg-mistral-orange-deep text-white text-sm font-semibold flex items-center justify-center gap-2 transition shadow-xs cursor-pointer whitespace-nowrap">
               <i class="fa-solid fa-location-crosshairs text-base"></i>
@@ -164,7 +164,7 @@ module.exports = function(pageTemplate) {
             <div class="relative">
               <select 
                 id="select-city" 
-                onchange="onCityChange()" 
+                data-vibe-onchange="onCityChange" 
                 class="w-full h-11 px-3.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange focus:ring-2 focus:ring-mistral-orange/20 transition cursor-pointer">
                 <option value="ankara" selected>Ankara (Başkent)</option>
                 <option value="istanbul">İstanbul</option>
@@ -178,7 +178,7 @@ module.exports = function(pageTemplate) {
             <div class="relative">
               <select 
                 id="select-district" 
-                onchange="onDistrictChange()" 
+                data-vibe-onchange="onDistrictChange" 
                 class="w-full h-11 px-3.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange focus:ring-2 focus:ring-mistral-orange/20 transition cursor-pointer">
                 <option value="" selected>Tüm İlçeler</option>
               </select>
@@ -192,7 +192,7 @@ module.exports = function(pageTemplate) {
             type="text" 
             id="search-input" 
             placeholder="Eczane adı veya sokak ara..." 
-            oninput="onSearchInput()"
+            data-vibe-oninput="onSearchInput"
             style="padding-left: 2.75rem !important;"
             class="w-full h-11 pr-4 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink placeholder:text-mistral-stone focus:outline-none focus:border-mistral-orange focus:ring-2 focus:ring-mistral-orange/20 transition shadow-inner-sm">
           <div style="position: absolute; left: 1rem; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;" class="text-mistral-stone text-sm">
@@ -207,7 +207,7 @@ module.exports = function(pageTemplate) {
             <span><strong>İpucu:</strong> Haritada dilediğiniz bir noktaya tıklayarak referans konumunuzu taşıyabilir veya listeden il/ilçe değiştirebilirsiniz.</span>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="fitAllPharmacies()" class="text-mistral-slate hover:text-mistral-ink font-semibold flex items-center gap-1 cursor-pointer">
+            <button data-vibe-onclick="fitAllPharmacies" class="text-mistral-slate hover:text-mistral-ink font-semibold flex items-center gap-1 cursor-pointer">
               <i class="fa-solid fa-expand text-[10px]"></i> Tüm Eczaneleri Göster
             </button>
           </div>
@@ -277,7 +277,7 @@ module.exports = function(pageTemplate) {
             </div>
             <button 
               type="button" 
-              onclick="toggleAllPharmaciesList()" 
+              data-vibe-onclick="toggleAllPharmaciesList" 
               id="btn-toggle-all"
               class="text-xs text-mistral-orange hover:underline font-semibold cursor-pointer">
               Gizle / Göster

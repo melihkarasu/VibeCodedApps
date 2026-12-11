@@ -3,7 +3,7 @@ module.exports = function(pageTemplate) {
   const extraHead = `
       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
       <link rel="stylesheet" href="/static/apps/qr/app.css?v=20261023a">
-      <script src="/static/apps/qr/app.js?v=20261023a" defer></script>
+      <script src="/static/apps/qr/app.js?v=20261211a" defer></script>
     `;
 
   const content = `
@@ -32,22 +32,22 @@ module.exports = function(pageTemplate) {
         <div class="p-6 rounded-2xl bg-white border border-mistral-hairline shadow-sm">
           <label class="block text-xs font-semibold uppercase tracking-wider text-mistral-slate mb-3">1. İçerik Türü</label>
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-5">
-            <button onclick="setTab('url')" id="tab-url" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-teal-500 bg-teal-500/20 text-teal-700 transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:dXJs" id="tab-url" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-teal-500 bg-teal-500/20 text-teal-700 transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span> URL
             </button>
-            <button onclick="setTab('wifi')" id="tab-wifi" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:d2lmaQ==" id="tab-wifi" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Wi-Fi
             </button>
-            <button onclick="setTab('vcard')" id="tab-vcard" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:dmNhcmQ=" id="tab-vcard" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> vCard
             </button>
-            <button onclick="setTab('text')" id="tab-text" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:dGV4dA==" id="tab-text" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span> Metin
             </button>
-            <button onclick="setTab('email')" id="tab-email" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:ZW1haWw=" id="tab-email" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> E-posta
             </button>
-            <button onclick="setTab('crypto')" id="tab-crypto" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
+            <button data-vibe-onclick="setTab|s:Y3J5cHRv" id="tab-crypto" class="tab-btn py-2 px-3 rounded-xl text-xs font-medium border border-mistral-hairline bg-white hover:bg-mistral-cream text-mistral-slate transition flex flex-col items-center gap-1">
               <span class="text-base"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span> Kripto
             </button>
           </div>
@@ -57,12 +57,12 @@ module.exports = function(pageTemplate) {
           <div id="pane-url" class="tab-pane space-y-3">
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Web Sitesi Adresi (URL)</label>
-              <input type="url" id="input-url" value="https://github.com/melihkarasu" oninput="updateQR()" placeholder="https://example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-mistral-hairline focus:border-teal-400 focus:outline-none text-mistral-ink text-sm">
+              <input type="url" id="input-url" value="https://github.com/melihkarasu" data-vibe-oninput="updateQR" placeholder="https://example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-mistral-hairline focus:border-teal-400 focus:outline-none text-mistral-ink text-sm">
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="document.getElementById('input-url').value='https://github.com/melihkarasu'; updateQR();" class="text-xs text-teal-400 hover:underline">Örnek: GitHub Profilim</button>
+              <button data-vibe-onclick="setInputValueThen|s:aW5wdXQtdXJs|s:aHR0cHM6Ly9naXRodWIuY29tL21lbGloa2FyYXN1|updateQR" class="text-xs text-teal-400 hover:underline">Örnek: GitHub Profilim</button>
               <span class="text-mistral-stone">•</span>
-              <button onclick="document.getElementById('input-url').value='https://github.com/melihkarasu/VibeCodedApps'; updateQR();" class="text-xs text-teal-400 hover:underline">Örnek: VibeCodedApps</button>
+              <button data-vibe-onclick="setInputValueThen|s:aW5wdXQtdXJs|s:aHR0cHM6Ly9naXRodWIuY29tL21lbGloa2FyYXN1L1ZpYmVDb2RlZEFwcHM=|updateQR" class="text-xs text-teal-400 hover:underline">Örnek: VibeCodedApps</button>
             </div>
           </div>
 
@@ -70,16 +70,16 @@ module.exports = function(pageTemplate) {
           <div id="pane-wifi" class="tab-pane hidden space-y-3">
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Ağ Adı (SSID)</label>
-              <input type="text" id="wifi-ssid" placeholder="Ev_Wi-Fi" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+              <input type="text" id="wifi-ssid" placeholder="Ev_Wi-Fi" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Şifre</label>
-                <input type="text" id="wifi-pass" placeholder="Ağ Şifresi" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="wifi-pass" placeholder="Ağ Şifresi" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Şifreleme Türü</label>
-                <select id="wifi-type" onchange="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
+                <select id="wifi-type" data-vibe-onchange="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
                   <option value="WPA">WPA/WPA2 (Standart)</option>
                   <option value="WEP">WEP</option>
                   <option value="nopass">Şifresiz (Açık Ağ)</option>
@@ -87,7 +87,7 @@ module.exports = function(pageTemplate) {
               </div>
             </div>
             <label class="flex items-center gap-2 text-xs text-mistral-slate cursor-pointer pt-1">
-              <input type="checkbox" id="wifi-hidden" onchange="updateQR()" class="rounded bg-white border-mistral-hairline text-teal-500">
+              <input type="checkbox" id="wifi-hidden" data-vibe-onchange="updateQR" class="rounded bg-white border-mistral-hairline text-teal-500">
               Bu gizli bir ağdır (SSID gizli)
             </label>
           </div>
@@ -97,41 +97,41 @@ module.exports = function(pageTemplate) {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Ad</label>
-                <input type="text" id="vc-first" placeholder="Melih" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="vc-first" placeholder="Melih" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Soyad</label>
-                <input type="text" id="vc-last" placeholder="Karasu" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="vc-last" placeholder="Karasu" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Telefon</label>
-                <input type="tel" id="vc-phone" placeholder="+90 555 000 0000" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="tel" id="vc-phone" placeholder="+90 555 000 0000" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">E-posta</label>
-                <input type="email" id="vc-email" placeholder="ornek@alanadi.com" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="email" id="vc-email" placeholder="ornek@alanadi.com" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Şirket / Kurum</label>
-                <input type="text" id="vc-org" placeholder="Şirket A.Ş." oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="vc-org" placeholder="Şirket A.Ş." data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Unvan</label>
-                <input type="text" id="vc-title" placeholder="Yazılım Mühendisi" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="vc-title" placeholder="Yazılım Mühendisi" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Web Sitesi</label>
-                <input type="url" id="vc-url" placeholder="https://example.com" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="url" id="vc-url" placeholder="https://example.com" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Adres</label>
-                <input type="text" id="vc-addr" placeholder="Şehir, Ülke" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="vc-addr" placeholder="Şehir, Ülke" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
             </div>
           </div>
@@ -140,7 +140,7 @@ module.exports = function(pageTemplate) {
           <div id="pane-text" class="tab-pane hidden space-y-3">
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Serbest Metin / Not</label>
-              <textarea id="input-text" rows="3" placeholder="QR koda dönüştürmek istediğiniz herhangi bir metni buraya yazın..." oninput="updateQR()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink vibe-autogrow"></textarea>
+              <textarea id="input-text" rows="3" placeholder="QR koda dönüştürmek istediğiniz herhangi bir metni buraya yazın..." data-vibe-oninput="updateQR" class="w-full px-4 py-2.5 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink vibe-autogrow"></textarea>
             </div>
           </div>
 
@@ -148,15 +148,15 @@ module.exports = function(pageTemplate) {
           <div id="pane-email" class="tab-pane hidden space-y-3">
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Alıcı E-posta</label>
-              <input type="email" id="mail-to" placeholder="iletisim@alanadi.com" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+              <input type="email" id="mail-to" placeholder="iletisim@alanadi.com" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
             </div>
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Konu</label>
-              <input type="text" id="mail-subject" placeholder="Merhaba!" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+              <input type="text" id="mail-subject" placeholder="Merhaba!" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
             </div>
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Mesaj Gövdesi</label>
-              <textarea id="mail-body" rows="2" placeholder="E-posta içeriği..." oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm vibe-autogrow"></textarea>
+              <textarea id="mail-body" rows="2" placeholder="E-posta içeriği..." data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm vibe-autogrow"></textarea>
             </div>
           </div>
 
@@ -165,7 +165,7 @@ module.exports = function(pageTemplate) {
             <div class="grid grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Para Birimi</label>
-                <select id="crypto-type" onchange="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
+                <select id="crypto-type" data-vibe-onchange="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
                   <option value="bitcoin">Bitcoin (BTC)</option>
                   <option value="ethereum">Ethereum (ETH)</option>
                   <option value="solana">Solana (SOL)</option>
@@ -173,12 +173,12 @@ module.exports = function(pageTemplate) {
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-medium text-mistral-slate mb-1">Cüzdan Adresi</label>
-                <input type="text" id="crypto-address" placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+                <input type="text" id="crypto-address" placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
               </div>
             </div>
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1">Miktar (Opsiyonel)</label>
-              <input type="text" id="crypto-amount" placeholder="0.05" oninput="updateQR()" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
+              <input type="text" id="crypto-amount" placeholder="0.05" data-vibe-oninput="updateQR" class="w-full px-4 py-2 rounded-xl bg-white border border-mistral-hairline text-sm">
             </div>
           </div>
 
@@ -192,7 +192,7 @@ module.exports = function(pageTemplate) {
             <!-- Nokta Tipi -->
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Gövde Deseni</label>
-              <select id="opt-dots-type" onchange="updateQR()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
+              <select id="opt-dots-type" data-vibe-onchange="updateQR" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
                 <option value="extra-rounded">Ekstra Yuvarlak</option>
                 <option value="rounded" selected>Yuvarlak (Rounded)</option>
                 <option value="dots">Nokta (Dots)</option>
@@ -204,7 +204,7 @@ module.exports = function(pageTemplate) {
             <!-- Köşe Kare Tipi -->
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Köşe Çerçevesi</label>
-              <select id="opt-corners-square-type" onchange="updateQR()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
+              <select id="opt-corners-square-type" data-vibe-onchange="updateQR" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
                 <option value="extra-rounded" selected>Ekstra Yuvarlak</option>
                 <option value="dot">Dairesel</option>
                 <option value="square">Kare</option>
@@ -214,7 +214,7 @@ module.exports = function(pageTemplate) {
             <!-- Köşe Noktası Tipi -->
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Köşe Göz Noktası</label>
-              <select id="opt-corners-dot-type" onchange="updateQR()" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
+              <select id="opt-corners-dot-type" data-vibe-onchange="updateQR" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-sm text-mistral-ink">
                 <option value="dot" selected>Dairesel (Dot)</option>
                 <option value="square">Kare (Square)</option>
               </select>
@@ -226,16 +226,16 @@ module.exports = function(pageTemplate) {
             <span class="text-mistral-slate">Hata Düzeltme Seviyesi (Error Correction):</span>
             <div class="flex gap-2">
               <label class="cursor-pointer px-2.5 py-1 rounded-lg border border-mistral-hairline bg-white has-[:checked]:border-teal-500 has-[:checked]:bg-teal-500/20 has-[:checked]:text-teal-700">
-                <input type="radio" name="ec-level" value="L" onchange="updateQR()" class="hidden"> L (%7)
+                <input type="radio" name="ec-level" value="L" data-vibe-onchange="updateQR" class="hidden"> L (%7)
               </label>
               <label class="cursor-pointer px-2.5 py-1 rounded-lg border border-mistral-hairline bg-white has-[:checked]:border-teal-500 has-[:checked]:bg-teal-500/20 has-[:checked]:text-teal-700">
-                <input type="radio" name="ec-level" value="M" onchange="updateQR()" class="hidden"> M (%15)
+                <input type="radio" name="ec-level" value="M" data-vibe-onchange="updateQR" class="hidden"> M (%15)
               </label>
               <label class="cursor-pointer px-2.5 py-1 rounded-lg border border-mistral-hairline bg-white has-[:checked]:border-teal-500 has-[:checked]:bg-teal-500/20 has-[:checked]:text-teal-700">
-                <input type="radio" name="ec-level" value="Q" checked onchange="updateQR()" class="hidden"> Q (%25)
+                <input type="radio" name="ec-level" value="Q" checked data-vibe-onchange="updateQR" class="hidden"> Q (%25)
               </label>
               <label class="cursor-pointer px-2.5 py-1 rounded-lg border border-mistral-hairline bg-white has-[:checked]:border-teal-500 has-[:checked]:bg-teal-500/20 has-[:checked]:text-teal-700">
-                <input type="radio" name="ec-level" value="H" onchange="updateQR()" class="hidden"> H (%30 - Logo)
+                <input type="radio" name="ec-level" value="H" data-vibe-onchange="updateQR" class="hidden"> H (%30 - Logo)
               </label>
             </div>
           </div>
@@ -247,7 +247,7 @@ module.exports = function(pageTemplate) {
             <label class="block text-xs font-semibold uppercase tracking-wider text-mistral-slate">3. Renkler & Gradyan</label>
             <div class="flex items-center gap-2">
               <label class="text-xs text-mistral-slate">Gradyan Modu:</label>
-              <input type="checkbox" id="check-gradient" checked onchange="toggleGradientMode(); updateQR();" class="rounded bg-white border-mistral-hairline text-teal-500">
+              <input type="checkbox" id="check-gradient" checked data-vibe-onchange="seq|toggleGradientMode|updateQR" class="rounded bg-white border-mistral-hairline text-teal-500">
             </div>
           </div>
 
@@ -255,12 +255,12 @@ module.exports = function(pageTemplate) {
           <div>
             <span class="block text-xs text-mistral-slate mb-2">Hazır Gradyan Paletleri:</span>
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              <button onclick="applyPreset('#14b8a6', '#6366f1')" style="background-image: linear-gradient(135deg, #14b8a6, #6366f1)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Cyberpunk</button>
-              <button onclick="applyPreset('#f97316', '#ec4899')" style="background-image: linear-gradient(135deg, #f97316, #ec4899)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Sunset</button>
-              <button onclick="applyPreset('#10b981', '#06b6d4')" style="background-image: linear-gradient(135deg, #10b981, #06b6d4)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Emerald</button>
-              <button onclick="applyPreset('#8b5cf6', '#3b82f6')" style="background-image: linear-gradient(135deg, #8b5cf6, #3b82f6)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Royal</button>
-              <button onclick="applyPreset('#eab308', '#ef4444')" style="background-image: linear-gradient(135deg, #eab308, #ef4444)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Amber Fire</button>
-              <button onclick="applyPreset('#0f172a', '#334155', '#ffffff')" style="background-color: #0f172a" class="py-1.5 px-2 rounded-lg border border-mistral-hairline text-[10px] font-semibold text-white shadow hover:scale-105 transition">Monokrom</button>
+              <button data-vibe-onclick="applyPreset|s:IzE0YjhhNg==|s:IzYzNjZmMQ==" style="background-image: linear-gradient(135deg, #14b8a6, #6366f1)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Cyberpunk</button>
+              <button data-vibe-onclick="applyPreset|s:I2Y5NzMxNg==|s:I2VjNDg5OQ==" style="background-image: linear-gradient(135deg, #f97316, #ec4899)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Sunset</button>
+              <button data-vibe-onclick="applyPreset|s:IzEwYjk4MQ==|s:IzA2YjZkNA==" style="background-image: linear-gradient(135deg, #10b981, #06b6d4)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Emerald</button>
+              <button data-vibe-onclick="applyPreset|s:IzhiNWNmNg==|s:IzNiODJmNg==" style="background-image: linear-gradient(135deg, #8b5cf6, #3b82f6)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Royal</button>
+              <button data-vibe-onclick="applyPreset|s:I2VhYjMwOA==|s:I2VmNDQ0NA==" style="background-image: linear-gradient(135deg, #eab308, #ef4444)" class="py-1.5 px-2 rounded-lg text-[10px] font-semibold text-white shadow hover:scale-105 transition">Amber Fire</button>
+              <button data-vibe-onclick="applyPreset|s:IzBmMTcyYQ==|s:IzMzNDE1NQ==|s:I2ZmZmZmZg==" style="background-color: #0f172a" class="py-1.5 px-2 rounded-lg border border-mistral-hairline text-[10px] font-semibold text-white shadow hover:scale-105 transition">Monokrom</button>
             </div>
           </div>
 
@@ -269,23 +269,23 @@ module.exports = function(pageTemplate) {
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Ön Plan (Renk 1)</label>
               <div class="flex items-center gap-2">
-                <input type="color" id="color-1" value="#14b8a6" oninput="updateQR()" class="w-10 h-10 rounded-xl bg-transparent cursor-pointer border border-mistral-hairline">
-                <input type="text" id="color-1-text" value="#14b8a6" onchange="syncColorInput(1)" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs font-mono">
+                <input type="color" id="color-1" value="#14b8a6" data-vibe-oninput="updateQR" class="w-10 h-10 rounded-xl bg-transparent cursor-pointer border border-mistral-hairline">
+                <input type="text" id="color-1-text" value="#14b8a6" data-vibe-onchange="syncColorInput|n:1" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs font-mono">
               </div>
             </div>
 
             <div id="col-color-2">
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Bitiş (Renk 2)</label>
               <div class="flex items-center gap-2">
-                <input type="color" id="color-2" value="#6366f1" oninput="updateQR()" class="w-10 h-10 rounded-xl bg-transparent cursor-pointer border border-mistral-hairline">
-                <input type="text" id="color-2-text" value="#6366f1" onchange="syncColorInput(2)" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs font-mono">
+                <input type="color" id="color-2" value="#6366f1" data-vibe-oninput="updateQR" class="w-10 h-10 rounded-xl bg-transparent cursor-pointer border border-mistral-hairline">
+                <input type="text" id="color-2-text" value="#6366f1" data-vibe-onchange="syncColorInput|n:2" class="w-full px-3 py-2 rounded-xl bg-white border border-mistral-hairline text-xs font-mono">
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-medium text-mistral-slate mb-1.5">Arka Plan</label>
               <div class="flex items-center gap-2">
-                <select id="bg-mode" onchange="handleBgChange(); updateQR();" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
+                <select id="bg-mode" data-vibe-onchange="seq|handleBgChange|updateQR" class="w-full px-3 py-2.5 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink">
                   <option value="#ffffff">Beyaz (#ffffff)</option>
                   <option value="transparent">Şeffaf (Transparent)</option>
                   <option value="#0f172a">Koyu Slate (#0f172a)</option>
@@ -300,26 +300,26 @@ module.exports = function(pageTemplate) {
         <div class="p-6 rounded-2xl bg-white border border-mistral-hairline shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-semibold uppercase tracking-wider text-mistral-slate">4. Orta Logo / İkon</label>
-            <button id="btn-remove-logo" onclick="removeLogo()" class="hidden text-xs text-rose-400 hover:underline">Logoyu Kaldır</button>
+            <button id="btn-remove-logo" data-vibe-onclick="removeLogo" class="hidden text-xs text-rose-400 hover:underline">Logoyu Kaldır</button>
           </div>
 
           <!-- Hazır İkonlar -->
           <div>
             <span class="block text-xs text-mistral-slate mb-2">Popüler Hazır Simgeler:</span>
             <div class="flex flex-wrap gap-2">
-              <button onclick="setPresetLogo('github')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
+              <button data-vibe-onclick="setPresetLogo|s:Z2l0aHVi" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
                 <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span> GitHub
               </button>
-              <button onclick="setPresetLogo('wifi')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
+              <button data-vibe-onclick="setPresetLogo|s:d2lmaQ==" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
                 <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> Wi-Fi
               </button>
-              <button onclick="setPresetLogo('link')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
+              <button data-vibe-onclick="setPresetLogo|s:bGluaw==" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
                 <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span> Link
               </button>
-              <button onclick="setPresetLogo('star')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
+              <button data-vibe-onclick="setPresetLogo|s:c3Rhcg==" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
                 <span></span> Yıldız
               </button>
-              <button onclick="setPresetLogo('bolt')" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
+              <button data-vibe-onclick="setPresetLogo|s:Ym9sdA==" class="px-3 py-1.5 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-xs flex items-center gap-1.5">
                 <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Şimşek
               </button>
             </div>
@@ -328,7 +328,7 @@ module.exports = function(pageTemplate) {
           <!-- Özel Dosya Yükleme -->
           <div class="pt-2">
             <label class="block text-xs text-mistral-slate mb-1">Veya Kendi Logonuzu Yükleyin (PNG, SVG, JPG):</label>
-            <input type="file" id="file-logo" accept="image/*" onchange="handleFileUpload(event)" class="text-xs text-mistral-slate file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:text-mistral-ink font-boldbg-mistral-cream-light file:text-mistral-ink font-bold hover:file:bg-mistral-cream-deeper cursor-pointer">
+            <input type="file" id="file-logo" accept="image/*" data-vibe-onchange="handleFileUpload|$event" class="text-xs text-mistral-slate file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:text-mistral-ink font-boldbg-mistral-cream-light file:text-mistral-ink font-bold hover:file:bg-mistral-cream-deeper cursor-pointer">
           </div>
 
           <!-- Logo Boyut & Margin Slider -->
@@ -338,14 +338,14 @@ module.exports = function(pageTemplate) {
                 <span>Logo Boyutu:</span>
                 <span id="lbl-logo-size">0.35</span>
               </div>
-              <input type="range" id="logo-size" min="0.15" max="0.5" step="0.05" value="0.35" oninput="document.getElementById('lbl-logo-size').innerText=this.value; updateQR();" class="w-full accent-teal-400">
+              <input type="range" id="logo-size" min="0.15" max="0.5" step="0.05" value="0.35" data-vibe-oninput="rangeLabel|s:bGJsLWxvZ28tc2l6ZQ==||updateQR" class="w-full accent-teal-400">
             </div>
             <div>
               <div class="flex justify-between text-xs text-mistral-slate mb-1">
                 <span>Kenar Boşluğu (Margin):</span>
                 <span id="lbl-logo-margin">5</span>
               </div>
-              <input type="range" id="logo-margin" min="0" max="20" step="1" value="5" oninput="document.getElementById('lbl-logo-margin').innerText=this.value; updateQR();" class="w-full accent-teal-400">
+              <input type="range" id="logo-margin" min="0" max="20" step="1" value="5" data-vibe-oninput="rangeLabel|s:bGJsLWxvZ28tbWFyZ2lu||updateQR" class="w-full accent-teal-400">
             </div>
           </div>
         </div>
@@ -378,19 +378,19 @@ module.exports = function(pageTemplate) {
 
           <!-- Aksiyon Butonları -->
           <div class="w-full grid grid-cols-2 gap-3 mt-4">
-            <button onclick="downloadQR('png')" class="py-3 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-medium text-sm transition shadow-md shadow-teal-500/20 flex items-center justify-center gap-2">
+            <button data-vibe-onclick="downloadQR|s:cG5n" class="py-3 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-medium text-sm transition shadow-md shadow-teal-500/20 flex items-center justify-center gap-2">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span> PNG İndir
             </button>
-            <button onclick="downloadQR('svg')" class="py-3 px-4 rounded-xl bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep font-medium text-sm transition flex items-center justify-center gap-2">
+            <button data-vibe-onclick="downloadQR|s:c3Zn" class="py-3 px-4 rounded-xl bg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep font-medium text-sm transition flex items-center justify-center gap-2">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> SVG İndir
             </button>
           </div>
 
           <div class="w-full grid grid-cols-2 gap-3 mt-2">
-            <button onclick="copyToClipboard()" id="btn-copy" class="py-2.5 px-3 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-mistral-slate text-xs transition flex items-center justify-center gap-1.5">
+            <button data-vibe-onclick="copyToClipboard" id="btn-copy" class="py-2.5 px-3 rounded-xl bg-white border border-mistral-hairline hover:border-mistral-hairline text-mistral-slate text-xs transition flex items-center justify-center gap-1.5">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> Panoya Kopyala
             </button>
-            <button onclick="saveCurrentQR()" id="btn-save-qr" class="py-2.5 px-3 rounded-xl bg-white border border-teal-500/40 hover:border-teal-400 text-teal-700 text-xs transition flex items-center justify-center gap-1.5">
+            <button data-vibe-onclick="saveCurrentQR" id="btn-save-qr" class="py-2.5 px-3 rounded-xl bg-white border border-teal-500/40 hover:border-teal-400 text-teal-700 text-xs transition flex items-center justify-center gap-1.5">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> Koleksiyonuma Kaydet
             </button>
           </div>
@@ -413,7 +413,7 @@ module.exports = function(pageTemplate) {
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="clearAllSavedQrs()" class="text-xs text-rose-400 hover:underline px-3 py-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 transition">
+          <button data-vibe-onclick="clearAllSavedQrs" class="text-xs text-rose-400 hover:underline px-3 py-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 transition">
             Tümünü Temizle
           </button>
         </div>
